@@ -37,8 +37,10 @@
 **1단계. 좌표축을 길 위에 놓는다.** 접선과 법선은 경로의 방향각으로 정해진다.
 
 $$
-\mathbf{t} = \begin{bmatrix} \cos\theta_r \\ \sin\theta_r \end{bmatrix}, \qquad
-\mathbf{n} = \begin{bmatrix} -\sin\theta_r \\ \cos\theta_r \end{bmatrix} \qquad (1)
+\mathbf{t} = \begin{bmatrix} \cos\theta_r \\
+\sin\theta_r \end{bmatrix}, \qquad
+\mathbf{n} = \begin{bmatrix} -\sin\theta_r \\
+\cos\theta_r \end{bmatrix} \qquad (1)
 $$
 
 **2단계. 위치를 분해한다.** 차량에서 가장 가까운 경로점에서는 차량까지의 벡터가 접선과 수직이다. 따라서 법선 성분만 남는다.

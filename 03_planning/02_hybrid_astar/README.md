@@ -1,16 +1,16 @@
-# Hybrid A*
+# Hybrid A\*
 
-> **한 줄 요약**: A*의 탐색에 차량의 움직임을 넣어, 처음부터 차가 따라갈 수 있는 경로만 찾는다.
+> **한 줄 요약**: A\*의 탐색에 차량의 움직임을 넣어, 처음부터 차가 따라갈 수 있는 경로만 찾는다.
 >
-> **먼저 읽기**: [A*](../01_astar/README.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/02_hybrid_astar/run.py` (약 20초)
+> **먼저 읽기**: [A\*](../01_astar/README.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/02_hybrid_astar/run.py` (약 20초)
 
-![A*와 Hybrid A*](../../assets/figures/hybrid_astar.svg)
+![A\*와 Hybrid A\*](../../assets/figures/hybrid_astar.svg)
 
 ## 1. 직관
 
-A*의 경로는 칸의 중심을 잇는다. 자동차는 제자리에서 돌 수 없으므로 $90^\circ$로 꺾인 경로를 따라갈 수 없다.
+A\*의 경로는 칸의 중심을 잇는다. 자동차는 제자리에서 돌 수 없으므로 $90^\circ$로 꺾인 경로를 따라갈 수 없다.
 
-Hybrid A*는 칸 대신 **차량의 움직임**으로 나아간다. 핸들을 왼쪽, 가운데, 오른쪽으로 두고 조금씩 굴려 본 뒤, 도착한 연속적인 자세를 그대로 저장한다. 격자는 "비슷한 자세를 이미 보았는가"를 판단할 때만 쓴다.
+Hybrid A\*는 칸 대신 **차량의 움직임**으로 나아간다. 핸들을 왼쪽, 가운데, 오른쪽으로 두고 조금씩 굴려 본 뒤, 도착한 연속적인 자세를 그대로 저장한다. 격자는 "비슷한 자세를 이미 보았는가"를 판단할 때만 쓴다.
 
 대신 상태에 방향각이 더해져 탐색할 양이 크게 늘어난다. 핵심 질문은 이것이다. **차량의 제약을 지키면서도 탐색을 감당할 수 있는가?**
 
@@ -65,7 +65,7 @@ $$
 h = \max(h_{euclid}, h_{2D}) \qquad (5)
 $$
 
-격자 경로는 실제보다 최대 8.2% 길 수 있으므로([A*](../01_astar/README.md)의 식 (5)), 구현에서는 표를 1.082로 나누고 한 칸만큼 빼서 과대평가를 줄인다.
+격자 경로는 실제보다 최대 8.2% 길 수 있으므로([A\*](../01_astar/README.md)의 식 (5)), 구현에서는 표를 1.082로 나누고 한 칸만큼 빼서 과대평가를 줄인다.
 
 **5단계. 목표에 정확히 닿는다.** 정해진 길이로만 움직이면 목표 자세에 정확히 도착하지 못한다. 그래서 확장 도중 가끔 목표까지 **Dubins 곡선**(원호-직선-원호)을 그어 보고, 충돌이 없으면 바로 끝낸다.
 
@@ -80,11 +80,11 @@ $$
 > **예측**
 > 1. 벽을 아는 휴리스틱은 확장하는 노드의 수를 크게 줄인다.
 > 2. 벽까지의 거리가 6.70 m보다 짧으면 전진만으로는 해가 없고, 후진을 허용하면 해가 생긴다.
-> 3. Hybrid A*의 경로는 A*의 경로보다 추종 오차가 작다.
+> 3. Hybrid A\*의 경로는 A\*의 경로보다 추종 오차가 작다.
 
 ## 5. 구현
 
-[hybrid_astar.py](hybrid_astar.py)에서 이웃을 만드는 부분이 A*와 다르다.
+[hybrid_astar.py](hybrid_astar.py)에서 이웃을 만드는 부분이 A\*와 다르다.
 
 ```python
 for direction, turn in primitives:
@@ -102,7 +102,7 @@ Dubins 곡선은 [dubins.py](dubins.py)에 있다. 무작위 자세 500쌍에서
 
 ## 6. 실험
 
-**조건**: [A*](../01_astar/README.md)와 같은 지도, 움직임의 길이 1.5 m. 전체 표는 [results/tables.md](results/tables.md)에 있다.
+**조건**: [A\*](../01_astar/README.md)와 같은 지도, 움직임의 길이 1.5 m. 전체 표는 [results/tables.md](results/tables.md)에 있다.
 
 ### 6.1 벽을 아는 휴리스틱
 
@@ -133,10 +133,10 @@ Dubins 곡선은 [dubins.py](dubins.py)에 있다. 무작위 자세 500쌍에서
 
 | 경로 | 횡오차 RMS [m] | 최대 횡오차 [m] | 주행 중 최소 여유 [m] |
 | --- | ---: | ---: | ---: |
-| A* | 0.480 | 1.924 | **-0.10 (충돌)** |
-| Hybrid A* | 0.126 | 0.278 | 0.59 |
+| A\* | 0.480 | 1.924 | **-0.10 (충돌)** |
+| Hybrid A\* | 0.126 | 0.278 | 0.59 |
 
-예측 3이 맞다. A*는 장애물을 2 m나 키우고 계획했는데도 충돌했다. 차가 경로의 모서리를 따라가지 못해 바깥으로 1.9 m 밀려났기 때문이다. **충돌 없는 경로와 충돌 없는 주행은 다르다.**
+예측 3이 맞다. A\*는 장애물을 2 m나 키우고 계획했는데도 충돌했다. 차가 경로의 모서리를 따라가지 못해 바깥으로 1.9 m 밀려났기 때문이다. **충돌 없는 경로와 충돌 없는 주행은 다르다.**
 
 **정리**: 차량 모델을 탐색에 넣으면 비용이 늘지만, 좋은 휴리스틱이 그 비용을 상당 부분 되돌려 준다.
 
@@ -168,4 +168,4 @@ Reeds-Shepp 곡선은 후진도 포함한다. 주차처럼 마지막에 후진�
 
 - D. Dolgov, S. Thrun, M. Montemerlo, J. Diebel, *Practical Search Techniques in Path Planning for Autonomous Driving*, AAAI Workshop, 2008
 - L. E. Dubins, *On Curves of Minimal Length with a Constraint on Average Curvature*, American Journal of Mathematics, 1957
-- [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)의 Hybrid A* 예제
+- [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)의 Hybrid A\* 예제

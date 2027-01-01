@@ -41,9 +41,9 @@
   - [x] [MPC](02_control/05_mpc/README.md)
   - [x] [제어기 종합 비교](02_control/06_comparison/README.md)
 - **03 Planning**
-  - [x] [A*](03_planning/01_astar/README.md)
-  - [x] [Hybrid A*](03_planning/02_hybrid_astar/README.md)
-  - [x] [RRT와 RRT*](03_planning/03_rrt_star/README.md)
+  - [x] [A\*](03_planning/01_astar/README.md)
+  - [x] [Hybrid A\*](03_planning/02_hybrid_astar/README.md)
+  - [x] [RRT와 RRT\*](03_planning/03_rrt_star/README.md)
   - [x] [Frenet Lattice Planner](03_planning/04_frenet_lattice/README.md)
   - [x] [최적화 기반 경로 계획](03_planning/05_path_optimization/README.md)
   - [x] [플래너 종합 비교](03_planning/06_comparison/README.md)

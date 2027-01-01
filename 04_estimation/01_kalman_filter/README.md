@@ -61,7 +61,9 @@ $$
 **4단계. 차량에 적용한다.** 한 걸음 동안 가속도가 일정하고 걸음마다 무작위로 바뀐다고 하면
 
 $$
-F = \begin{bmatrix} 1 & T \\ 0 & 1 \end{bmatrix}, \qquad Q = \sigma_a^2 \begin{bmatrix} T^4/4 & T^3/2 \\ T^3/2 & T^2 \end{bmatrix} \qquad (5)
+F = \begin{bmatrix} 1 & T \\
+0 & 1 \end{bmatrix}, \qquad Q = \sigma_a^2 \begin{bmatrix} T^4/4 & T^3/2 \\
+T^3/2 & T^2 \end{bmatrix} \qquad (5)
 $$
 
 ## 4. 분석과 예측

@@ -61,7 +61,9 @@ $$
 **4단계. 곡률을 미리 반영한다.** 곡선에서는 오차가 0이어도 조향각이 필요하다. 이 값을 피드포워드로 더하고, 상태의 $\delta$도 여기서 벗어난 양으로 바꾼다.
 
 $$
-u = \delta_{ff} - K \begin{bmatrix} e \\ \theta_e \\ \delta - \delta_{ff} \end{bmatrix}, \qquad \delta_{ff} = \arctan(L\kappa) \qquad (5)
+u = \delta_{ff} - K \begin{bmatrix} e \\
+\theta_e \\
+\delta - \delta_{ff} \end{bmatrix}, \qquad \delta_{ff} = \arctan(L\kappa) \qquad (5)
 $$
 
 ## 4. 분석과 예측

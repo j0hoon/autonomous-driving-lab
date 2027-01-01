@@ -18,7 +18,7 @@
 | `00_foundations` | 좌표 변환, Frenet 좌표계, 최소제곱과 QP | Cartesian과 Frenet 왕복 변환 오차 |
 | `01_vehicle_models` | Kinematic bicycle, dynamic bicycle, 타이어 모델 | 속도에 따라 두 모델이 갈라지는 지점 |
 | `02_control` | PID, Pure Pursuit, Stanley, LQR, MPC | 제어기 5종을 같은 시나리오에서 비교 |
-| `03_planning` | A*, Hybrid A*, RRT*, Frenet Lattice, 최적화 기반 궤적 | 경로 품질과 계산 시간의 관계 |
+| `03_planning` | A\*, Hybrid A\*, RRT\*, Frenet Lattice, 최적화 기반 궤적 | 경로 품질과 계산 시간의 관계 |
 | `04_estimation` | KF, EKF, UKF, Particle Filter, ESKF | 비선형성과 이상치에 대한 강건성 |
 | `05_learning` | DQN, PPO, SAC | 강화학습과 MPC를 같은 지표로 비교 |
 | `06_integration` | 추정 + 계획 + 제어 통합 | 추정 오차가 주행 성능에 미치는 영향 |

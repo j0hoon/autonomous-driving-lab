@@ -35,13 +35,15 @@
 **1단계. 모델을 쓴다.** 운동은 bicycle model이고, 측정은 표지 $(m_x, m_y)$까지의 거리와 방위각이다.
 
 $$
-h(x) = \begin{bmatrix} \sqrt{(m_x - x)^2 + (m_y - y)^2} \\ \text{atan2}(m_y - y, m_x - x) - \theta \end{bmatrix} \qquad (1)
+h(x) = \begin{bmatrix} \sqrt{(m_x - x)^2 + (m_y - y)^2} \\
+\text{atan2}(m_y - y, m_x - x) - \theta \end{bmatrix} \qquad (1)
 $$
 
 **2단계. EKF: 접선으로 바꾼다.** $\Delta x = m_x - x$, $\Delta y = m_y - y$라고 하면
 
 $$
-H = \begin{bmatrix} -\Delta x/r & -\Delta y/r & 0 \\ \Delta y/r^2 & -\Delta x/r^2 & -1 \end{bmatrix} \qquad (2)
+H = \begin{bmatrix} -\Delta x/r & -\Delta y/r & 0 \\
+\Delta y/r^2 & -\Delta x/r^2 & -1 \end{bmatrix} \qquad (2)
 $$
 
 평균은 진짜 함수 $f, h$로 계산하고, 공분산과 이득에만 $F$와 $H$를 쓴다. 나머지는 Kalman filter와 같다.
