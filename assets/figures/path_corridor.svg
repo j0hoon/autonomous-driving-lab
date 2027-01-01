@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#FFFFFF"/>
+
+  <!-- Allowed corridor region (light orange) -->
+  <polygon points="132.00,126.80 425.80,126.80 425.80,297.90 566.20,297.90 566.20,126.80 652.00,126.80 652.00,405.20 358.20,405.20 358.20,234.10 217.80,234.10 217.80,405.20 132.00,405.20" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6"/>
+
+  <!-- Obstacles (dark boxes) -->
+  <rect x="217.80" y="234.10" width="140.40" height="171.10" fill="#374151" stroke="#111827" stroke-width="2.0"/>
+  <text x="288.00" y="325.65" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#F9FAFB">Obstacle</text>
+  <rect x="425.80" y="126.80" width="140.40" height="171.10" fill="#374151" stroke="#111827" stroke-width="2.0"/>
+  <text x="496.00" y="218.35" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#F9FAFB">Obstacle</text>
+
+  <!-- Reference line d = 0 (gray dashed) -->
+  <line x1="84.00" y1="266.00" x2="754.00" y2="266.00" stroke="#6B7280" stroke-width="2.2" stroke-dasharray="9,6"/>
+  <text x="72.00" y="272.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6B7280">0</text>
+  <text x="756.00" y="254.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6B7280">reference</text>
+
+  <!-- Allowed interval bars [l_i, u_i] at evenly spaced stations s_i -->
+  <line x1="132.00" y1="126.80" x2="132.00" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="125.50" y1="126.80" x2="138.50" y2="126.80" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="125.50" y1="405.20" x2="138.50" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="184.00" y1="126.80" x2="184.00" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="177.50" y1="126.80" x2="190.50" y2="126.80" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="177.50" y1="405.20" x2="190.50" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="236.00" y1="126.80" x2="236.00" y2="234.10" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="229.50" y1="126.80" x2="242.50" y2="126.80" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="229.50" y1="234.10" x2="242.50" y2="234.10" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="288.00" y1="126.80" x2="288.00" y2="234.10" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="281.50" y1="126.80" x2="294.50" y2="126.80" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="281.50" y1="234.10" x2="294.50" y2="234.10" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="340.00" y1="126.80" x2="340.00" y2="234.10" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="333.50" y1="126.80" x2="346.50" y2="126.80" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="333.50" y1="234.10" x2="346.50" y2="234.10" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="392.00" y1="126.80" x2="392.00" y2="405.20" stroke="#EA580C" stroke-width="3.0"/>
+  <line x1="385.50" y1="126.80" x2="398.50" y2="126.80" stroke="#EA580C" stroke-width="3.0"/>
+  <line x1="385.50" y1="405.20" x2="398.50" y2="405.20" stroke="#EA580C" stroke-width="3.0"/>
+  <line x1="444.00" y1="297.90" x2="444.00" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="437.50" y1="297.90" x2="450.50" y2="297.90" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="437.50" y1="405.20" x2="450.50" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="496.00" y1="297.90" x2="496.00" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="489.50" y1="297.90" x2="502.50" y2="297.90" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="489.50" y1="405.20" x2="502.50" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="548.00" y1="297.90" x2="548.00" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="541.50" y1="297.90" x2="554.50" y2="297.90" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="541.50" y1="405.20" x2="554.50" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="600.00" y1="126.80" x2="600.00" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="593.50" y1="126.80" x2="606.50" y2="126.80" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="593.50" y1="405.20" x2="606.50" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="652.00" y1="126.80" x2="652.00" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="645.50" y1="126.80" x2="658.50" y2="126.80" stroke="#EA580C" stroke-width="2.4"/>
+  <line x1="645.50" y1="405.20" x2="658.50" y2="405.20" stroke="#EA580C" stroke-width="2.4"/>
+
+  <!-- Smooth blue curve d(s) inside corridor, touching bounds next to obstacles -->
+  <polyline points="132.00,266.00 142.40,263.40 152.80,260.62 163.20,257.50 173.60,253.95 184.00,249.94 194.40,245.58 204.80,241.14 215.20,237.07 225.60,234.10 236.00,233.22 246.40,233.37 256.80,233.79 267.20,234.07 277.60,234.10 288.00,234.10 298.40,233.94 308.80,233.40 319.20,232.56 329.60,231.84 340.00,231.99 350.40,234.10 360.80,239.59 371.20,247.30 381.60,256.34 392.00,266.00 402.40,275.66 412.80,284.70 423.20,292.41 433.60,297.90 444.00,300.01 454.40,300.16 464.80,299.44 475.20,298.60 485.60,298.06 496.00,297.90 506.40,297.90 516.80,297.93 527.20,298.21 537.60,298.63 548.00,298.78 558.40,297.90 568.80,294.93 579.20,290.86 589.60,286.42 600.00,282.06 610.40,278.05 620.80,274.50 631.20,271.38 641.60,268.60 652.00,266.00" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132.00" cy="266.00" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="184.00" cy="249.94" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="236.00" cy="233.22" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="288.00" cy="234.10" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="340.00" cy="231.99" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="392.00" cy="266.00" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="444.00" cy="300.01" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="496.00" cy="297.90" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="548.00" cy="298.78" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="600.00" cy="282.06" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="652.00" cy="266.00" r="5.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+
+  <!-- Axes s and d -->
+  <line x1="84.00" y1="486.00" x2="749.50" y2="486.00" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="758.00,486.00 747.50,490.20 747.50,481.80" fill="#111827"/>
+  <line x1="84.00" y1="486.00" x2="84.00" y2="56.50" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="84.00,48.00 88.20,58.50 79.80,58.50" fill="#111827"/>
+  <text x="772.00" y="492.00" font-family="Arial, Helvetica, sans-serif" font-size="21" font-style="italic" font-weight="bold" fill="#111827">s</text>
+  <text x="84.00" y="34.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-style="italic" font-weight="bold" fill="#111827">d</text>
+  <line x1="132.00" y1="486.00" x2="132.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="184.00" y1="486.00" x2="184.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="236.00" y1="486.00" x2="236.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="288.00" y1="486.00" x2="288.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="340.00" y1="486.00" x2="340.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="392.00" y1="486.00" x2="392.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="444.00" y1="486.00" x2="444.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="496.00" y1="486.00" x2="496.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="548.00" y1="486.00" x2="548.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="600.00" y1="486.00" x2="600.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <line x1="652.00" y1="486.00" x2="652.00" y2="493.00" stroke="#111827" stroke-width="1.6"/>
+  <text x="392.00" y="514.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#111827"><tspan font-style="italic" font-weight="bold">s</tspan><tspan dy="4" font-size="16" font-style="italic">i</tspan></text>
+  <text x="392.00" y="112.80" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#EA580C"><tspan font-style="italic" font-weight="bold">u</tspan><tspan dy="4" font-size="16" font-style="italic">i</tspan></text>
+  <text x="392.00" y="431.20" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#EA580C"><tspan font-style="italic" font-weight="bold">l</tspan><tspan dy="4" font-size="16" font-style="italic">i</tspan></text>
+  <text x="262.00" y="206.10" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB"><tspan font-style="italic">d</tspan>(<tspan font-style="italic">s</tspan>)</text>
+</svg>

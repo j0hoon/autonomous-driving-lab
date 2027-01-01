@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#FFFFFF"/>
+
+  <!-- Panel titles -->
+  <text x="210.00" y="58.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">A*</text>
+  <text x="590.00" y="58.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Hybrid A*</text>
+
+  <line x1="400.00" y1="44.00" x2="400.00" y2="520.00" stroke="#E5E7EB" stroke-width="1.6"/>
+
+  <!-- Left panel: A* grid -->
+  <rect x="42.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="98.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="154.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="210.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="266.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="322.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="42.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="98.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="154.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="210.00" y="146.00" width="56.00" height="56.00" fill="#EFF6FF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="266.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="322.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="42.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="98.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="154.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="210.00" y="202.00" width="56.00" height="56.00" fill="#EFF6FF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="266.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="322.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="42.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="98.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="154.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="210.00" y="258.00" width="56.00" height="56.00" fill="#EFF6FF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="266.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="322.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="42.00" y="314.00" width="56.00" height="56.00" fill="#EFF6FF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="98.00" y="314.00" width="56.00" height="56.00" fill="#EFF6FF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="154.00" y="314.00" width="56.00" height="56.00" fill="#EFF6FF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="210.00" y="314.00" width="56.00" height="56.00" fill="#EFF6FF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="266.00" y="314.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="322.00" y="314.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="42.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="98.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="154.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="210.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="266.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="322.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="42.00" y="90.00" width="336.00" height="336.00" fill="none" stroke="#9CA3AF" stroke-width="2.0"/>
+  <circle cx="70.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="126.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="182.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="238.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="294.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="350.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="70.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="126.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="182.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="294.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="350.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="70.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="126.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="182.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="294.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="350.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="70.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="126.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="294.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="350.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="294.00" cy="342.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="350.00" cy="342.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="70.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="126.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="182.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="238.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="294.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="350.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <!-- A* cell-to-cell path with 90-degree corner -->
+  <polyline points="70.00,342.00 126.00,342.00 182.00,342.00 238.00,342.00 238.00,286.00 238.00,230.00 238.00,174.00" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="miter"/>
+  <polygon points="238.00,174.00 242.80,185.00 233.20,185.00" fill="#2563EB"/>
+  <polyline points="224.00,342.00 224.00,328.00 238.00,328.00" fill="none" stroke="#EA580C" stroke-width="2.2"/>
+  <circle cx="70.00" cy="342.00" r="5.0" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="126.00" cy="342.00" r="5.0" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="182.00" cy="342.00" r="5.0" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="238.00" cy="342.00" r="5.0" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="238.00" cy="286.00" r="5.0" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="238.00" cy="230.00" r="5.0" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="182.00" y="293.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#EA580C">90&#x00B0;</text>
+  <circle cx="136.00" cy="466.00" r="5.0" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="150.00" y="472.00" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#111827">Cell-center moves</text>
+
+  <!-- Right panel: Hybrid A* grid (identical size) -->
+  <rect x="422.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="478.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="534.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="590.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="646.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="702.00" y="90.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="422.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="478.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="534.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="590.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="646.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="702.00" y="146.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="422.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="478.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="534.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="590.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="646.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="702.00" y="202.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="422.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="478.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="534.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="590.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="646.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="702.00" y="258.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="422.00" y="314.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="478.00" y="314.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="534.00" y="314.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="590.00" y="314.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="646.00" y="314.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="702.00" y="314.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="422.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="478.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="534.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="590.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="646.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="702.00" y="370.00" width="56.00" height="56.00" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="422.00" y="90.00" width="336.00" height="336.00" fill="none" stroke="#9CA3AF" stroke-width="2.0"/>
+  <circle cx="450.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="506.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="562.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="618.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="674.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="730.00" cy="118.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="450.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="506.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="562.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="730.00" cy="174.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="450.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="506.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="562.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="618.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="674.00" cy="230.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="450.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="506.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="562.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="618.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="674.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="730.00" cy="286.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="450.00" cy="342.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="506.00" cy="342.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="562.00" cy="342.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="618.00" cy="342.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="674.00" cy="342.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="730.00" cy="342.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="450.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="506.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="562.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="618.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="674.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <circle cx="730.00" cy="398.00" r="2.0" fill="#D1D5DB"/>
+  <!-- Backward motion primitives (gray, equal length, tangent to car heading) -->
+  <path d="M 537.36,330.80 A 112.00,112.00 0 0,0 473.75,369.69" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 537.36,330.80 L 463.02,346.60" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 537.36,330.80 A 112.00,112.00 0 0,1 463.44,321.15" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Forward motion primitives, step 1 (blue, equal length, tangent to car heading) -->
+  <path d="M 537.36,330.80 A 112.00,112.00 0 0,1 611.28,340.45" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 537.36,330.80 L 611.70,315.00" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 537.36,330.80 A 112.00,112.00 0 0,0 600.97,291.91" fill="none" stroke="#2563EB" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- Forward motion primitives, step 2 (continuing +max arc) -->
+  <path d="M 600.97,291.91 A 112.00,112.00 0 0,1 664.57,253.03" fill="none" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 600.97,291.91 L 648.92,232.95" fill="none" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 600.97,291.91 A 112.00,112.00 0 0,0 626.07,221.72" fill="none" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Continuous end poses -->
+  <circle cx="473.75" cy="369.69" r="4.5" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="463.02" cy="346.60" r="4.5" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="463.44" cy="321.15" r="4.5" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="611.28" cy="340.45" r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="611.70" cy="315.00" r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="600.97" cy="291.91" r="5.4" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="664.57" cy="253.03" r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="648.92" cy="232.95" r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="626.07" cy="221.72" r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+  <!-- Car pose (small rectangle with heading arrow) -->
+  <g transform="translate(537.36,330.80) rotate(-12.00)">
+    <rect x="-17.00" y="-9.50" width="34.00" height="19.00" rx="4.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+    <line x1="-2.00" y1="0.00" x2="26.00" y2="0.00" stroke="#111827" stroke-width="2.4"/>
+    <polygon points="33.00,0.00 23.00,-4.20 23.00,4.20" fill="#111827"/>
+    <circle cx="0.00" cy="0.00" r="3.4" fill="#2563EB"/>
+  </g>
+  <!-- Steering primitive labels (each inside an open cell, zero crossings) -->
+  <text x="618.00" y="184.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#2563EB">+max</text>
+  <text x="674.00" y="190.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#2563EB">0</text>
+  <text x="730.00" y="242.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#2563EB">&#x2212;max</text>
+  <!-- Right panel legend -->
+  <line x1="444.00" y1="466.00" x2="474.00" y2="466.00" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="484.00" y="472.00" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#2563EB">Forward</text>
+  <line x1="590.00" y1="466.00" x2="620.00" y2="466.00" stroke="#6B7280" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="630.00" y="472.00" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6B7280">Backward</text>
+  <circle cx="496.00" cy="504.00" r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="510.00" y="510.00" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#111827">Continuous end poses</text>
+</svg>

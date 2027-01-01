@@ -22,6 +22,7 @@ class Log:
     lateral_error: np.ndarray
     heading_error: np.ndarray
     compute_time: np.ndarray
+    yaw: np.ndarray
 
 
 def simulate(controller: Controller, path: Path, initial: State, params: VehicleParams,
@@ -34,7 +35,7 @@ def simulate(controller: Controller, path: Path, initial: State, params: Vehicle
         start = time.perf_counter()
         accel, steer_cmd = controller(state, path)
         elapsed = time.perf_counter() - start
-        rows.append((k * CONTROL_DT, state.x, state.y, state.steer, *path.errors(state), elapsed))
+        rows.append((k * CONTROL_DT, state.x, state.y, state.steer, *path.errors(state), elapsed, state.yaw))
         for _ in range(round(CONTROL_DT / PHYSICS_DT)):
             state = step(state, accel, steer_cmd, params, PHYSICS_DT)
     return Log(*np.array(rows).T)

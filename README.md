@@ -6,7 +6,7 @@
 - **구현**: 핵심 알고리즘을 직접 작성한 코드
 - **실험 결과**: 같은 차량 모델과 시나리오에서 측정한 비교 결과
 
-> 기초, 차량 모델, 제어 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
+> 기초, 차량 모델, 제어, 계획 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
 
 ![학습 순서](assets/figures/learning_roadmap.svg)
 
@@ -41,10 +41,12 @@
   - [x] [MPC](02_control/05_mpc/README.md)
   - [x] [제어기 종합 비교](02_control/06_comparison/README.md)
 - **03 Planning**
-  - [ ] A* / Hybrid A*
-  - [ ] RRT / RRT*
-  - [ ] Frenet Lattice Planner
-  - [ ] 최적화 기반 궤적 계획
+  - [x] [A*](03_planning/01_astar/README.md)
+  - [x] [Hybrid A*](03_planning/02_hybrid_astar/README.md)
+  - [x] [RRT와 RRT*](03_planning/03_rrt_star/README.md)
+  - [x] [Frenet Lattice Planner](03_planning/04_frenet_lattice/README.md)
+  - [x] [최적화 기반 경로 계획](03_planning/05_path_optimization/README.md)
+  - [x] [플래너 종합 비교](03_planning/06_comparison/README.md)
 - **04 Estimation**
   - [ ] KF / EKF / UKF
   - [ ] Particle Filter

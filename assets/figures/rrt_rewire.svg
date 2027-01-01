@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#FFFFFF"/>
+
+  <!-- Dashed neighborhood circle of radius r around x_new -->
+  <circle cx="504.00" cy="178.00" r="136.00" fill="#EFF6FF" fill-opacity="0.38" stroke="#2563EB" stroke-width="2.0" stroke-dasharray="8,6"/>
+
+  <!-- Dark obstacle (no tree edge crosses) -->
+  <rect x="265.00" y="210.00" width="155.00" height="150.00" rx="10" fill="#374151" stroke="#111827" stroke-width="2.2"/>
+  <text x="342.50" y="291.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#F9FAFB">Obstacle</text>
+
+  <!-- Existing RRT* tree edges (gray) -->
+  <line x1="82.00" y1="444.00" x2="152.00" y2="312.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="152.00" y1="312.00" x2="244.00" y2="170.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="244.00" y1="170.00" x2="396.00" y2="152.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="396.00" y1="152.00" x2="432.00" y2="74.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="432.00" y1="74.00" x2="542.00" y2="82.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="152.00" y1="312.00" x2="102.00" y2="198.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="102.00" y1="198.00" x2="182.00" y2="88.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="244.00" y1="170.00" x2="334.00" y2="76.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="82.00" y1="444.00" x2="218.00" y2="492.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="218.00" y1="492.00" x2="388.00" y2="490.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="388.00" y1="490.00" x2="558.00" y2="456.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="558.00" y1="456.00" x2="618.00" y2="342.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="548.00" y1="234.00" x2="676.00" y2="204.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="618.00" y1="342.00" x2="716.00" y2="348.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="218.00" y1="492.00" x2="315.00" y2="418.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="388.00" y1="490.00" x2="488.00" y2="520.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="558.00" y1="456.00" x2="678.00" y2="456.00" stroke="#9CA3AF" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Old parent edge removed during rewire (red dashed + cross) -->
+  <line x1="618.00" y1="342.00" x2="548.00" y2="234.00" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="7,5"/>
+  <line x1="575.00" y1="280.00" x2="591.00" y2="296.00" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="575.00" y1="296.00" x2="591.00" y2="280.00" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Chosen cheapest-cost parent edge to x_new (blue) -->
+  <line x1="396.00" y1="152.00" x2="494.76" y2="175.78" stroke="#2563EB" stroke-width="3.6"/>
+  <polygon points="494.76,175.78 482.99,177.67 485.15,168.73" fill="#2563EB"/>
+
+  <!-- Rewired edge from x_new to neighbor (orange) -->
+  <line x1="504.00" y1="178.00" x2="542.44" y2="226.92" stroke="#EA580C" stroke-width="3.6"/>
+  <polygon points="542.44,226.92 532.41,221.45 539.49,215.89" fill="#EA580C"/>
+
+  <!-- Radius r indicator -->
+  <line x1="504.00" y1="178.00" x2="626.24" y2="118.38" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="573.79" y="127.04" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#2563EB">r</text>
+
+  <!-- Tree nodes -->
+  <circle cx="82.00" cy="444.00" r="8.5" fill="#111827" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="152.00" cy="312.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="244.00" cy="170.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="396.00" cy="152.00" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="432.00" cy="74.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="542.00" cy="82.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="102.00" cy="198.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="182.00" cy="88.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="334.00" cy="76.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="218.00" cy="492.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="388.00" cy="490.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="558.00" cy="456.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="618.00" cy="342.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="548.00" cy="234.00" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="676.00" cy="204.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="716.00" cy="348.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="315.00" cy="418.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="488.00" cy="520.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="678.00" cy="456.00" r="5.0" fill="#6B7280" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="504.00" cy="178.00" r="8.0" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2"/>
+
+  <!-- Labels -->
+  <text x="68.00" y="451.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-style="italic" font-weight="bold" fill="#111827">S</text>
+  <text x="502.00" y="158.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#2563EB"><tspan font-style="italic" font-weight="bold">x</tspan><tspan dy="4" font-size="16">new</tspan></text>
+  <text x="514.00" y="238.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#EA580C">rewire</text>
+  <text x="436.00" y="196.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#2563EB">best parent</text>
+</svg>
