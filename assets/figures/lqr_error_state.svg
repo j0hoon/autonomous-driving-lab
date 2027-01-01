@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#FFFFFF"/>
+
+  <!-- State vector box -->
+  <rect x="34" y="30" width="234" height="54" rx="8" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="151" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#111827"><tspan font-style="italic" font-weight="bold">x</tspan> = [ <tspan font-style="italic" font-weight="bold" fill="#DC2626">e</tspan>, <tspan font-style="italic">&#x03B8;</tspan><tspan dy="4" font-size="16" font-style="italic">e</tspan><tspan dy="-4">, </tspan><tspan font-style="italic" font-weight="bold" fill="#EA580C">&#x03B4;</tspan> ]<tspan dy="-7" font-size="16">T</tspan></text>
+
+  <!-- Gently left-curving reference path (grey dashed circular arc) -->
+  <path d="M 69.78,463.25 A 720.00,720.00 0 0,0 743.54,105.00" fill="none" stroke="#6B7280" stroke-width="2.8" stroke-dasharray="9,6"/>
+  <polygon points="743.54,105.00 741.37,118.76 732.71,113.76" fill="#6B7280"/>
+  <text x="733.54" y="81.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6B7280">Reference path</text>
+
+  <!-- Path tangent at nearest point Q -->
+  <line x1="208.89" y1="463.42" x2="517.28" y2="392.22" stroke="#111827" stroke-width="2.0" stroke-dasharray="6,4"/>
+  <polygon points="525.56,390.31 515.78,396.88 513.89,388.69" fill="#111827"/>
+  <text x="535.56" y="396.31" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#111827">Path tangent</text>
+
+  <!-- Lateral error e from rear axle centre to nearest point Q (red) -->
+  <line x1="254.52" y1="327.67" x2="281.96" y2="446.55" stroke="#DC2626" stroke-width="2.6"/>
+  <polyline points="295.61,443.40 292.46,429.76 278.82,432.91" fill="none" stroke="#6B7280" stroke-width="1.6"/>
+  <circle cx="281.96" cy="446.55" r="5.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="252.24" y="393.11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#DC2626">e</text>
+
+  <!-- Reference rays for theta_e at rear axle and delta at front wheel -->
+  <line x1="254.52" y1="327.67" x2="434.78" y2="286.06" stroke="#6B7280" stroke-width="2.0" stroke-dasharray="6,5"/>
+  <line x1="419.89" y1="224.34" x2="544.13" y2="146.71" stroke="#111827" stroke-width="2.0" stroke-dasharray="7,5"/>
+  <polygon points="551.34,142.20 544.23,151.59 539.78,144.47" fill="#111827"/>
+  <line x1="419.89" y1="224.34" x2="506.00" y2="105.82" stroke="#EA580C" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <polygon points="511.00,98.94 507.93,110.31 501.13,105.37" fill="#EA580C"/>
+
+  <!-- Angle arcs: theta_e at rear axle, delta at front wheel -->
+  <path d="M 363.65,302.48 A 112.00,112.00 0 0,0 349.50,268.32" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <path d="M 506.39,170.29 A 102.00,102.00 0 0,0 479.84,141.82" fill="none" stroke="#EA580C" stroke-width="2.4"/>
+
+  <!-- Bicycle vehicle -->
+  <line x1="254.52" y1="327.67" x2="419.89" y2="224.34" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round"/>
+  <g transform="translate(254.52,327.67) rotate(-32.00)">
+    <rect x="-28.00" y="-9.00" width="56.00" height="18.00" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.6"/>
+  </g>
+  <g transform="translate(419.89,224.34) rotate(-54.00)">
+    <rect x="-28.00" y="-9.00" width="56.00" height="18.00" rx="5" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.6"/>
+  </g>
+  <circle cx="254.52" cy="327.67" r="6.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.0"/>
+  <circle cx="419.89" cy="224.34" r="4.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"/>
+
+  <!-- Labels -->
+  <text x="222.52" y="313.67" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#2563EB">Rear axle</text>
+  <text x="291.96" y="476.55" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6B7280">Nearest point</text>
+  <text x="380.17" y="281.63" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#111827"><tspan font-style="italic">&#x03B8;</tspan><tspan dy="4" font-size="16" font-style="italic">e</tspan></text>
+  <text x="510.58" y="145.77" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#EA580C">&#x03B4;</text>
+  <text x="561.34" y="148.20" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#111827">Heading</text>
+</svg>

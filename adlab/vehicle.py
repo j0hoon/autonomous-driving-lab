@@ -1,4 +1,4 @@
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -30,11 +30,15 @@ def step(state: State, accel: float, steer_cmd: float, params: VehicleParams, dt
     steer_rate = np.clip(
         (steer_cmd - state.steer) / params.steer_lag, -params.max_steer_rate, params.max_steer_rate
     )
-    return replace(
-        state,
-        x=state.x + state.v * np.cos(state.yaw) * dt,
-        y=state.y + state.v * np.sin(state.yaw) * dt,
-        yaw=wrap_angle(state.yaw + state.v / params.wheelbase * np.tan(state.steer) * dt),
-        v=state.v + accel * dt,
-        steer=state.steer + steer_rate * dt,
+    steer = state.steer + steer_rate * dt
+    v = state.v + accel * dt
+    mean_steer, mean_v = (state.steer + steer) / 2.0, (state.v + v) / 2.0
+    yaw = state.yaw + mean_v / params.wheelbase * np.tan(mean_steer) * dt
+    mean_yaw = (state.yaw + yaw) / 2.0
+    return State(
+        x=state.x + mean_v * np.cos(mean_yaw) * dt,
+        y=state.y + mean_v * np.sin(mean_yaw) * dt,
+        yaw=wrap_angle(yaw),
+        v=v,
+        steer=steer,
     )

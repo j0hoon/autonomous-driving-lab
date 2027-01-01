@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420">
+  <rect width="900" height="420" fill="#FFFFFF"/>
+
+  <!-- Reference path input arrow -->
+  <line x1="24.00" y1="185.00" x2="120.50" y2="185.00" stroke="#6B7280" stroke-width="2.4"/>
+  <polygon points="129.00,185.00 118.00,189.20 118.00,180.80" fill="#6B7280"/>
+  <text x="68" y="153.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6B7280">Reference</text>
+  <text x="68" y="173.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6B7280">path</text>
+
+  <!-- Error block -->
+  <rect x="132.0" y="154.0" width="82.0" height="62.0" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2"/>
+  <text x="173.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#DC2626">Error</text>
+
+  <!-- Error signal e splitting to P, I, D -->
+  <line x1="214.0" y1="185.0" x2="266.0" y2="185.0" stroke="#DC2626" stroke-width="2.4"/>
+  <circle cx="266.0" cy="185.0" r="4.2" fill="#DC2626"/>
+  <text x="240.0" y="172.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#DC2626">e</text>
+  <line x1="266.0" y1="80.0" x2="266.0" y2="290.0" stroke="#DC2626" stroke-width="2.2"/>
+  <line x1="266.00" y1="80.00" x2="292.50" y2="80.00" stroke="#DC2626" stroke-width="2.2"/>
+  <polygon points="301.00,80.00 290.00,84.20 290.00,75.80" fill="#DC2626"/>
+  <line x1="266.00" y1="185.00" x2="292.50" y2="185.00" stroke="#DC2626" stroke-width="2.2"/>
+  <polygon points="301.00,185.00 290.00,189.20 290.00,180.80" fill="#DC2626"/>
+  <line x1="266.00" y1="290.00" x2="292.50" y2="290.00" stroke="#DC2626" stroke-width="2.2"/>
+  <polygon points="301.00,290.00 290.00,294.20 290.00,285.80" fill="#DC2626"/>
+
+  <!-- Three parallel P, I, D blocks -->
+  <rect x="304.0" y="49.0" width="178.0" height="62.0" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="393.0" y="87.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#111827"><tspan font-weight="bold" fill="#2563EB">P:</tspan> <tspan font-style="italic">K</tspan><tspan dy="4" font-size="16" font-style="italic">p</tspan><tspan dy="-4"> </tspan><tspan font-style="italic">e</tspan></text>
+
+  <rect x="304.0" y="154.0" width="178.0" height="62.0" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="393.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#111827"><tspan font-weight="bold" fill="#2563EB">I:</tspan> <tspan font-style="italic">K</tspan><tspan dy="4" font-size="16" font-style="italic">i</tspan><tspan dy="-4"> &#x222B; </tspan><tspan font-style="italic">e</tspan><tspan> d</tspan><tspan font-style="italic">t</tspan></text>
+
+  <rect x="304.0" y="259.0" width="178.0" height="62.0" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="393.0" y="297.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#111827"><tspan font-weight="bold" fill="#2563EB">D:</tspan> <tspan font-style="italic">K</tspan><tspan dy="4" font-size="16" font-style="italic">d</tspan><tspan dy="-4"> d</tspan><tspan font-style="italic">e</tspan><tspan>/d</tspan><tspan font-style="italic">t</tspan></text>
+
+  <!-- Arrows from P, I, D to Sum -->
+  <polyline points="482.0,80.0 542.0,80.0 542.0,152.0" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="542.00,159.00 537.80,148.00 546.20,148.00" fill="#111827"/>
+  <line x1="482.00" y1="185.00" x2="507.50" y2="185.00" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="516.00,185.00 505.00,189.20 505.00,180.80" fill="#111827"/>
+  <polyline points="482.0,290.0 542.0,290.0 542.0,218.0" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="542.00,211.00 546.20,222.00 537.80,222.00" fill="#111827"/>
+
+  <!-- Sum junction -->
+  <circle cx="542.0" cy="185.0" r="24.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.4"/>
+  <text x="542.0" y="193.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#EA580C">&#x03A3;</text>
+
+  <!-- Steering command delta = -(sum) to Vehicle -->
+  <line x1="566.00" y1="185.00" x2="686.50" y2="185.00" stroke="#EA580C" stroke-width="2.6"/>
+  <polygon points="695.00,185.00 684.00,189.20 684.00,180.80" fill="#EA580C"/>
+  <text x="632.0" y="169.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#EA580C"><tspan font-style="italic">&#x03B4;</tspan> = &#x2212;(sum)</text>
+
+  <!-- Vehicle block -->
+  <rect x="698.0" y="154.0" width="108.0" height="62.0" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4"/>
+  <text x="752.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#111827">Vehicle</text>
+
+  <!-- Output arrow -->
+  <line x1="806.00" y1="185.00" x2="875.50" y2="185.00" stroke="#2563EB" stroke-width="2.4"/>
+  <polygon points="884.00,185.00 873.00,189.20 873.00,180.80" fill="#2563EB"/>
+  <text x="845.0" y="169.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#2563EB">Output</text>
+
+  <!-- Feedback loop from output back to Error block -->
+  <circle cx="840.0" cy="185.0" r="4.2" fill="#2563EB"/>
+  <polyline points="840.0,185.0 840.0,374.0 173.0,374.0 173.0,225.0" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="173.00,218.00 177.20,229.00 168.80,229.00" fill="#111827"/>
+  <text x="506.5" y="400.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#111827">Feedback</text>
+</svg>

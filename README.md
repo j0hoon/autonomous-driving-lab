@@ -6,7 +6,7 @@
 - **구현**: 핵심 알고리즘을 직접 작성한 코드
 - **실험 결과**: 같은 차량 모델과 시나리오에서 측정한 비교 결과
 
-> 현재 파일럿 단계입니다. 첫 주제인 [Pure Pursuit](02_control/02_pure_pursuit/README.md)부터 공개합니다.
+> 제어 장을 공개했습니다. [Pure Pursuit](02_control/02_pure_pursuit/README.md)으로 시작하거나, [제어기 5종 비교](02_control/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
 
 ![학습 순서](assets/figures/learning_roadmap.svg)
 
@@ -34,12 +34,12 @@
   - [ ] Kinematic bicycle model
   - [ ] Dynamic bicycle model과 타이어 모델
 - **02 Control**
-  - [ ] PID
+  - [x] [PID](02_control/01_pid/README.md)
   - [x] [Pure Pursuit](02_control/02_pure_pursuit/README.md)
-  - [ ] Stanley
-  - [ ] LQR
-  - [ ] MPC
-  - [ ] 제어기 종합 비교
+  - [x] [Stanley](02_control/03_stanley/README.md)
+  - [x] [LQR](02_control/04_lqr/README.md)
+  - [x] [MPC](02_control/05_mpc/README.md)
+  - [x] [제어기 종합 비교](02_control/06_comparison/README.md)
 - **03 Planning**
   - [ ] A* / Hybrid A*
   - [ ] RRT / RRT*

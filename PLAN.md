@@ -65,5 +65,5 @@
 
 - Python 3.10, 전용 가상환경 사용
 - 기본: NumPy, SciPy, Matplotlib
-- MPC와 궤적 최적화: CVXPY 또는 CasADi (2단계에서 결정)
+- QP: OSQP (MPC에서 사용), 비선형 궤적 최적화 도구는 4단계에서 결정
 - 강화학습: Gymnasium, HighwayEnv, PyTorch (6단계에서 추가)
