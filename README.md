@@ -6,7 +6,7 @@
 - **구현**: 핵심 알고리즘을 직접 작성한 코드
 - **실험 결과**: 같은 차량 모델과 시나리오에서 측정한 비교 결과
 
-> 기초, 차량 모델, 제어, 계획, 추정 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
+> 기초, 차량 모델, 제어, 계획, 추정, 학습 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
 
 ![학습 순서](assets/figures/learning_roadmap.svg)
 
@@ -53,8 +53,10 @@
   - [x] [Particle Filter](04_estimation/03_particle_filter/README.md)
   - [x] [ESKF](04_estimation/04_eskf/README.md)
 - **05 Learning**
-  - [ ] DQN / PPO / SAC
-  - [ ] 기존 제어기와 비교
+  - [x] [DQN](05_learning/01_dqn/README.md)
+  - [x] [PPO](05_learning/02_ppo/README.md)
+  - [x] [SAC](05_learning/03_sac/README.md)
+  - [x] [LQR, MPC와 비교](05_learning/02_ppo/README.md#6-실험)
 - **06 Integration**
   - [ ] 전체 스택 통합 주행
 

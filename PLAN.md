@@ -66,4 +66,4 @@
 - Python 3.10, 전용 가상환경 사용
 - 기본: NumPy, SciPy, Matplotlib
 - QP: OSQP (MPC와 경로 최적화에서 사용)
-- 강화학습: Gymnasium, HighwayEnv, PyTorch (6단계에서 추가)
+- 강화학습: PyTorch (`pip install -e ".[learning]"`)

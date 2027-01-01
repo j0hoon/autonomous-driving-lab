@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#FFFFFF"/>
+
+  <!-- ==================== ARROWS ==================== -->
+  <!-- car -> replay memory (1 new sample) -->
+  <line x1="273.20" y1="150.00" x2="518.10" y2="150.00" stroke="#EA580C" stroke-width="2.6"/>
+  <polygon points="526.60,150.00 515.60,154.60 515.60,145.40" fill="#EA580C"/>
+  <text x="400.00" y="132.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#EA580C">1 new sample</text>
+
+  <!-- replay memory -> critic Q (256 old samples) -->
+  <line x1="630.00" y1="197.40" x2="630.00" y2="354.10" stroke="#EA580C" stroke-width="2.6"/>
+  <polygon points="630.00,362.60 625.40,351.60 634.60,351.60" fill="#EA580C"/>
+  <text x="612.00" y="286.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#EA580C">256 old samples</text>
+
+  <!-- critic Q -> actor (which action is better) -->
+  <line x1="526.60" y1="410.00" x2="281.90" y2="410.00" stroke="#2563EB" stroke-width="2.6"/>
+  <polygon points="273.40,410.00 284.40,405.40 284.40,414.60" fill="#2563EB"/>
+  <text x="400.00" y="442.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#2563EB">which action is better</text>
+
+  <!-- actor -> car (action + noise) -->
+  <line x1="170.00" y1="362.60" x2="170.00" y2="205.70" stroke="#2563EB" stroke-width="2.6"/>
+  <polygon points="170.00,197.20 174.60,208.20 165.40,208.20" fill="#2563EB"/>
+  <text x="188.00" y="286.00" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#2563EB">action + noise</text>
+
+  <!-- ==================== BOXES ==================== -->
+  <!-- car (gray) -->
+  <rect x="68.00" y="104.00" width="204.00" height="92.00" rx="10" fill="#F3F4F6" stroke="#6B7280" stroke-width="2.4"/>
+  <text x="170.00" y="157.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">car</text>
+
+  <!-- replay memory (orange) -->
+  <rect x="528.00" y="104.00" width="204.00" height="92.00" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.8"/>
+  <text x="630.00" y="157.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#EA580C">replay memory</text>
+
+  <!-- critic Q (blue) -->
+  <rect x="528.00" y="364.00" width="204.00" height="92.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.8"/>
+  <text x="630.00" y="417.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#2563EB">critic <tspan font-style="italic">Q</tspan></text>
+
+  <!-- actor (blue) -->
+  <rect x="68.00" y="364.00" width="204.00" height="92.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.8"/>
+  <text x="170.00" y="417.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#2563EB">actor</text>
+</svg>
