@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#FFFFFF"/>
+
+  <!-- ==================== ARROWS ==================== -->
+  <!-- IMU -> nominal state (fast) -->
+  <line x1="200.00" y1="142.00" x2="325.50" y2="142.00" stroke="#111827" stroke-width="2.4"/>
+  <polygon points="334.00,142.00 323.00,146.60 323.00,137.40" fill="#111827"/>
+  <text x="267.00" y="126.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#2563EB">fast</text>
+
+  <!-- GPS -> error state (KF) (slow) -->
+  <line x1="200.00" y1="418.00" x2="325.50" y2="418.00" stroke="#111827" stroke-width="2.4"/>
+  <polygon points="334.00,418.00 323.00,422.60 323.00,413.40" fill="#111827"/>
+  <text x="267.00" y="402.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#EA580C">slow</text>
+
+  <!-- nominal state -> error state (predict) -->
+  <line x1="404.00" y1="192.00" x2="404.00" y2="359.50" stroke="#2563EB" stroke-width="2.6"/>
+  <polygon points="404.00,368.00 399.40,357.00 408.60,357.00" fill="#2563EB"/>
+  <text x="388.00" y="286.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#2563EB">predict</text>
+
+  <!-- error state -> nominal state (inject) -->
+  <line x1="508.00" y1="368.00" x2="508.00" y2="200.50" stroke="#EA580C" stroke-width="2.6"/>
+  <polygon points="508.00,192.00 512.60,203.00 503.40,203.00" fill="#EA580C"/>
+  <text x="524.00" y="286.00" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#EA580C">inject</text>
+
+  <!-- Self-loop on error state: reset to 0 -->
+  <path d="M 578.00,394.00 C 666.00,394.00 666.00,442.00 586.50,442.00" fill="none" stroke="#EA580C" stroke-width="2.6"/>
+  <polygon points="578.00,442.00 589.00,437.40 589.00,446.60" fill="#EA580C"/>
+  <text x="658.00" y="424.00" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#EA580C">reset to 0</text>
+
+  <!-- ==================== BOXES ==================== -->
+  <!-- IMU -->
+  <rect x="54.00" y="100.00" width="146.00" height="84.00" rx="10" fill="#F3F4F6" stroke="#6B7280" stroke-width="2.4"/>
+  <text x="127.00" y="149.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">IMU</text>
+
+  <!-- nominal state (blue) -->
+  <rect x="334.00" y="92.00" width="244.00" height="100.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.8"/>
+  <text x="456.00" y="149.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#2563EB">nominal state</text>
+
+  <!-- GPS -->
+  <rect x="54.00" y="376.00" width="146.00" height="84.00" rx="10" fill="#F3F4F6" stroke="#6B7280" stroke-width="2.4"/>
+  <text x="127.00" y="425.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">GPS</text>
+
+  <!-- error state (KF) (orange) -->
+  <rect x="334.00" y="368.00" width="244.00" height="100.00" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.8"/>
+  <text x="456.00" y="425.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#EA580C">error state (KF)</text>
+</svg>

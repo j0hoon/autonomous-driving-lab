@@ -6,7 +6,7 @@
 - **구현**: 핵심 알고리즘을 직접 작성한 코드
 - **실험 결과**: 같은 차량 모델과 시나리오에서 측정한 비교 결과
 
-> 기초, 차량 모델, 제어, 계획 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
+> 기초, 차량 모델, 제어, 계획, 추정 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
 
 ![학습 순서](assets/figures/learning_roadmap.svg)
 
@@ -48,9 +48,10 @@
   - [x] [최적화 기반 경로 계획](03_planning/05_path_optimization/README.md)
   - [x] [플래너 종합 비교](03_planning/06_comparison/README.md)
 - **04 Estimation**
-  - [ ] KF / EKF / UKF
-  - [ ] Particle Filter
-  - [ ] ESKF
+  - [x] [Kalman Filter](04_estimation/01_kalman_filter/README.md)
+  - [x] [EKF와 UKF](04_estimation/02_ekf_ukf/README.md)
+  - [x] [Particle Filter](04_estimation/03_particle_filter/README.md)
+  - [x] [ESKF](04_estimation/04_eskf/README.md)
 - **05 Learning**
   - [ ] DQN / PPO / SAC
   - [ ] 기존 제어기와 비교
