@@ -35,13 +35,13 @@
 **1단계. 원호의 반지름을 구한다.** 원호는 뒷바퀴 축에서 차량 방향에 접하므로, 현(chord) $l_d$에 대한 중심각은 $2\alpha$다. 현의 길이 공식에서
 
 $$
-l_d = 2R \sin\alpha \quad\Rightarrow\quad \kappa = \frac{1}{R} = \frac{2\sin\alpha}{l_d} \tag{1}
+l_d = 2R \sin\alpha \quad\Rightarrow\quad \kappa = \frac{1}{R} = \frac{2\sin\alpha}{l_d} \qquad (1)
 $$
 
 **2단계. 곡률을 조향각으로 바꾼다.** Kinematic bicycle model에서 $\tan\delta = L\kappa$이므로
 
 $$
-\delta = \arctan\left(\frac{2L\sin\alpha}{l_d}\right) \tag{2}
+\delta = \arctan\left(\frac{2L\sin\alpha}{l_d}\right) \qquad (2)
 $$
 
 이것이 Pure Pursuit의 전부다.
@@ -57,7 +57,7 @@ $$
 두 식을 합치면 2차 시스템이 된다.
 
 $$
-\ddot{e} + \frac{2v}{l_d}\dot{e} + \frac{2v^2}{l_d^2}e = 0, \qquad \omega_n = \frac{\sqrt{2}\,v}{l_d}, \quad \zeta = \frac{1}{\sqrt{2}} \tag{3}
+\ddot{e} + \frac{2v}{l_d}\dot{e} + \frac{2v^2}{l_d^2}e = 0, \qquad \omega_n = \frac{\sqrt{2}\,v}{l_d}, \quad \zeta = \frac{1}{\sqrt{2}} \qquad (3)
 $$
 
 감쇠비가 $l_d$와 무관하게 항상 0.707이다. 즉 **이상적인 차량에서는 아무리 가까이 봐도 불안정해지지 않는다.** 그렇다면 실제로 핸들이 흔들리는 이유는 무엇일까?
@@ -71,7 +71,7 @@ $$
 Routh 판정법을 적용하면 안정 조건은 다음과 같다.
 
 $$
-l_d > \tau v \tag{4}
+l_d > \tau v \qquad (4)
 $$
 
 제어 명령은 주기 $T_c$ 동안 유지되므로 평균 $T_c/2$의 지연이 더해진다. 이를 포함한 경계는 닫힌 식이 아니지만 수치로 풀 수 있고, $\tau = 0.2$ s, $T_c = 0.05$ s에서는 $l_d > 0.27v$가 된다.
