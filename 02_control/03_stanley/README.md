@@ -21,7 +21,7 @@ Pure Pursuit은 앞쪽의 한 점을 보고, Stanley는 **앞바퀴 바로 아�
 
 - **입력**: 앞바퀴 축의 횡방향 오차 $e_f$, 방향각 오차 $\theta_e$, 속도 $v$
 - **출력**: 조향각 $\delta$
-- **가정**: 타이어가 미끄러지지 않는다 (kinematic bicycle model)
+- **가정**: 타이어가 미끄러지지 않는다 ([kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.md))
 
 | 기호 | 의미 |
 | --- | --- |

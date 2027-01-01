@@ -2,7 +2,7 @@
 
 > **한 줄 요약**: 앞으로의 움직임을 예측해 한계를 지키는 가장 좋은 조향 계획을 세우고, 첫 번째 명령만 실행한 뒤 다시 계획한다.
 >
-> **먼저 읽기**: [LQR](../04_lqr/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/05_mpc/run.py`
+> **먼저 읽기**: [LQR](../04_lqr/README.md), [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/05_mpc/run.py`
 
 ![MPC 예측 구간](../../assets/figures/mpc_horizon.svg)
 
@@ -58,7 +58,7 @@ $$
 |u_k| \le \delta_{max}, \qquad |u_k - \delta_k| \le \tau\dot{\delta}_{max} \qquad (4)
 $$
 
-**4단계. QP로 푼다.** 식 (2)를 (3)에 넣으면 비용은 $\mathbf{U}$의 2차식, 제약은 1차식이다. 이런 문제를 quadratic program(QP)이라고 하며, 항상 전역 최적해를 빠르게 찾을 수 있다.
+**4단계. QP로 푼다.** 식 (2)를 (3)에 넣으면 비용은 $\mathbf{U}$의 2차식, 제약은 1차식이다. 이런 문제를 [quadratic program(QP)](../../00_foundations/02_least_squares_qp/README.md)이라고 하며, 항상 전역 최적해를 빠르게 찾을 수 있다.
 
 $$
 \min_{\mathbf{U}} \frac{1}{2}\mathbf{U}^T P \mathbf{U} + \mathbf{g}^T\mathbf{U} \quad \text{s.t.} \quad \mathbf{l} \le C\mathbf{U} \le \mathbf{h} \qquad (5)

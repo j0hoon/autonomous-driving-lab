@@ -2,7 +2,7 @@
 
 > **한 줄 요약**: 오차와 조향에 각각 비용을 매기고, 총비용이 가장 작은 피드백 게인을 계산한다.
 >
-> **먼저 읽기**: [PID](../01_pid/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/04_lqr/run.py`
+> **먼저 읽기**: [PID](../01_pid/README.md), [Frenet 좌표계](../../00_foundations/01_frenet/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/04_lqr/run.py`
 
 ![LQR 오차 상태](../../assets/figures/lqr_error_state.svg)
 
@@ -32,7 +32,7 @@ PID에서는 게인을 직접 골랐다. LQR은 질문을 바꾼다. "게인이 
 
 ## 3. 수식 유도
 
-**1단계. 오차의 움직임을 선형 모델로 쓴다.** 조향 지연을 상태에 포함하는 것이 중요하다.
+**1단계. 오차의 움직임을 선형 모델로 쓴다.** 앞의 두 식은 [Frenet 좌표계](../../00_foundations/01_frenet/README.md)의 식 (5)를 작은 오차에서 선형화한 것이다. 조향 지연을 상태에 포함하는 것이 중요하다.
 
 $$
 \dot{e} = v\theta_e, \qquad \dot{\theta}_e = \frac{v}{L}\delta - v\kappa, \qquad \dot{\delta} = \frac{u - \delta}{\tau} \qquad (1)

@@ -2,7 +2,7 @@
 
 > **한 줄 요약**: 경로 위 앞쪽의 한 점을 정하고, 그 점을 지나는 원호를 따라가도록 조향한다.
 >
-> **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/02_pure_pursuit/run.py`
+> **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/02_pure_pursuit/run.py`
 
 ![Pure Pursuit 기하](../../assets/figures/pure_pursuit_geometry.svg)
 
@@ -19,7 +19,7 @@
 
 - **입력**: 차량 상태 $(x, y, \theta)$, 기준 경로
 - **출력**: 조향각 $\delta$
-- **가정**: 타이어가 미끄러지지 않는다 (kinematic bicycle model)
+- **가정**: 타이어가 미끄러지지 않는다 ([kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.md))
 
 | 기호 | 의미 |
 | --- | --- |

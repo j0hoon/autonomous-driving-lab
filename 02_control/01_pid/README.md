@@ -2,7 +2,7 @@
 
 > **한 줄 요약**: 경로에서 벗어난 거리, 그 누적, 그 변화율에 각각 게인을 곱해 조향한다.
 >
-> **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/01_pid/run.py`
+> **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/01_pid/run.py`
 
 ![PID 횡방향 제어](../../assets/figures/pid_lateral.svg)
 
@@ -20,7 +20,7 @@
 
 - **입력**: 횡방향 오차 $e$, 방향각 오차 $\theta_e$
 - **출력**: 조향각 $\delta$
-- **가정**: 타이어가 미끄러지지 않는다 (kinematic bicycle model)
+- **가정**: 타이어가 미끄러지지 않는다 ([kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.md))
 
 | 기호 | 의미 |
 | --- | --- |

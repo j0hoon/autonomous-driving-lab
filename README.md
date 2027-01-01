@@ -6,7 +6,7 @@
 - **구현**: 핵심 알고리즘을 직접 작성한 코드
 - **실험 결과**: 같은 차량 모델과 시나리오에서 측정한 비교 결과
 
-> 제어 장을 공개했습니다. [Pure Pursuit](02_control/02_pure_pursuit/README.md)으로 시작하거나, [제어기 5종 비교](02_control/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
+> 기초, 차량 모델, 제어 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
 
 ![학습 순서](assets/figures/learning_roadmap.svg)
 
@@ -28,11 +28,11 @@
 ## 로드맵
 
 - **00 Foundations**
-  - [ ] 좌표 변환과 Frenet 좌표계
-  - [ ] 최소제곱과 QP
+  - [x] [좌표 변환과 Frenet 좌표계](00_foundations/01_frenet/README.md)
+  - [x] [최소제곱과 QP](00_foundations/02_least_squares_qp/README.md)
 - **01 Vehicle Models**
-  - [ ] Kinematic bicycle model
-  - [ ] Dynamic bicycle model과 타이어 모델
+  - [x] [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)
+  - [x] [Dynamic bicycle model과 타이어 모델](01_vehicle_models/02_dynamic_bicycle/README.md)
 - **02 Control**
   - [x] [PID](02_control/01_pid/README.md)
   - [x] [Pure Pursuit](02_control/02_pure_pursuit/README.md)
