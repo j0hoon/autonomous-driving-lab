@@ -32,11 +32,16 @@ console.log(JSON.stringify({ runs, critical: lags.map((lag) => A.criticalLookahe
 
 
 def boundary_points_match():
-    """The measured points drawn in the viewer must be the ones in results/tables.md."""
-    viewer = (ROOT / "docs" / "pure_pursuit" / "viewer.js").read_text(encoding="utf-8")
-    shown = json.loads(re.search(r"PYTHON_BOUNDARY = (.*);", viewer).group(1))
-    table = (ROOT / "02_control" / "02_pure_pursuit" / "results" / "tables.md").read_text(encoding="utf-8").split("## ")[1]
-    return shown == [[float(v), float(m)] for v, m in re.findall(r"^\| ([\d.]+) \|.*\| ([\d.]+) \|$", table, re.M)]
+    """The measured points drawn in the viewers must be the ones in results/tables.md."""
+    for topic in ("01_pid", "02_pure_pursuit", "03_stanley"):
+        viewer = (ROOT / "docs" / topic[3:] / "viewer.js").read_text(encoding="utf-8")
+        shown = json.loads(re.search(r"PYTHON_BOUNDARY = (.*);", viewer).group(1))
+        tables = (ROOT / "02_control" / topic / "results" / "tables.md").read_text(encoding="utf-8")
+        table = re.search(r"## 안정 경계[^\n]*\n(.*?)(?=\n## |\Z)", tables, re.S).group(1)
+        if shown != [[float(v), float(m)] for v, m in re.findall(r"^\| ([\d.]+) \|.*\| ([\d.]+) \|$", table, re.M)]:
+            print(f"FAIL {topic}: the viewer's boundary points differ from results/tables.md")
+            return False
+    return True
 
 
 def drive(case, nudge=0.0):

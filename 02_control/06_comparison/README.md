@@ -2,6 +2,8 @@
 
 > **한 줄 요약**: 제어기 5종을 같은 차량, 같은 도로, 같은 튜닝 절차로 비교한다.
 >
+> **줄임말**: PID(Proportional-Integral-Derivative, 비례-적분-미분) · LQR(Linear Quadratic Regulator, 선형 이차 조절기) · MPC(Model Predictive Control, 모델 예측 제어) · RMS(Root Mean Square, 제곱평균제곱근)
+>
 > **먼저 읽기**: [PID](../01_pid/README.md), [Pure Pursuit](../02_pure_pursuit/README.md), [Stanley](../03_stanley/README.md), [LQR](../04_lqr/README.md), [MPC](../05_mpc/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/06_comparison/run.py` (약 1~2분)
 
 ## 1. 무엇을 비교하는가
@@ -13,6 +15,10 @@
 | Stanley | 앞바퀴의 오차와 방향 | 간접 | 없음 | $k$ |
 | LQR | 오차 상태 | 현재 위치 | 없음 | $q, r$ |
 | MPC | 오차 상태, 미래 예측 | 앞쪽 1.5초 | 조향각, 조향 속도 | $q, r$ |
+
+![움직이는 예시](results/animation.gif)
+
+처음 오차가 없는 상황에서만 튜닝한 뒤 3 m 벗어나 출발한 모습이다. PID, Pure Pursuit, LQR은 경로를 떠나고, Stanley는 천천히, MPC는 빠르게 돌아온다.
 
 ## 2. 공정한 비교 방법
 
@@ -89,3 +95,11 @@ Stanley는 실패하지 않았지만 반대로 게인이 너무 작게 골라져
 - LQR과 MPC의 모델은 실제 시뮬레이션 차량의 파라미터를 그대로 안다. 실제 차량에서는 이 이점이 줄어든다.
 - PID에는 곡률 피드포워드가 없다. 넣으면 S자 도로의 오차가 줄어들 수 있다.
 - 계산 시간은 한 대의 PC에서 잰 Python 코드의 값이므로 상대적인 크기만 참고한다.
+
+## 참고 자료
+
+**논문**
+
+1. J. M. Snider, [Automatic Steering Methods for Autonomous Automobile Path Tracking](https://www.ri.cmu.edu/publications/automatic-steering-methods-for-autonomous-automobile-path-tracking/), CMU-RI-TR-09-08, 2009<br>Pure Pursuit, Stanley, LQR 계열을 같은 조건에서 비교한 보고서. 이 문서의 구성과 가장 비슷하다.
+2. B. Paden, M. Čáp, S. Z. Yong, D. Yershov, E. Frazzoli, [A Survey of Motion Planning and Control Techniques for Self-Driving Urban Vehicles](https://doi.org/10.1109/TIV.2016.2578706), IEEE Transactions on Intelligent Vehicles, 2016 ([무료 공개본](https://arxiv.org/abs/1604.07446))<br>제어기마다 가정하는 모델과 안정 조건을 표로 정리한 서베이.
+3. A. Sorniotti, P. Barber, S. De Pinto, [Path Tracking for Automated Driving: A Tutorial on Control System Formulations and Ongoing Research](https://doi.org/10.1007/978-3-319-31895-0_5), Automated Driving, Springer, 2016<br>제어기의 수식을 단계별로 설명하는 튜토리얼.

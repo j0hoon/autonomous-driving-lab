@@ -36,6 +36,8 @@ def solve(target, lower, upper, h, weights=Weights(), pin_start=True, max_second
     lower, upper = lower.copy(), upper.copy()
     if pin_start:
         lower[:2], upper[:2] = target[:2], target[:2]
+    if np.any(lower > upper):
+        return None
     # Scale the second-difference rows by h**2 so that every row has entries of order one.
     constraints = sparse.vstack([sparse.eye(n), h**2 * second], format="csc")
     limit = np.full(n - 2, h**2 * max_second)

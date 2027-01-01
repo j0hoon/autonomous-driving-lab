@@ -11,7 +11,8 @@ def network(inputs, outputs, width=64):
     return nn.Sequential(nn.Linear(inputs, width), nn.Tanh(), nn.Linear(width, width), nn.Tanh(), nn.Linear(width, outputs))
 
 
-def train(seed, steps=200_000, envs=32, length=64, epochs=10, batch=256, clip=0.2, every=10_000, params=VehicleParams()):
+def train(seed, steps=200_000, envs=32, length=64, epochs=10, batch=256, clip=0.2, every=10_000, params=VehicleParams(),
+          watch=lambda steps, net: None):
     """Return the learning curve as (environment steps, cost) pairs and the mean policy."""
     torch.manual_seed(seed)
     env = TrackingEnv(envs, seed, params=params)
@@ -24,6 +25,7 @@ def train(seed, steps=200_000, envs=32, length=64, epochs=10, batch=256, clip=0.
     tensor = lambda values: torch.as_tensor(values, dtype=torch.float32)
     policy = lambda obs: actor(tensor(obs)).detach().numpy()[:, 0]
     obs, curve, updates = tensor(env.reset()), [], steps // (envs * length)
+    watch(0, actor)
     for update in range(updates):
         optimizer.param_groups[0]["lr"] = 3e-4 * (1.0 - update / updates)
         rows = []
@@ -57,4 +59,5 @@ def train(seed, steps=200_000, envs=32, length=64, epochs=10, batch=256, clip=0.
         done = (update + 1) * envs * length
         if done // every > (done - envs * length) // every or update == updates - 1:
             curve.append((done, evaluate(policy, params=params)))
+            watch(done, actor)
     return curve, policy

@@ -2,6 +2,8 @@
 
 > **한 줄 요약**: 경로를 점의 열로 두고, 지나갈 수 있는 범위 안에서 가장 부드러운 모양을 QP로 한 번에 구한다.
 >
+> **줄임말**: QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리)
+>
 > **먼저 읽기**: [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md), [Frenet Lattice Planner](../04_frenet_lattice/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/05_path_optimization/run.py`
 
 ![통로와 경로](../../assets/figures/path_corridor.svg)
@@ -11,6 +13,10 @@
 Lattice는 정해 둔 모양 중에서 골랐다. 이번에는 모양을 정하지 않는다. 도로를 따라 일정한 간격으로 점을 놓고, 각 점이 좌우로 움직일 수 있는 범위를 정한 뒤, 가장 부드럽게 이어지는 위치를 한꺼번에 구한다. 양쪽 벽 사이에 탄력 있는 자를 넣고 놓는 것과 비슷하다.
 
 이 문제는 QP라서 하나뿐인 최적해를 빠르게 찾는다. 단, 장애물을 왼쪽으로 피할지 오른쪽으로 피할지는 먼저 정해야 한다. 핵심 질문은 이것이다. **최적화는 무엇을 풀어 주고, 무엇을 사람이 정해야 하는가?**
+
+![움직이는 예시](results/animation.gif)
+
+가운데 장애물이 옆으로 움직인다. 경로는 조금씩 변하다가 어느 순간 반대쪽으로 통째로 뛴다.
 
 ## 2. 문제 정의
 
@@ -169,5 +175,12 @@ $1 + (w_2/w_0)\omega^4 \ge 10$이어야 한다. $\omega = 2\pi/10 = 0.628$이므
 
 ## 참고 자료
 
+**논문**
+
+1. Y. Zhang, H. Sun, J. Zhou, J. Pan, J. Hu, J. Miao, [Optimal Vehicle Path Planning Using Quadratic Optimization for Baidu Apollo Open Platform](https://doi.org/10.1109/IV47402.2020.9304787), IEEE Intelligent Vehicles Symposium, 2020 ([무료 공개본](https://arxiv.org/abs/2112.02132))<br>통로 안에서 경로를 QP로 푸는 방식의 핵심 논문.
+2. P. Bender, Ö. Ş. Taş, J. Ziegler, C. Stiller, [The Combinatorial Aspect of Motion Planning: Maneuver Variants in Structured Environments](https://doi.org/10.1109/IVS.2015.7225909), IEEE Intelligent Vehicles Symposium, 2015 ([무료 공개본](https://publikationen.bibliothek.kit.edu/1000135905))<br>왼쪽과 오른쪽의 선택이 왜 별도의 문제인가.
+3. H. Fan et al., [Baidu Apollo EM Motion Planner](https://arxiv.org/abs/1807.08048), arXiv, 2018<br>어느 쪽으로 갈지 먼저 정하고 QP로 다듬는 두 단계 구조.
+
+**더 볼 것**
+
 - B. Stellato 외, *OSQP: An Operator Splitting Solver for Quadratic Programs*, Mathematical Programming Computation, 2020
-- Y. Zhang 외, *Optimal Vehicle Path Planning Using Quadratic Optimization for Baidu Apollo Open Platform*, IEEE Intelligent Vehicles Symposium, 2020

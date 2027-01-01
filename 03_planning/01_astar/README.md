@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 지금까지 온 거리와 남은 거리의 추정값을 더해, 가장 유망한 칸부터 살펴본다.
 >
+> **이름 풀이**: A\* = 에이 스타. 최적임을 뜻하는 별표를 붙인 이름
+>
+> **줄임말**: RRT(Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무)
+>
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/01_astar/run.py`
 
 ![A\* 탐색](../../assets/figures/astar_search.svg)
@@ -11,6 +15,10 @@
 지도를 격자로 나누면 길 찾기는 "어느 칸을 다음에 볼 것인가"라는 문제가 된다. Dijkstra는 출발점에서 가까운 칸부터 모든 방향으로 퍼져 나간다. A\*는 여기에 목표까지 남은 거리의 추정값을 더해 목표 쪽을 먼저 본다.
 
 추정은 틀릴 수 있다. 그래서 핵심 질문은 이것이다. **남은 거리를 어떻게 추정해야 빠르면서도 최단 경로를 놓치지 않는가?**
+
+![움직이는 예시](results/animation.gif)
+
+세 탐색이 같은 빠르기로 칸을 살펴본다. 휴리스틱이 클수록 먼저 닿지만 경로는 조금 길어진다.
 
 ## 2. 문제 정의
 
@@ -160,5 +168,12 @@ if new < cost.get((i, j), np.inf) - 1e-12:
 
 ## 참고 자료
 
-- P. E. Hart, N. J. Nilsson, B. Raphael, *A Formal Basis for the Heuristic Determination of Minimum Cost Paths*, IEEE Transactions on Systems Science and Cybernetics, 1968
+**논문**
+
+1. P. E. Hart, N. J. Nilsson, B. Raphael, [A Formal Basis for the Heuristic Determination of Minimum Cost Paths](https://doi.org/10.1109/TSSC.1968.300136), IEEE Transactions on Systems Science and Cybernetics, 1968<br>A\*의 원전. 최적성의 조건과 증명.
+2. E. W. Dijkstra, [A Note on Two Problems in Connexion with Graphs](https://doi.org/10.1007/BF01386390), Numerische Mathematik, 1959<br>휴리스틱이 0일 때의 기준 알고리즘.
+3. R. Dechter, J. Pearl, [Generalized Best-First Search Strategies and the Optimality of A\*](https://doi.org/10.1145/3828.3830), Journal of the ACM, 1985<br>휴리스틱이 살펴보는 노드의 수를 어떻게 정하는가.
+
+**더 볼 것**
+
 - [PathPlanning](https://github.com/zhm-real/PathPlanning): 탐색 기반 플래너 구현 모음

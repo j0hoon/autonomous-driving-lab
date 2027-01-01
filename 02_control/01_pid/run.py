@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import driving_gif
 from adlab.path import arc, straight
 from adlab.simulation import simulate
 from adlab.stability import boundary, decays, spectral_radius
@@ -54,6 +55,12 @@ def steady_error_experiment():
     return ["| $k_p$ | $k_i$ | 예측 정상 오차 [m] | 측정 [m] |", "| ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    cases = [(f"$k_d$ = {kd:g}: {note}", color, simulate(LateralPID(0.2, 0.0, kd), straight(), State(y=1.0, v=SPEED), PARAMS))
+             for kd, color, note in [(0.0, RED, "no damping, swings wider and wider"), (0.06, ORANGE, "slow to settle"), (0.15, BLUE, "settles")]]
+    driving_gif(RESULTS / "animation.gif", straight(), cases, 9.0, (-5, 5))
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -68,3 +75,4 @@ if __name__ == "__main__":
     tables = ["## 안정 경계", "", *stability_experiment(), "",
               "## 일정한 곡률에서의 정상 오차", "", *steady_error_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

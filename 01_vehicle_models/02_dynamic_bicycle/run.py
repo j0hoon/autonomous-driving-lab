@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import Car, save_gif
 from dynamic_bicycle import GRAVITY, DynamicParams, linear_tire, magic_formula, simulate
 
 RESULTS = pathlib.Path(__file__).parent / "results"
@@ -70,6 +71,36 @@ def grip_experiment():
               for a, k, l, n in zip(angles, kinematic, results["linear"], results["nonlinear"]))]
 
 
+def animation():
+    """Same steering angle and speed: the kinematic car asks for more grip than the tires have."""
+    vx, steer, dt = 20.0, np.deg2rad(4.0), 0.001
+    states = simulate(steer, vx, PARAMS, magic_formula, duration=6.0)
+    time = dt * np.arange(len(states))
+    motions = [("kinematic", GRAY, np.zeros(len(states)), np.full(len(states), kinematic_yaw_rate(steer, vx))),
+               ("dynamic", BLUE, *states.T)]
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.4), width_ratios=[1.2, 1])
+    axes[0].set(xlim=(-10, 90), ylim=(-8, 88), aspect="equal", xlabel="x [m]", ylabel="y [m]", title="20 m/s, steering 4 deg")
+    axes[1].axhline(PARAMS.friction * GRAVITY, color=RED, linestyle="--", label=r"friction limit $\mu g$")
+    axes[1].set(xlim=(0, 6), ylim=(0, 12), xlabel="time [s]", ylabel="speed x yaw rate [m/s$^2$]")
+    artists = []
+    for name, color, vy, rate in motions:
+        yaw = np.cumsum(rate) * dt
+        x = np.cumsum(vx * np.cos(yaw) - vy * np.sin(yaw)) * dt
+        y = np.cumsum(vx * np.sin(yaw) + vy * np.cos(yaw)) * dt
+        artists.append((x, y, yaw, vx * rate, axes[0].plot([], [], color=color, label=name)[0], Car(axes[0], color),
+                        axes[1].plot([], [], color=color, label=name)[0]))
+    axes[0].legend(loc="upper left")
+    axes[1].legend(loc="lower right")
+
+    def draw(k):
+        for x, y, yaw, accel, trail, car, curve in artists:
+            trail.set_data(x[:k + 1:20], y[:k + 1:20])
+            car.set(x[k], y[k], yaw[k], steer)
+            curve.set_data(time[:k + 1:20], accel[:k + 1:20])
+
+    save_gif(fig, draw, range(0, len(states), 100), RESULTS / "animation.gif")
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -85,3 +116,4 @@ if __name__ == "__main__":
               "## 속도와 정상 요 각속도 (조향각 0.5 deg)", "", *speed_experiment(), "",
               "## 조향각과 정상 횡가속도 (v = 15 m/s)", "", *grip_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

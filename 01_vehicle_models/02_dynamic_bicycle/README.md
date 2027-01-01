@@ -14,6 +14,10 @@
 
 천천히 달릴 때는 필요한 힘이 작아 슬립각도 거의 없다. 빠르게 달리면 힘이 커지고, 슬립각이 커지고, 결국 타이어가 더는 힘을 내지 못하는 한계에 이른다. 여기서 알고 싶은 것은 하나다. **Kinematic 모델은 언제까지 믿을 수 있는가?**
 
+![움직이는 예시](results/animation.gif)
+
+같은 속도와 조향각이다. Kinematic 모델은 마찰 한계보다 큰 힘이 필요한 원을 그리고, 타이어를 넣은 모델은 훨씬 크게 돈다.
+
 ## 2. 문제 정의
 
 - **입력**: 앞바퀴 조향각 $\delta$, 종방향 속도 $v_x$ (일정)
@@ -177,6 +181,13 @@ $v^2/R \leq \mu g$이므로 마른 노면에서는 $\sqrt{0.9 \times 9.81 \times
 
 ## 참고 자료
 
+**논문**
+
+1. P. Riekert, T. E. Schunck, [Zur Fahrmechanik des gummibereiften Kraftfahrzeugs](https://doi.org/10.1007/BF02086921), Ingenieur-Archiv, 1940<br>횡방향 동역학 자전거 모델의 원전 (독일어).
+2. E. Bakker, L. Nyborg, H. B. Pacejka, [Tyre Modelling for Use in Vehicle Dynamics Studies](https://doi.org/10.4271/870421), SAE Technical Paper 870421, 1987<br>Magic formula의 초기 원전. 계수의 물리적 의미.
+3. H. B. Pacejka, [Tire and Vehicle Dynamics, 3rd ed.](https://doi.org/10.1016/C2010-0-68548-8), Butterworth-Heinemann, 2012<br>언더스티어와 타이어 포화를 한 체계로 읽는 표준 교재.
+
+**더 볼 것**
+
 - R. Rajamani, *Vehicle Dynamics and Control*, 2nd ed., Springer, 2012
-- H. B. Pacejka, *Tire and Vehicle Dynamics*, 3rd ed., Butterworth-Heinemann, 2012
 - J. Kong et al., *Kinematic and Dynamic Vehicle Models for Autonomous Driving Control Design*, IEEE Intelligent Vehicles Symposium, 2015

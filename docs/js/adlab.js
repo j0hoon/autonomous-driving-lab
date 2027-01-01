@@ -22,6 +22,19 @@ const ADLab = (() => {
     });
   }
 
+  /** Value at one point, held constant beyond the ends like np.interp. */
+  function interp(x, xs, ys) {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+    let [low, high] = [0, xs.length - 1];
+    while (high - low > 1) {
+      const middle = (low + high) >> 1;
+      if (xs[middle] <= x) low = middle;
+      else high = middle;
+    }
+    return ys[low] + ((ys[high] - ys[low]) / (xs[high] - xs[low])) * (x - xs[low]);
+  }
+
   function gradient(values, s) {
     const n = values.length;
     return values.map((_, i) => {
@@ -46,7 +59,7 @@ const ADLab = (() => {
     const dx = gradient(x, s);
     const yaw = gradient(y, s).map((dy, i) => Math.atan2(dy, dx[i]));
     for (let i = 1; i < yaw.length; i += 1) yaw[i] = yaw[i - 1] + wrapAngle(yaw[i] - yaw[i - 1]);
-    return { x, y, yaw, s };
+    return { x, y, yaw, s, curvature: gradient(yaw, s) };
   }
 
   const grid = (length, count) => Array.from({ length: count }, (_, i) => (length * i) / (count - 1));
@@ -66,6 +79,11 @@ const ADLab = (() => {
     s_curve() {
       const x = grid(200, 4001);
       return makePath(x, x.map((value) => (6 * (1 - Math.cos((2 * Math.PI * value) / 100))) / 2));
+    },
+    arc() {
+      const angle = grid(3, 3001);
+      const x = [...Array.from({ length: 800 }, (_, i) => (40 * i) / 800), ...angle.map((a) => 40 + 50 * Math.sin(a))];
+      return makePath(x, [...new Array(800).fill(0), ...angle.map((a) => 50 * (1 - Math.cos(a)))]);
     },
   };
 
@@ -155,7 +173,7 @@ const ADLab = (() => {
     };
   }
 
-  return { CONTROL_DT, PARAMS, paths, purePursuit, criticalLookaheadTime, simulate, metrics, clip };
+  return { CONTROL_DT, PARAMS, paths, makePath, step, interp, nearestIndex, wrapAngle, purePursuit, criticalLookaheadTime, simulate, metrics, clip };
 })();
 
 if (typeof module !== "undefined") module.exports = ADLab;

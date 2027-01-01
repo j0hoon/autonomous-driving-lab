@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 경로에서 벗어난 거리, 그 누적, 그 변화율에 각각 게인을 곱해 조향한다.
 >
+> **이름 풀이**: PID = Proportional-Integral-Derivative, 비례-적분-미분
+>
+> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기)
+>
 > **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/01_pid/run.py`
 
 ![PID 횡방향 제어](../../assets/figures/pid_lateral.svg)
@@ -15,6 +19,10 @@
 - **I (과거)**: 오차가 계속 남아 있으면 조금씩 더 돌린다.
 
 이 주제의 핵심 질문은 하나다. **P만으로는 왜 안 되는가?**
+
+![움직이는 예시](results/animation.gif)
+
+위는 미분 항이 없어 점점 크게 흔들리다 경로를 떠난다. 미분 게인을 키우면 빠르게 가라앉는다.
 
 ## 2. 문제 정의
 
@@ -151,6 +159,14 @@ return 0.0, -(self.kp * lateral_error + self.ki * self.integral + self.kd * erro
 </details>
 
 ## 참고 자료
+
+**논문**
+
+1. N. Minorsky, [Directional Stability of Automatically Steered Bodies](https://doi.org/10.1111/j.1559-3584.1922.tb04958.x), Journal of the American Society for Naval Engineers, 1922<br>배의 자동 조타에서 출발한 PID의 원전.
+2. R. Marino, S. Scalzi, M. Netto, [Nested PID Steering Control for Lane Keeping in Autonomous Vehicles](https://doi.org/10.1016/j.conengprac.2011.08.005), Control Engineering Practice, 2011<br>차선 유지에 PID를 겹쳐 쓴 예.
+3. K. H. Ang, G. Chong, Y. Li, [PID Control System Analysis, Design, and Technology](https://doi.org/10.1109/TCST.2005.847331), IEEE Transactions on Control Systems Technology, 2005 ([무료 공개본](https://eprints.gla.ac.uk/3817/))<br>각 항의 역할, 튜닝, 적분 와인드업 정리.
+
+**더 볼 것**
 
 - K. J. Åström, R. M. Murray, *Feedback Systems*, Princeton University Press
 - [Algorithms for Automated Driving](https://github.com/thomasfermi/Algorithms-for-Automated-Driving)의 제어 장

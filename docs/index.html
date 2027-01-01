@@ -11,10 +11,47 @@
 <main>
   <h1>Autonomous Driving Lab 뷰어</h1>
   <p class="lead">값을 직접 바꿔 보며 알고리즘을 익히는 페이지다. 수식과 실험은 <a href="https://github.com/j0hoon/autonomous-driving-lab">GitHub 레포</a>에 있다.</p>
-  <section class="card">
-    <h2><a href="pure_pursuit/index.html">Pure Pursuit</a></h2>
-    <p>얼마나 앞을 봐야 하는가? 전방 주시 거리와 속도를 바꿔 흔들림이 시작되는 경계를 찾는다.</p>
-  </section>
+  <h2 class="chapter">기초</h2>
+  <div class="grid">
+    <a class="card tile" href="frenet/index.html"><b>Frenet 좌표계</b><span>도로를 따라 재면 무엇이 달라지는가? 점을 끌어 커브 안쪽으로 옮겨 본다.</span></a>
+    <a class="card tile" href="least_squares_qp/index.html"><b>최소제곱과 QP</b><span>Quadratic Programming, 이차 계획법. 최적해를 범위에 맞춰 잘라내면 왜 틀리는가?</span></a>
+  </div>
+  <h2 class="chapter">차량 모델</h2>
+  <div class="grid">
+    <a class="card tile" href="kinematic_bicycle/index.html"><b>Kinematic Bicycle</b><span>계산 간격이 크면 어디가 틀리는가? 적분 방법에 따라 원이 나선이 된다.</span></a>
+    <a class="card tile" href="dynamic_bicycle/index.html"><b>Dynamic Bicycle</b><span>빠르게 달리면 왜 덜 도는가? 속도를 올려 타이어의 한계를 찾는다.</span></a>
+  </div>
+  <h2 class="chapter">제어</h2>
+  <div class="grid">
+    <a class="card tile" href="pid/index.html"><b>PID</b><span>Proportional-Integral-Derivative, 비례-적분-미분. 미분 항이 없으면 왜 흔들리는가?</span></a>
+    <a class="card tile" href="pure_pursuit/index.html"><b>Pure Pursuit</b><span>얼마나 앞을 봐야 하는가? 흔들림이 시작되는 경계를 찾는다.</span></a>
+    <a class="card tile" href="stanley/index.html"><b>Stanley</b><span>왜 앞바퀴를 기준으로 삼는가? 속도를 바꿔도 오차가 줄어드는 빠르기가 그대로인지 확인한다.</span></a>
+    <a class="card tile" href="lqr/index.html"><b>LQR</b><span>Linear Quadratic Regulator, 선형 이차 조절기. 이득을 손으로 맞추지 않으려면?</span></a>
+    <a class="card tile" href="mpc/index.html"><b>MPC</b><span>Model Predictive Control, 모델 예측 제어. 핸들의 한계를 미리 알면 무엇이 달라지는가?</span></a>
+    <a class="card tile" href="control_comparison/index.html"><b>제어기 비교</b><span>다섯 제어기를 같은 조건에서 함께 달리게 한다.</span></a>
+  </div>
+  <h2 class="chapter">경로 계획</h2>
+  <div class="grid">
+    <a class="card tile" href="astar/index.html"><b>A*</b><span>벽을 직접 그리고, 추정값이 탐색을 얼마나 줄이는지 본다.</span></a>
+    <a class="card tile" href="hybrid_astar/index.html"><b>Hybrid A*</b><span>차가 실제로 따라갈 수 있는 길만 찾는다. 시작과 목표의 방향을 돌려 본다.</span></a>
+    <a class="card tile" href="rrt_star/index.html"><b>RRT와 RRT*</b><span>Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무. 아무 데나 찍어도 길을 찾을 수 있는가?</span></a>
+    <a class="card tile" href="frenet_lattice/index.html"><b>Frenet Lattice</b><span>매 순간 궤적 후보를 수십 개 만든다. 장애물을 끌어 길을 막아 본다.</span></a>
+    <a class="card tile" href="path_optimization/index.html"><b>경로 최적화</b><span>장애물의 왼쪽과 오른쪽, 어느 쪽이 나은가? 여덟 가지 조합을 비교한다.</span></a>
+    <a class="card tile" href="planning_comparison/index.html"><b>플래너 비교</b><span>짧은 길이 좋은 길인가? 계획한 선을 실제 차로 달려 본다.</span></a>
+  </div>
+  <h2 class="chapter">상태 추정</h2>
+  <div class="grid">
+    <a class="card tile" href="kalman_filter/index.html"><b>Kalman Filter</b><span>예측과 측정 중 무엇을 얼마나 믿는가? 일부러 틀린 잡음을 알려 준다.</span></a>
+    <a class="card tile" href="ekf_ukf/index.html"><b>EKF와 UKF</b><span>Extended / Unscented Kalman Filter, 확장 / 무향 칼만 필터. 휘어진 측정을 어떻게 다루는가?</span></a>
+    <a class="card tile" href="particle_filter/index.html"><b>Particle Filter</b><span>처음에 어디 있는지 전혀 모른다면? 가설 수만 개를 뿌리고 지워 나간다.</span></a>
+    <a class="card tile" href="eskf/index.html"><b>ESKF</b><span>Error-State Kalman Filter, 오차 상태 칼만 필터. GPS가 끊겨도 어디 있는지 알 수 있는가?</span></a>
+  </div>
+  <h2 class="chapter">강화학습</h2>
+  <div class="grid">
+    <a class="card tile" href="learning/index.html?algo=dqn"><b>DQN</b><span>Deep Q-Network. 각도 9개만으로 운전할 수 있는가?</span></a>
+    <a class="card tile" href="learning/index.html?algo=ppo"><b>PPO</b><span>Proximal Policy Optimization. 학습 단계를 옮기며 정책이 다듬어지는 과정을 본다.</span></a>
+    <a class="card tile" href="learning/index.html?algo=sac"><b>SAC</b><span>Soft Actor-Critic. 옛 경험을 다시 쓰면 얼마나 빨리 배우는가?</span></a>
+  </div>
 </main>
 </body>
 </html>

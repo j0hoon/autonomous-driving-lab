@@ -5,6 +5,8 @@
 - **수식 정리**: 문제 정의부터 최종 식까지의 유도 과정
 - **구현**: 핵심 알고리즘을 직접 작성한 코드
 - **실험 결과**: 같은 차량 모델과 시나리오에서 측정한 비교 결과
+- **애니메이션과 뷰어**: 주제마다 움직이는 예시, 그리고 값을 바꿔 보는 뷰어 ([docs/](docs)를 내려받아 `docs/index.html`을 열면 됩니다)
+- **대표 논문**: 주제마다 3편과 고른 이유
 
 > 기초, 차량 모델, 제어, 계획, 추정, 학습 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
 
@@ -22,6 +24,7 @@
 | `05_learning/` | 강화학습 기반 주행 |
 | `06_integration/` | 추정, 계획, 제어 통합 |
 | `adlab/` | 공용 차량 모델, 시나리오, 평가 지표 |
+| `docs/` | 브라우저에서 조작하는 뷰어 |
 
 장 폴더는 해당 주제를 시작할 때 추가합니다. 진행 계획은 [PLAN.md](PLAN.md), 작성 규칙은 [docs/STYLE.md](docs/STYLE.md)에 있습니다.
 
@@ -29,33 +32,33 @@
 
 - **00 Foundations**
   - [x] [좌표 변환과 Frenet 좌표계](00_foundations/01_frenet/README.md)
-  - [x] [최소제곱과 QP](00_foundations/02_least_squares_qp/README.md)
+  - [x] [최소제곱과 QP](00_foundations/02_least_squares_qp/README.md) (QP: Quadratic Programming, 이차 계획법)
 - **01 Vehicle Models**
   - [x] [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)
   - [x] [Dynamic bicycle model과 타이어 모델](01_vehicle_models/02_dynamic_bicycle/README.md)
 - **02 Control**
-  - [x] [PID](02_control/01_pid/README.md)
+  - [x] [PID](02_control/01_pid/README.md): Proportional-Integral-Derivative, 비례-적분-미분 제어
   - [x] [Pure Pursuit](02_control/02_pure_pursuit/README.md)
   - [x] [Stanley](02_control/03_stanley/README.md)
-  - [x] [LQR](02_control/04_lqr/README.md)
-  - [x] [MPC](02_control/05_mpc/README.md)
+  - [x] [LQR](02_control/04_lqr/README.md): Linear Quadratic Regulator, 선형 이차 조절기
+  - [x] [MPC](02_control/05_mpc/README.md): Model Predictive Control, 모델 예측 제어
   - [x] [제어기 종합 비교](02_control/06_comparison/README.md)
 - **03 Planning**
   - [x] [A\*](03_planning/01_astar/README.md)
   - [x] [Hybrid A\*](03_planning/02_hybrid_astar/README.md)
-  - [x] [RRT와 RRT\*](03_planning/03_rrt_star/README.md)
+  - [x] [RRT와 RRT\*](03_planning/03_rrt_star/README.md): Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무
   - [x] [Frenet Lattice Planner](03_planning/04_frenet_lattice/README.md)
   - [x] [최적화 기반 경로 계획](03_planning/05_path_optimization/README.md)
   - [x] [플래너 종합 비교](03_planning/06_comparison/README.md)
 - **04 Estimation**
   - [x] [Kalman Filter](04_estimation/01_kalman_filter/README.md)
-  - [x] [EKF와 UKF](04_estimation/02_ekf_ukf/README.md)
+  - [x] [EKF와 UKF](04_estimation/02_ekf_ukf/README.md): Extended Kalman Filter, 확장 칼만 필터 / Unscented Kalman Filter, 무향 칼만 필터
   - [x] [Particle Filter](04_estimation/03_particle_filter/README.md)
-  - [x] [ESKF](04_estimation/04_eskf/README.md)
+  - [x] [ESKF](04_estimation/04_eskf/README.md): Error-State Kalman Filter, 오차 상태 칼만 필터
 - **05 Learning**
-  - [x] [DQN](05_learning/01_dqn/README.md)
-  - [x] [PPO](05_learning/02_ppo/README.md)
-  - [x] [SAC](05_learning/03_sac/README.md)
+  - [x] [DQN](05_learning/01_dqn/README.md): Deep Q-Network
+  - [x] [PPO](05_learning/02_ppo/README.md): Proximal Policy Optimization
+  - [x] [SAC](05_learning/03_sac/README.md): Soft Actor-Critic
   - [x] [LQR, MPC와 비교](05_learning/02_ppo/README.md#6-실험)
 - **06 Integration**
   - [ ] 전체 스택 통합 주행
@@ -88,7 +91,7 @@ $$
 
 | 지표 | 설명 |
 | --- | --- |
-| 추종 오차 | 횡방향 오차와 방향각 오차의 RMS 및 최댓값 |
+| 추종 오차 | 횡방향 오차와 방향각 오차의 RMS(Root Mean Square, 제곱평균제곱근) 및 최댓값 |
 | 충돌률 | 전체 시나리오 중 충돌이 발생한 비율 |
 | 승차감 | 가속도, 저크, 조향 변화율 |
 | 계산 시간 | 제어 주기당 평균 및 최대 계산 시간 |

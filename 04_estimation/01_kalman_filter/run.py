@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import save_gif
 from kalman import constant_velocity, expected_error, predict, steady_gain, update
 
 RESULTS = pathlib.Path(__file__).parent / "results"
@@ -92,6 +93,29 @@ def consistency_experiment(states, readings):
             "| ---: | ---: | ---: | ---: | ---: |", *table]
 
 
+def animation(states, readings):
+    """The same drive seen by three filters that assume different acceleration noise."""
+    cases = [(0.03, RED, "trusts the model too much"), (1.0, BLUE, "knows the true noise"), (30.0, ORANGE, "trusts GPS too much")]
+    runs = [run_filter(states, readings, ACCEL_STD * scale) for scale, _, _ in cases]
+    gps, x = readings[0, :, 0] - states[0, :, 0], np.linspace(-5.0, 5.0, 400)
+    fig, axes = plt.subplots(3, 1, figsize=(8, 5.4), sharex=True)
+    artists = []
+    for ax, (_, color, _) in zip(axes, cases):
+        ax.axvline(0.0, color="#111827", linewidth=1)
+        ax.set(xlim=(-5, 5), ylim=(0, 1.15), yticks=[])
+        artists.append((ax.plot([], [], color=color, linewidth=2)[0], ax.plot([], [], "o", color=GRAY, markersize=6)[0]))
+    axes[-1].set_xlabel("position relative to the real car [m]   (dot: GPS reading, curve: what the filter believes)")
+
+    def draw(k):
+        for ax, (scale, _, note), (errors, _, stds, _, _), (curve, dot) in zip(axes, cases, runs, artists):
+            error, std = errors[k, 0, 0], stds[k, 0]
+            curve.set_data(x, np.exp(-0.5 * ((x - error) / std) ** 2))
+            dot.set_data([gps[k]], [0.05])
+            ax.set_title(f"assumed noise x {scale:g}: {note}. error {error:+.2f} m = {abs(error) / std:.1f} sigma", loc="left", fontsize=10)
+
+    save_gif(fig, draw, range(100, 200), RESULTS / "animation.gif", fps=8)
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -107,3 +131,4 @@ if __name__ == "__main__":
     tables = ["## 정상 상태 이득", "", *gain_experiment(*data), "",
               "## 잡음을 잘못 가정했을 때", "", *consistency_experiment(*data), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation(*data)

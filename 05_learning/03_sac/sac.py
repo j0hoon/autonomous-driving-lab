@@ -22,7 +22,7 @@ def sample(actor, obs):
     return torch.tanh(raw), dist.log_prob(raw) - squash
 
 
-def train(seed, steps=200_000, envs=16, batch=256, target_entropy=-1.0, every=10_000, gamma=GAMMA):
+def train(seed, steps=200_000, envs=16, batch=256, target_entropy=-1.0, every=10_000, gamma=GAMMA, watch=lambda steps, net: None):
     """Return the learning curve as (environment steps, cost) pairs and the mean policy."""
     torch.manual_seed(seed)
     rng, env = np.random.default_rng(seed), TrackingEnv(envs, seed)
@@ -37,6 +37,7 @@ def train(seed, steps=200_000, envs=16, batch=256, target_entropy=-1.0, every=10
     tensor = lambda values: torch.as_tensor(values, dtype=torch.float32)
     policy = lambda obs: np.tanh(actor(tensor(obs)).detach().numpy()[:, 0])
     memory, obs, curve = np.zeros((steps, 8), dtype=np.float32), env.reset(), []
+    watch(0, actor)
     for k in range(steps // envs):
         action = sample(actor, tensor(obs))[0].detach().numpy()[:, 0]
         following, reward, reached, _ = env.step(action)
@@ -65,4 +66,5 @@ def train(seed, steps=200_000, envs=16, batch=256, target_entropy=-1.0, every=10
                     a.lerp_(b, 0.005)
         if (k + 1) % (every // envs) == 0:
             curve.append(((k + 1) * envs, evaluate(policy)))
+            watch((k + 1) * envs, actor)
     return curve, policy

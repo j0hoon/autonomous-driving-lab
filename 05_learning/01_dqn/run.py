@@ -9,6 +9,7 @@ import numpy as np
 import torch
 from scipy.linalg import solve_discrete_are
 
+from adlab.animation import learning_gif, probe
 from adlab.lateral_model import discrete_error_model
 from adlab.simulation import CONTROL_DT
 from adlab.tracking_env import OBS_SCALE, Q_HEADING, Q_LATERAL, R_STEER, TrackingEnv, evaluate
@@ -54,11 +55,21 @@ def job(task):
     return curve, np.median(gap), np.median(np.abs(error)), costs.min(axis=1).std()
 
 
+def snapshots(_=None):
+    """Train once more with seed 0 and probe the policy after every evaluation."""
+    torch.set_num_threads(1)
+    taken, tensor = [], lambda obs: torch.as_tensor(obs, dtype=torch.float32)
+    train(0, watch=lambda steps, net: taken.append((steps, probe(lambda obs: action_set(9)[net(tensor(obs)).detach().numpy().argmax(1)]))))
+    return taken
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     tasks = [(case, seed) for case in CASES for seed in range(SEEDS)]
     with ProcessPoolExecutor() as pool:
+        taken = pool.submit(snapshots)
         outcomes = list(pool.map(job, tasks))
+        taken = taken.result()
     gain = riccati()[1]
     lqr = evaluate(lambda obs: -(obs * OBS_SCALE) @ gain / PARAMS.max_steer)
     floors = {n: evaluate(lambda obs: action_set(n)[action_costs(obs, n).argmin(1)]) for n in (3, 5, 9, 17, 33)}
@@ -85,3 +96,4 @@ if __name__ == "__main__":
     fig.tight_layout()
     fig.savefig(RESULTS / "learning.png", dpi=150)
     (RESULTS / "tables.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    learning_gif(RESULTS / "animation.gif", "DQN", taken)

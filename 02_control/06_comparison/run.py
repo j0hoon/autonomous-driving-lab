@@ -11,6 +11,7 @@ CHAPTER = pathlib.Path(__file__).parents[1]
 for topic in ("01_pid", "02_pure_pursuit", "03_stanley", "04_lqr", "05_mpc"):
     sys.path.insert(0, str(CHAPTER / topic))
 
+from adlab.animation import driving_gif
 from adlab.path import lane_change, s_curve
 from adlab.simulation import metrics, simulate
 from adlab.vehicle import State, VehicleParams
@@ -60,6 +61,13 @@ def tune(make, grid, offsets):
     return min(options, key=lambda gains: sum(score(run(make(**gains), lane_change(), y0)) for y0 in offsets))
 
 
+def animation(tuned):
+    """Gains tuned without any initial error, then started 3 m away from the path."""
+    path, y0 = SCENARIOS["s_curve, 3 m offset"]
+    cases = [(name, COLORS[name], run(CANDIDATES[name][0](**gains), path, y0)) for name, gains in tuned.items()]
+    driving_gif(RESULTS / "animation.gif", path, cases, 9.0, (-3, 9))
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     lines = []
@@ -87,5 +95,7 @@ if __name__ == "__main__":
         fig.tight_layout()
         fig.savefig(RESULTS / f"{tuning}.png", dpi=150)
         plt.close(fig)
+        if tuning == "nominal":
+            animation(tuned)
         lines.append("")
     (RESULTS / "tables.md").write_text("\n".join(lines), encoding="utf-8")

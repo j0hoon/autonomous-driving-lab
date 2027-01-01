@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import trapezoid
 
+from adlab.animation import Car, save_gif
 from adlab.path import arc, straight
 from adlab.road import Road, draw_road, obstacle_road
 from lattice import LatticePlanner, drive, evaluate, quintic, to_cartesian
@@ -95,8 +96,43 @@ def sampling_experiment():
             "| ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """Candidates at every replanning step: rejected, feasible and chosen."""
+    from matplotlib.collections import LineCollection
+
+    road = obstacle_road()
+    planner = LatticePlanner(road, np.linspace(-road.half_width, road.half_width, 9))
+    fig, ax = plt.subplots(figsize=(9, 3.2))
+    draw_road(ax, road, 200.0)
+    rejected, feasible = (ax.add_collection(LineCollection([], colors=c, linewidths=0.8)) for c in ("#FCA5A5", GREEN))
+    chosen, = ax.plot([], [], color=ORANGE, linewidth=2.5)
+    driven, = ax.plot([], [], color=BLUE, linewidth=2)
+    car, track, memory = Car(ax, BLUE), [], {"s": (0.0, SPEED, 0.0), "d": (0.0, 0.0, 0.0), "plan": None, "age": 0.0}
+
+    def draw(_):
+        _, _, x, y, good, _ = planner.candidates(memory["s"], memory["d"])
+        lines = np.stack([x, y], axis=-1)
+        rejected.set_segments(lines[~good])
+        feasible.set_segments(lines[good])
+        new = planner.plan(memory["s"], memory["d"])
+        if new is not None:
+            memory.update(plan=new, age=0.0)
+        plan, t = memory["plan"], np.linspace(memory["age"], memory["plan"].duration, 40)
+        px, py, yaw, _, _ = to_cartesian(road, t, evaluate(plan.s, t), evaluate(plan.d, t))
+        chosen.set_data(px, py)
+        track.append((px[0], py[0]))
+        driven.set_data(*np.array(track).T)
+        car.set(px[0], py[0], yaw[0])
+        ax.set(xlim=(px[0] - 12.0, px[0] + 58.0), title=f"{good.sum()} of {len(good)} candidates are feasible")
+        memory["age"] += 0.2
+        memory["s"], memory["d"] = plan.state(memory["age"])
+
+    save_gif(fig, draw, range(72), RESULTS / "animation.gif", fps=8)
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     tables = ["## 차선 변경 시간과 횡가속도 (폭 3.5 m, 10 m/s)", "", *lane_change_experiment(), "",
               "## 후보 수 (장애물 3개, 0.2초마다 재계획)", "", *sampling_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

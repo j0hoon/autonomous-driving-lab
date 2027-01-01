@@ -7,6 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import Car, save_gif
 from adlab.vehicle import wrap_angle
 from filters import EKF, UKF, motion, measure, sigma_points
 
@@ -41,7 +42,7 @@ def transform_experiment():
             *(f"| {d:g} | {a:.3f} | {b:.3f} | {c:.3f} | {e:.3f} |" for d, (a, b, c, e) in zip(degrees, rows))]
 
 
-def drive(estimator, position_std, seed):
+def drive(estimator, position_std, seed, track=None):
     """One run on an S-shaped drive; landmarks are seen one at a time in turn."""
     rng = np.random.default_rng(seed)
     P = np.diag([position_std**2, position_std**2, HEADING_STD**2])
@@ -60,6 +61,8 @@ def drive(estimator, position_std, seed):
         error[2] = wrap_angle(error[2])
         errors.append(error)
         nees.append(error @ np.linalg.solve(P, error))
+        if track is not None:
+            track.append((truth, x, P))
     return np.array(errors), np.array(nees), elapsed / STEPS * 1e3
 
 
@@ -87,6 +90,35 @@ def position_experiment():
             "| ---: | --- | ---: | ---: | ---: | ---: | ---: |", *table]
 
 
+def animation():
+    """Both filters start from the same wrong guess; ellipses are their own 2 sigma."""
+    tracks = {name: [] for name, _, _ in FILTERS}
+    for name, estimator, _ in FILTERS:
+        drive(estimator, 10.0, 3, tracks[name])
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.4))
+    artists, angle = [], np.linspace(0.0, 2.0 * np.pi, 60)
+    for ax, (_, _, color) in zip(axes, FILTERS):
+        ax.plot(*LANDMARKS.T, "^", color="#111827")
+        ax.set(xlim=(-25, 65), ylim=(-25, 35), aspect="equal", xlabel="x [m]")
+        artists.append((ax.plot([], [], color=GRAY)[0], Car(ax, GRAY), ax.plot([], [], color=color)[0], Car(ax, color),
+                        ax.plot([], [], color=color, linewidth=1.5)[0], ax.plot([], [], "--", color=ORANGE, linewidth=1)[0]))
+
+    def draw(k):
+        for ax, (name, _, _), (road, real, trail, car, ellipse, ray) in zip(axes, FILTERS, artists):
+            truth, x, P = tracks[name][k]
+            road.set_data(*np.array([row[0][:2] for row in tracks[name][:k + 1]]).T)
+            trail.set_data(*np.array([row[1][:2] for row in tracks[name][:k + 1]]).T)
+            real.set(*truth)
+            car.set(*x)
+            values, vectors = np.linalg.eigh(P[:2, :2])
+            ellipse.set_data(*(x[:2, None] + vectors * 2.0 * np.sqrt(values) @ np.array([np.cos(angle), np.sin(angle)])))
+            ray.set_data(*np.array([truth[:2], LANDMARKS[k % len(LANDMARKS)]]).T)
+            error = np.append(x[:2] - truth[:2], wrap_angle(x[2] - truth[2]))
+            ax.set_title(f"{name}, t = {(k + 1) * DT:.1f} s: error {np.hypot(*error[:2]):.2f} m, NEES {error @ np.linalg.solve(P, error):.0f}", fontsize=10)
+
+    save_gif(fig, draw, range(70), RESULTS / "animation.gif", fps=6)
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -101,3 +133,4 @@ if __name__ == "__main__":
     tables = ["## 비선형 변환 하나의 평균", "", *transform_experiment(), "",
               "## 초기 위치가 불확실할 때", "", *position_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

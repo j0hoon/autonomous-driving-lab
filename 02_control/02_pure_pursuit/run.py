@@ -127,7 +127,7 @@ def animation():
         axes[0].set_xlim(logs[1].x[min(k, len(logs[1].t) - 1)] - 15.0, logs[1].x[min(k, len(logs[1].t) - 1)] + 30.0)
 
     frames = range(0, round(10.0 / CONTROL_DT), 2)
-    FuncAnimation(fig, draw, frames=frames).save(RESULTS / "pure_pursuit.gif", writer=PillowWriter(fps=10), dpi=90)
+    FuncAnimation(fig, draw, frames=frames).save(RESULTS / "animation.gif", writer=PillowWriter(fps=10), dpi=90)
     plt.close(fig)
 
 

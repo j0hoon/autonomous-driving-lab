@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import Car, save_gif
 from adlab.vehicle import State, VehicleParams, step
 from integrators import euler, midpoint, rk4
 
@@ -78,6 +79,29 @@ def steer_lag_experiment():
     return ["| 조향 명령 [deg] | 예측 63% 도달 시간 [s] | 측정 [s] |", "| ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """One circle with a large time step: Euler spirals out, the midpoint method stays on the circle."""
+    cases = [("Euler", euler, RED), ("midpoint", midpoint, BLUE)]
+    runs, angle = [integrate(method, 0.5)[0] for _, method, _ in cases], np.linspace(0.0, 2.0 * np.pi, 200)
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.6))
+    artists = []
+    for ax, (_, _, color) in zip(axes, cases):
+        ax.plot(RADIUS * np.sin(angle), RADIUS * (1.0 - np.cos(angle)), "--", color="#6B7280")
+        ax.set(xlim=(-38, 38), ylim=(-12, 66), aspect="equal", xlabel="x [m]")
+        artists.append((ax.plot([], [], "o-", color=color, markersize=3)[0], Car(ax, color)))
+
+    def draw(k):
+        for ax, (name, _, _), poses, (trail, car) in zip(axes, cases, runs, artists):
+            i = min(k, len(poses) - 1)
+            turned = SPEED / RADIUS * 0.5 * i
+            error = np.hypot(poses[i, 0] - RADIUS * np.sin(turned), poses[i, 1] - RADIUS * (1.0 - np.cos(turned)))
+            trail.set_data(*poses[:i + 1, :2].T)
+            car.set(*poses[i], STEER)
+            ax.set_title(f"{name}, dt = 0.5 s: error {error:.2f} m")
+
+    save_gif(fig, draw, range(len(runs[0]) + 6), RESULTS / "animation.gif", fps=5)
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -92,3 +116,4 @@ if __name__ == "__main__":
     tables = ["## 적분 방법과 위치 오차", "", *integration_experiment(), "",
               "## 조향 액추에이터의 계단 응답", "", *steer_lag_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import save_gif
 from adlab.world import TWO_WALLS_GOAL, TWO_WALLS_START, World, draw_world, two_walls
 from rrt_star import rrt, shortest_path
 
@@ -81,7 +82,33 @@ def passage_experiment():
             f"로그-로그 기울기 {slope:.2f}"]
 
 
+def animation():
+    """The same random samples grow both trees; only RRT* rewires them."""
+    from matplotlib.collections import LineCollection
+
+    world = two_walls()
+    inflated, counts = world.inflated(MARGIN), np.unique(np.geomspace(20, 2000, 36).round().astype(int))
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
+    artists = []
+    for ax in axes:
+        draw_world(ax, world)
+        ax.plot(*TWO_WALLS_GOAL[:2], "o", color=RED)
+        artists.append((ax.add_collection(LineCollection([], colors="#93C5FD", linewidths=0.6)),
+                        ax.plot([], [], color=ORANGE, linewidth=2)[0]))
+
+    def draw(k):
+        count = int(counts[min(k, len(counts) - 1)])
+        for ax, name, (tree, line) in zip(axes, ("RRT", "RRT*"), artists):
+            run = rrt(inflated, TWO_WALLS_START, TWO_WALLS_GOAL, count, 0, name == "RRT*")
+            tree.set_segments(np.stack([run.nodes[1:], run.nodes[run.parents[1:]]], axis=1))
+            line.set_data(*(([], []) if run.path is None else run.path.T))
+            ax.set_title(f"{name}, {count} samples: " + ("no path yet" if run.path is None else f"{run.cost:.1f} m"), fontsize=10)
+
+    save_gif(fig, draw, range(len(counts) + 6), RESULTS / "animation.gif", fps=5)
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     tables = ["## 수렴", "", *convergence_experiment(), "", "## 좁은 통로", "", *passage_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

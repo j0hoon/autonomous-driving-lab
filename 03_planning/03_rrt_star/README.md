@@ -2,6 +2,8 @@
 
 > **한 줄 요약**: 무작위로 찍은 점을 향해 나무를 키우고, RRT\*는 새 점이 생길 때마다 주변 가지를 더 짧게 다시 잇는다.
 >
+> **이름 풀이**: RRT = Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무
+>
 > **먼저 읽기**: [A\*](../01_astar/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/03_rrt_star/run.py` (약 1~3분)
 
 ![RRT\* 재연결](../../assets/figures/rrt_rewire.svg)
@@ -11,6 +13,10 @@
 A\*는 공간을 격자로 빠짐없이 나눈다. 차원이 늘면 칸이 너무 많아진다. RRT는 격자를 버리고 무작위로 점을 찍어, 가장 가까운 가지를 그쪽으로 조금씩 뻗는다. 빈 공간이 넓은 쪽으로 가지가 빠르게 퍼진다.
 
 그런데 먼저 찾은 길이 좋은 길이라는 보장은 없다. **표본을 계속 늘리면 경로도 계속 좋아지는가?** RRT와 RRT\*는 이 질문에서 갈린다.
+
+![움직이는 예시](results/animation.gif)
+
+같은 난수로 두 나무를 키운다. RRT는 처음 찾은 길에서 멈추고, RRT\*는 가지를 다시 이으며 계속 줄인다.
 
 ## 2. 문제 정의
 
@@ -157,6 +163,12 @@ RRT\*의 결과는 같은 지도의 A\*보다 짧다. A\*의 경로는 87.91 m�
 
 ## 참고 자료
 
-- S. M. LaValle, *Rapidly-Exploring Random Trees: A New Tool for Path Planning*, TR 98-11, Iowa State University, 1998
-- S. Karaman, E. Frazzoli, *Sampling-based Algorithms for Optimal Motion Planning*, International Journal of Robotics Research, 2011
+**논문**
+
+1. S. M. LaValle, [Rapidly-Exploring Random Trees: A New Tool for Path Planning](https://lavalle.pl/papers/Lav98c.pdf), TR 98-11, Iowa State University, 1998<br>RRT의 원전.
+2. S. Karaman, E. Frazzoli, [Sampling-based Algorithms for Optimal Motion Planning](https://doi.org/10.1177/0278364911406761), International Journal of Robotics Research, 2011 ([무료 공개본](https://arxiv.org/abs/1105.1186))<br>RRT는 최적해로 수렴하지 않고 RRT\*는 수렴한다는 분석.
+3. Y. Kuwata, S. Karaman, J. Teo, E. Frazzoli, J. P. How, G. Fiore, [Real-Time Motion Planning With Applications to Autonomous Urban Driving](https://doi.org/10.1109/TCST.2008.2012116), IEEE Transactions on Control Systems Technology, 2009<br>RRT를 실제 도심 주행에 쓴 예.
+
+**더 볼 것**
+
 - [PathPlanning](https://github.com/zhm-real/PathPlanning): 샘플링 기반 플래너 구현 모음

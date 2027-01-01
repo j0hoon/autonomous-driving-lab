@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 자세는 회전 행렬로 그대로 적분하고, Kalman filter는 그 옆의 작은 오차만 추정한다.
 >
+> **이름 풀이**: ESKF = Error-State Kalman Filter, 오차 상태 칼만 필터
+>
+> **줄임말**: IMU(Inertial Measurement Unit, 관성 측정 장치) · GPS(Global Positioning System, 위성 측위 시스템) · NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · RMSE(Root Mean Square Error, 오차의 제곱평균제곱근) · LiDAR(Light Detection and Ranging, 레이저 거리 센서)
+>
 > **먼저 읽기**: [Kalman Filter](../01_kalman_filter/README.md), [EKF와 UKF](../02_ekf_ukf/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 04_estimation/04_eskf/run.py`
 
 ![ESKF의 흐름](../../assets/figures/eskf_loop.svg)
@@ -13,6 +17,10 @@ IMU는 1초에 100번 가속도와 각속도를 알려 준다. 매끄럽지만 �
 문제는 3차원 자세다. 회전 행렬은 숫자가 9개지만 자유도는 3이라, 더하고 평균 내면 더는 회전이 아니다. Error-State Kalman Filter(ESKF)는 자세를 직접 추정하지 않는다. IMU로 적분한 자세를 기준으로 두고, **기준에서 얼마나 틀렸는지**만 추정한다. 오차는 작으므로 숫자 3개짜리 보통의 벡터로 다룰 수 있다.
 
 GPS는 위치만 준다. 핵심 질문은 이것이다. **위치만 재는데 방향각과 센서 편향은 어떻게 알아내며, 언제 알아낼 수 없는가?**
+
+![움직이는 예시](results/animation.gif)
+
+60초에 GPS가 끊긴다. 오차가 커지는 만큼 필터가 믿는 불확실성(원과 점선)도 함께 커진다.
 
 ## 2. 문제 정의
 
@@ -175,5 +183,12 @@ S자로 60초를 달린 뒤 GPS를 껐다.
 
 ## 참고 자료
 
-- J. Solà, *Quaternion Kinematics for the Error-State Kalman Filter*, arXiv:1711.02508, 2017
+**논문**
+
+1. S. I. Roumeliotis, G. S. Sukhatme, G. A. Bekey, [Circumventing Dynamic Modeling: Evaluation of the Error-State Kalman Filter Applied to Mobile Robot Localization](https://doi.org/10.1109/ROBOT.1999.772597), ICRA, 1999<br>관성 센서로 나아가고 오차만 추정하는 까닭. 로봇 분야의 대표 논문.
+2. S. Hong, M. H. Lee, H.-H. Chun, S.-H. Kwon, J. L. Speyer, [Observability of Error States in GPS/INS Integration](https://doi.org/10.1109/TVT.2004.841540), IEEE Transactions on Vehicular Technology, 2005<br>차의 움직임에 따라 어떤 오차를 알 수 있게 되는가. 6.2절과 바로 이어진다.
+3. J. Solà, [Quaternion Kinematics for the Error-State Kalman Filter](https://arxiv.org/abs/1711.02508), arXiv, 2017<br>모든 식을 처음부터 유도하는 튜토리얼.
+
+**더 볼 것**
+
 - [SLAM in Autonomous Driving](https://github.com/gaoxiang12/slam_in_autonomous_driving): ESKF와 LiDAR SLAM 책의 C++ 코드

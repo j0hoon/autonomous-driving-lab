@@ -2,6 +2,8 @@
 
 > **한 줄 요약**: 도로를 기준으로 부드러운 궤적 후보를 많이 만들고, 안전한 것 중 가장 싼 하나를 고른다.
 >
+> **이름 풀이**: Frenet = 곡선을 따라 움직이는 좌표계를 만든 수학자 Jean Frédéric Frenet의 이름 · Lattice = 격자. 규칙적으로 늘어놓은 궤적 후보를 뜻한다
+>
 > **먼저 읽기**: [Frenet 좌표계](../../00_foundations/01_frenet/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/04_frenet_lattice/run.py`
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
@@ -13,6 +15,10 @@
 그래서 도착할 $d$와 걸리는 시간을 몇 가지씩 정해 놓고, 각각을 부드러운 곡선으로 이은 뒤, 부딪히는 것을 버리고 가장 좋은 것을 고른다. 이 과정을 0.2초마다 반복한다.
 
 핵심 질문은 이것이다. **후보를 많이 만들수록 주행이 좋아지는가?**
+
+![움직이는 예시](results/animation.gif)
+
+0.2초마다 후보 81개를 다시 만든다. 빨강은 버린 후보, 초록은 가능한 후보, 주황은 고른 궤적이다.
 
 ## 2. 문제 정의
 
@@ -165,5 +171,12 @@ feasible &= self.road.car_clearance(x, y, yaw).min(axis=1) > self.margin
 
 ## 참고 자료
 
-- M. Werling, J. Ziegler, S. Kammel, S. Thrun, *Optimal Trajectory Generation for Dynamic Street Scenarios in a Frenét Frame*, ICRA, 2010
+**논문**
+
+1. M. Werling, J. Ziegler, S. Kammel, S. Thrun, [Optimal Trajectory Generation for Dynamic Street Scenarios in a Frenét Frame](https://doi.org/10.1109/ROBOT.2010.5509799), ICRA, 2010<br>종방향과 횡방향의 다항식 후보를 비용으로 고르는 방식의 원전.
+2. M. Werling, S. Kammel, J. Ziegler, L. Gröll, [Optimal Trajectories for Time-Critical Street Scenarios Using Discretized Terminal Manifolds](https://doi.org/10.1177/0278364911423042), International Journal of Robotics Research, 2012<br>도착 상태를 몇 개로 나누는 것이 결과에 주는 영향.
+3. M. McNaughton, C. Urmson, J. M. Dolan, J.-W. Lee, [Motion Planning for Autonomous Driving with a Conformal Spatiotemporal Lattice](https://doi.org/10.1109/ICRA.2011.5980223), ICRA, 2011 ([무료 공개본](https://www.ri.cmu.edu/publications/motion-planning-for-autonomous-driving-with-a-conformal-spatiotemporal-lattice/))<br>도로 모양에 맞춘 시공간 격자를 탐색하는 다른 계열의 lattice.
+
+**더 볼 것**
+
 - [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)의 Frenet Optimal Trajectory 예제

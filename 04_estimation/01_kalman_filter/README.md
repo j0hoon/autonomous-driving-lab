@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 예측과 측정을 각자의 불확실성에 반비례하게 섞고, 섞은 결과가 얼마나 확실한지도 함께 계산한다.
 >
+> **이름 풀이**: Kalman Filter = 칼만 필터. 만든 사람 Rudolf E. Kálmán의 이름
+>
+> **줄임말**: GPS(Global Positioning System, 위성 측위 시스템) · NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · RMSE(Root Mean Square Error, 오차의 제곱평균제곱근) · EKF(Extended Kalman Filter, 확장 칼만 필터) · UKF(Unscented Kalman Filter, 무향 칼만 필터) · NIS(Normalized Innovation Squared, 정규화 측정 잔차 제곱)
+>
 > **먼저 읽기**: [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 04_estimation/01_kalman_filter/run.py`
 
 ![예측과 측정의 결합](../../assets/figures/kalman_update.svg)
@@ -13,6 +17,10 @@ GPS는 1.5 m씩 튄다. 반면 "1초 전에 여기서 10 m/s로 달리고 있었
 Kalman filter는 둘을 가중 평균한다. 더 확실한 쪽에 큰 가중치를 준다. 결과는 둘 중 어느 것보다도 확실하다.
 
 여기에는 조건이 있다. 각각이 얼마나 확실한지를 **사람이 알려 주어야** 한다. 핵심 질문은 이것이다. **불확실성을 잘못 알려 주면 무슨 일이 생기고, 그것을 어떻게 알아챌 수 있는가?**
+
+![움직이는 예시](results/animation.gif)
+
+같은 주행을 세 필터가 본다. 세로선이 실제 위치다. 맨 위는 좁은 분포로 확신하지만 자주 크게 틀린다.
 
 ## 2. 문제 정의
 
@@ -171,6 +179,12 @@ GPS 잡음은 정확히 알려 주고 가속도 잡음만 틀리게 넣었다.
 
 ## 참고 자료
 
-- R. E. Kalman, *A New Approach to Linear Filtering and Prediction Problems*, Journal of Basic Engineering, 1960
-- Y. Bar-Shalom, X. R. Li, T. Kirubarajan, *Estimation with Applications to Tracking and Navigation*, Wiley, 2001
+**논문**
+
+1. R. E. Kalman, [A New Approach to Linear Filtering and Prediction Problems](https://doi.org/10.1115/1.3662552), Journal of Basic Engineering, 1960<br>Kalman filter의 원전.
+2. Y. Bar-Shalom, X.-R. Li, T. Kirubarajan, [Estimation with Applications to Tracking and Navigation](https://doi.org/10.1002/0471221279), Wiley, 2001<br>정상 상태 이득과 NEES, NIS 검정의 표준 참고서.
+3. Z. Chen, C. Heckman, S. Julier, N. Ahmed, [Weak in the NEES?: Auto-Tuning Kalman Filters with Bayesian Optimization](https://doi.org/10.23919/ICIF.2018.8454982), FUSION, 2018 ([무료 공개본](https://arxiv.org/abs/1807.08855))<br>잘못 정한 잡음을 NEES로 찾아 고치는 방법.
+
+**더 볼 것**
+
 - [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python): 직관부터 쌓아 가는 칼만 필터 책

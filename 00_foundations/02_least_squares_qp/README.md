@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 2차식 비용이 가장 작은 지점을 찾는다. 제약이 없으면 최소제곱, 1차식 제약이 있으면 QP다.
 >
+> **이름 풀이**: QP = Quadratic Programming, 이차 계획법
+>
+> **줄임말**: MPC(Model Predictive Control, 모델 예측 제어) · KKT(Karush-Kuhn-Tucker, 제약이 있는 최적해의 조건을 만든 세 사람의 이름) · QR(행렬을 직교 행렬 Q와 위삼각 행렬 R의 곱으로 나누는 분해) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리)
+>
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 00_foundations/02_least_squares_qp/run.py`
 
 ![QP의 기하](../../assets/figures/qp_geometry.svg)
@@ -15,6 +19,10 @@
 - **상태 추정**: 모든 센서 값과 가장 잘 맞는 위치를 찾는다.
 
 비용이 2차식이면 지형은 그릇 모양이고 바닥은 하나뿐이다. 그림의 파란 타원이 그릇의 등고선이다. 제약이 있으면 주황색 상자 안에서 가장 낮은 곳을 찾아야 한다. 여기서 자주 하는 실수가 있다. **바닥을 찾은 다음 상자 안으로 잘라내면 안 되는가?**
+
+![움직이는 예시](results/animation.gif)
+
+투영 경사하강법은 상자의 변을 따라 미끄러져 최적해에 닿는다. 빨간 사각형은 제약 없는 최적해를 잘라낸 점이다.
 
 ## 2. 문제 정의
 
@@ -191,6 +199,12 @@ u = np.clip(u - step * (p @ u + g), lower, upper)    # 식 (5), 반복
 
 ## 참고 자료
 
-- S. Boyd, L. Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004
+**논문**
+
+1. P. Businger, G. H. Golub, [Linear Least Squares Solutions by Householder Transformations](https://doi.org/10.1007/BF01436084), Numerische Mathematik, 1965<br>정규방정식을 만들지 않고 QR로 푸는 방법의 초기 원전.
+2. B. Stellato, G. Banjac, P. Goulart, A. Bemporad, S. Boyd, [OSQP: An Operator Splitting Solver for Quadratic Programs](https://doi.org/10.1007/s12532-020-00179-2), Mathematical Programming Computation, 2020 ([무료 공개본](https://arxiv.org/abs/1711.08013))<br>이 레포가 쓰는 QP 풀이기의 반복식과 종료 조건.
+3. S. Boyd, L. Vandenberghe, [Convex Optimization](https://doi.org/10.1017/CBO9780511804441), Cambridge University Press, 2004 ([무료 공개본](https://web.stanford.edu/~boyd/cvxbook/))<br>제약이 있을 때의 최적 조건과 수렴 속도를 다루는 표준 교재.
+
+**더 볼 것**
+
 - L. N. Trefethen, D. Bau, *Numerical Linear Algebra*, SIAM, 1997
-- B. Stellato et al., *OSQP: An Operator Splitting Solver for Quadratic Programs*, Mathematical Programming Computation, 2020

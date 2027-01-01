@@ -7,6 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import save_gif
 from adlab.world import TWO_WALLS_GOAL, TWO_WALLS_START, World, draw_world, two_walls
 from astar import STRAIGHT, astar, euclidean, octile, zero
 
@@ -85,9 +86,34 @@ def resolution_experiment():
     return ["| 격자 크기 [m] | 예측 길이 비율 | 측정 길이 비율 | Dijkstra가 확장한 노드 |", "| ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """Expanded cells in order, at the same pace for the three searches."""
+    world = two_walls()
+    cases = [("Dijkstra (h = 0)", zero, 1.0), ("Octile", octile, 1.0), ("Octile, w = 3", octile, 3.0)]
+    results = [astar(world.inflated(MARGIN), TWO_WALLS_START, TWO_WALLS_GOAL, 0.5, h, w) for _, h, w in cases]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3))
+    artists = []
+    for ax in axes:
+        draw_world(ax, world)
+        ax.plot(*TWO_WALLS_START[:2], "o", color=GREEN)
+        ax.plot(*TWO_WALLS_GOAL[:2], "o", color=RED)
+        artists.append((ax.plot([], [], ".", color="#93C5FD", markersize=2, zorder=0)[0], ax.plot([], [], color=ORANGE, linewidth=2)[0]))
+    pace = max(len(result.expanded) for result in results) // 60 + 1
+
+    def draw(k):
+        for ax, (name, _, _), result, (cells, line) in zip(axes, cases, results, artists):
+            shown = min(k * pace, len(result.expanded))
+            cells.set_data(*result.expanded[:shown].T)
+            line.set_data(*(result.path.T if shown == len(result.expanded) else ([], [])))
+            ax.set_title(f"{name}: {shown}" + (f", {result.cost:.1f} m" if shown == len(result.expanded) else ""), fontsize=10)
+
+    save_gif(fig, draw, range(75), RESULTS / "animation.gif")
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     direction_experiment()
     tables = ["## 휴리스틱과 탐색량 (격자 0.5 m)", "", *heuristic_experiment(), "",
               "## 격자 크기와 경로 길이 (목표 방향 22.6 deg)", "", *resolution_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

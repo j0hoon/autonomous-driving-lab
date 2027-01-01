@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
+from adlab.animation import learning_gif, probe
 from sac import train
 
 RESULTS = pathlib.Path(__file__).parent / "results"
@@ -23,11 +24,21 @@ def job(task):
     return np.array(train(seed, steps=UPDATES * cars, envs=cars, every=250 * cars)[0])
 
 
+def snapshots(_=None):
+    """Train once more with seed 0 and probe the policy after every evaluation."""
+    torch.set_num_threads(1)
+    taken, tensor = [], lambda obs: torch.as_tensor(obs, dtype=torch.float32)
+    train(0, steps=UPDATES * 16, every=4000, watch=lambda steps, net: taken.append((steps, probe(lambda obs: np.tanh(net(tensor(obs)).detach().numpy()[:, 0])))))
+    return taken
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     tasks = [(cars, seed) for cars in CARS for seed in range(SEEDS)]
     with ProcessPoolExecutor() as pool:
+        taken = pool.submit(snapshots)
         curves = dict(zip(tasks, pool.map(job, tasks)))
+        taken = taken.result()
     lines = ["## 표본을 몇 번 다시 쓰는가", "", f"갱신은 모두 {UPDATES}번, 한 번에 표본 256개, 시드 {SEEDS}개. 목표 비용은 {GOAL:g}이다.", "",
              "| 갱신 한 번당 새 표본 | 표본당 재사용 횟수 | 전체 주행 걸음 | 목표까지의 걸음 (중앙값) | 목표에 닿은 시드 | 마지막 5번 평가의 비용 |",
              "| ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -46,3 +57,4 @@ if __name__ == "__main__":
     fig.tight_layout()
     fig.savefig(RESULTS / "reuse.png", dpi=150)
     (RESULTS / "tables.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    learning_gif(RESULTS / "animation.gif", "SAC", taken)

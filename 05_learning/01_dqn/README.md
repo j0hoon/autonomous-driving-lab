@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 행동마다 앞으로 받을 보상을 신경망으로 예상하고, 가장 큰 행동을 고른다.
 >
+> **이름 풀이**: DQN = Deep Q-Network, 행동의 가치 Q를 예상하는 심층 신경망
+>
+> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · PPO(Proximal Policy Optimization, 정책을 조금씩만 바꾸는 근접 정책 최적화) · SAC(Soft Actor-Critic, 무작위성에도 보상을 주는 행위자-평가자)
+>
 > **먼저 읽기**: [LQR](../../02_control/04_lqr/README.md) · **실행**: 저장소 루트에서 `pip install -e ".[learning]"` 후 `python 05_learning/01_dqn/run.py` (32코어에서 약 1분)
 
 ![작은 차이와 학습 오차](../../assets/figures/dqn_gap.svg)
@@ -13,6 +17,10 @@
 체스의 한 수는 승패를 바꾸지만, 0.05초 동안의 조향은 그렇지 않다. 조금 틀려도 바로 다음에 고치면 되므로 행동들의 점수는 거의 같다.
 
 핵심 질문은 이것이다. **점수가 거의 같은 행동들 중에서 신경망은 가장 좋은 것을 골라낼 수 있는가?**
+
+![움직이는 예시](results/animation.gif)
+
+학습이 진행되는 모습이다(시드 0). 정책이 계단 모양이고, 비용이 내려간 뒤에도 다시 나빠졌다 좋아지기를 되풀이한다.
 
 ## 2. 문제 정의
 
@@ -76,6 +84,8 @@ goal = rows[:, 4:5] + gamma * target(rows[:, 5:]).gather(1, best)
 
 ## 6. 실험
 
+이 장의 수치는 PyTorch 1.12.1에서 얻었다. 난수와 연산 순서가 달라 다른 버전에서는 조금 다르게 나온다.
+
 **조건**: 20만 걸음 학습, 시드 5개, 초기 상태 200개에서 5초 동안의 평균 비용. LQR의 비용은 12.65다. 전체 표는 [results/tables.md](results/tables.md)에 있다.
 
 ### 6.1 나누기만 했을 때
@@ -135,6 +145,12 @@ goal = rows[:, 4:5] + gamma * target(rows[:, 5:]).gather(1, best)
 
 ## 참고 자료
 
-- V. Mnih et al., *Human-level Control through Deep Reinforcement Learning*, Nature, 2015
-- H. van Hasselt, A. Guez, D. Silver, *Deep Reinforcement Learning with Double Q-learning*, AAAI, 2016
+**논문**
+
+1. V. Mnih et al., [Human-level Control through Deep Reinforcement Learning](https://doi.org/10.1038/nature14236), Nature, 2015 ([무료 공개본](https://arxiv.org/abs/1312.5602))<br>DQN의 원전 (무료 링크는 2013년 선행 논문).
+2. H. van Hasselt, A. Guez, D. Silver, [Deep Reinforcement Learning with Double Q-Learning](https://doi.org/10.1609/aaai.v30i1.10295), AAAI, 2016 ([무료 공개본](https://arxiv.org/abs/1509.06461))<br>이 레포가 쓰는 Double DQN. 가치를 부풀려 믿는 까닭.
+3. P. Wolf et al., [Learning How to Drive in a Real World Simulation with Deep Q-Networks](https://doi.org/10.1109/IVS.2017.7995727), IEEE Intelligent Vehicles Symposium, 2017<br>나눈 조향각으로 차로 주행을 배운 예.
+
+**더 볼 것**
+
 - C. Tallec, L. Blier, Y. Ollivier, *Making Deep Q-learning Methods Robust to Time Discretization*, ICML, 2019

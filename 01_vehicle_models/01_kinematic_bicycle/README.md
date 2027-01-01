@@ -2,6 +2,8 @@
 
 > **한 줄 요약**: 바퀴가 미끄러지지 않는다고 가정하고, 속도와 조향각만으로 차량의 움직임을 계산한다.
 >
+> **줄임말**: RK4(4차 Runge-Kutta, 만든 두 사람의 이름을 딴 적분법)
+>
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 01_vehicle_models/01_kinematic_bicycle/run.py`
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
@@ -11,6 +13,10 @@
 자전거를 천천히 탈 때를 떠올려 보자. 핸들을 조금 꺾으면 크게 돌고, 많이 꺾으면 작게 돈다. 무게나 타이어의 성질은 몰라도 된다. 바퀴는 자신이 향한 방향으로만 굴러가기 때문이다.
 
 자동차도 좌우 바퀴를 하나로 합치면 자전거와 같다. 이 레포의 모든 제어 실험은 이 모델 위에서 돌아간다. 그래서 먼저 확인해야 할 것이 있다. **시뮬레이션의 오차는 제어기의 것인가, 계산 방법의 것인가?**
+
+![움직이는 예시](results/animation.gif)
+
+같은 모델, 같은 시간 간격이다. 오일러 방법은 원 밖으로 밀려나고 중점법은 원 위에 남는다.
 
 ## 2. 문제 정의
 
@@ -155,6 +161,12 @@ RK4는 훨씬 정확하지만 공용 모델에는 쓰지 않았다. 0.005 s 간�
 
 ## 참고 자료
 
-- R. Rajamani, *Vehicle Dynamics and Control*, 2nd ed., Springer, 2012
-- J. Kong et al., *Kinematic and Dynamic Vehicle Models for Autonomous Driving Control Design*, IEEE Intelligent Vehicles Symposium, 2015
+**논문**
+
+1. R. Rajamani, [Vehicle Dynamics and Control, 2nd ed.](https://doi.org/10.1007/978-1-4614-1433-9), Springer, 2012<br>모델의 표준 유도와 미끄러지지 않는다는 가정.
+2. J. Kong, M. Pfeiffer, G. Schildbach, F. Borrelli, [Kinematic and Dynamic Vehicle Models for Autonomous Driving Control Design](https://doi.org/10.1109/IVS.2015.7225830), IEEE Intelligent Vehicles Symposium, 2015<br>두 모델의 예측 오차와 이산화 주기의 영향.
+3. P. Polack, F. Altché, B. d'Andréa-Novel, A. de La Fortelle, [The Kinematic Bicycle Model: A Consistent Model for Planning Feasible Trajectories for Autonomous Vehicles?](https://doi.org/10.1109/IVS.2017.7995816), IEEE Intelligent Vehicles Symposium, 2017 ([무료 공개본](https://polytechnique.hal.science/hal-01520869))<br>횡가속도가 얼마까지일 때 이 모델을 믿을 수 있는가.
+
+**더 볼 것**
+
 - [chhRobotics](https://github.com/CHH3213/chhRobotics)의 차량 모델 정리

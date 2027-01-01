@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 앞으로의 움직임을 예측해 한계를 지키는 가장 좋은 조향 계획을 세우고, 첫 번째 명령만 실행한 뒤 다시 계획한다.
 >
+> **이름 풀이**: MPC = Model Predictive Control, 모델 예측 제어
+>
+> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리) · RMS(Root Mean Square, 제곱평균제곱근)
+>
 > **먼저 읽기**: [LQR](../04_lqr/README.md), [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/05_mpc/run.py`
 
 ![MPC 예측 구간](../../assets/figures/mpc_horizon.svg)
@@ -15,6 +19,10 @@
 3. 새로 측정한 상태에서 다시 계획한다.
 
 LQR도 비용을 최소화했다. 이 주제의 핵심 질문은 하나다. **매번 다시 계산하는 비용을 치르고 무엇을 얻는가?**
+
+![움직이는 예시](results/animation.gif)
+
+3 m 벗어나 출발한다. 조향 속도의 한계까지 아는 MPC만 경로로 돌아온다.
 
 ## 2. 문제 정의
 
@@ -160,6 +168,13 @@ $q = r = 1$에서 $N$만 바꾸었다. 최대 고윳값 크기가 1에 가까울
 
 ## 참고 자료
 
-- J. B. Rawlings, D. Q. Mayne, M. Diehl, *Model Predictive Control: Theory, Computation, and Design*, Nob Hill Publishing
+**논문**
+
+1. J. Richalet, A. Rault, J. L. Testud, J. Papon, [Model Predictive Heuristic Control](https://doi.org/10.1016/0005-1098%2878%2990001-8), Automatica, 1978<br>예측 모델과 움직이는 구간이라는 발상의 초기 원전.
+2. P. Falcone, F. Borrelli, J. Asgari, H. E. Tseng, D. Hrovat, [Predictive Active Steering Control for Autonomous Vehicle Systems](https://doi.org/10.1109/TCST.2007.894653), IEEE Transactions on Control Systems Technology, 2007<br>조향각과 조향 속도 제약을 넣은 차량 MPC의 대표 논문.
+3. J. B. Rawlings, D. Q. Mayne, M. M. Diehl, [Model Predictive Control: Theory, Computation, and Design, 2nd ed.](https://sites.engineering.ucsb.edu/~jbraw/mpc/), Nob Hill Publishing, 2017<br>예측 구간, 안정성, QP 구성을 다루는 표준 교재 (무료 공개).
+
+**더 볼 것**
+
 - B. Stellato et al., *OSQP: An Operator Splitting Solver for Quadratic Programs*, Mathematical Programming Computation, 2020
 - [MPCC](https://github.com/alexliniger/MPCC): 레이싱용 비선형 MPC로 확장한 예

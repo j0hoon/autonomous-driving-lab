@@ -10,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "04_lqr"))
 
+from adlab.animation import driving_gif
 from adlab.path import s_curve, straight
 from adlab.simulation import CONTROL_DT, metrics, simulate
 from adlab.stability import spectral_radius
@@ -77,6 +78,15 @@ def constraint_experiment():
     return ["| 초기 오차 [m] | LQR | MPC, 조향각 제약만 | MPC, 조향각과 조향 속도 제약 |", "| ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    weights = {"q_lateral": 10.0, "r": 1.0}
+    controllers = [("LQR: knows no limits", GREEN, LQR(PARAMS, SPEED, **weights)),
+                   ("MPC: knows the angle limit only", ORANGE, MPC(replace(PARAMS, max_steer_rate=np.inf), SPEED, **weights)),
+                   ("MPC: knows the angle and rate limits", BLUE, MPC(PARAMS, SPEED, **weights))]
+    cases = [(title, color, simulate(controller, straight(), State(y=3.0, v=SPEED), PARAMS)) for title, color, controller in controllers]
+    driving_gif(RESULTS / "animation.gif", straight(), cases, 8.0, (-5, 5))
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -91,3 +101,4 @@ if __name__ == "__main__":
     tables = ["## 예측 구간과 LQR", "", *horizon_experiment(), "",
               "## 제약의 효과 (횡오차 RMS [m])", "", *constraint_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import driving_gif
 from adlab.path import arc, straight
 from adlab.simulation import simulate
 from adlab.vehicle import State, VehicleParams
@@ -64,6 +65,12 @@ def saturation_experiment():
     return ["| r | $K_1$ | 예측: 조향 속도 포화 시작 [m] | 측정: 복귀 실패 시작 [m] |", "| ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    cases = [(f"r = {r:g}: {note}", color, simulate(LQR(PARAMS, SPEED, r=r), straight(), State(y=2.0, v=SPEED), PARAMS))
+             for r, color, note in [(0.1, RED, "cheap steering, asks for more than the actuator can do"), (1.0, ORANGE, "fast"), (10.0, BLUE, "calm")]]
+    driving_gif(RESULTS / "animation.gif", straight(), cases, 8.0, (-4, 4))
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -78,3 +85,4 @@ if __name__ == "__main__":
     tables = ["## 피드포워드와 정상 오차", "", *feedforward_experiment(), "",
               "## 초기 오차와 포화", "", *saturation_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

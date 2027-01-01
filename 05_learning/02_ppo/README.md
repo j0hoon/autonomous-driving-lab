@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 해 본 행동 중 평균보다 나았던 것의 확률을 올리되, 한 번에 조금씩만 바꾼다.
 >
+> **이름 풀이**: PPO = Proximal Policy Optimization, 정책을 조금씩만 바꾸는 근접 정책 최적화
+>
+> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · MPC(Model Predictive Control, 모델 예측 제어) · QP(Quadratic Programming, 이차 계획법)
+>
 > **먼저 읽기**: [LQR](../../02_control/04_lqr/README.md), [MPC](../../02_control/05_mpc/README.md), [DQN](../01_dqn/README.md) · **실행**: 저장소 루트에서 `pip install -e ".[learning]"` 후 `python 05_learning/02_ppo/run.py` (32코어에서 약 1분 30초)
 
 ![확률 비의 제한](../../assets/figures/ppo_clip.svg)
@@ -13,6 +17,10 @@ LQR은 차량 모델을 알고 식을 풀어 답을 구한다. 강화학습은 �
 강화학습의 결과는 좋은지 판단하기 어렵다. 점수가 더 오르지 않을 때 그것이 최선인지 학습이 막힌 것인지 알 수 없기 때문이다. 그래서 여기서는 LQR의 비용을 그대로 보상으로 쓴다. 비교할 기준이 생긴다.
 
 핵심 질문은 이것이다. **모델을 모르는 PPO는 모델을 아는 LQR을 따라잡을 수 있는가?**
+
+![움직이는 예시](results/animation.gif)
+
+학습이 진행되는 모습이다(시드 0). 경로 근처에서는 LQR의 직선에 겹치고, 멀리서는 더 조심스럽게 꺾는다.
 
 ## 2. 문제 정의
 
@@ -75,6 +83,8 @@ gain = torch.min(ratio * advantages[pick], ratio.clamp(1.0 - clip, 1.0 + clip) *
 
 ## 6. 실험
 
+이 장의 수치는 PyTorch 1.12.1에서 얻었다. 난수와 연산 순서가 달라 다른 버전에서는 조금 다르게 나온다.
+
 **조건**: 20만 걸음 학습, 시드 5개, 초기 상태 200개에서 5초 동안의 평균 비용. 학습은 항상 배율 1에서 했다. 전체 표는 [results/tables.md](results/tables.md)에 있다.
 
 ![학습 곡선](results/learning.png)
@@ -113,5 +123,8 @@ PPO의 약점도 보인다. 오차가 작은 곳에서는 비용의 차이도 �
 
 ## 참고 자료
 
-- J. Schulman et al., *Proximal Policy Optimization Algorithms*, arXiv:1707.06347, 2017
-- J. Schulman et al., *High-Dimensional Continuous Control Using Generalized Advantage Estimation*, ICLR, 2016
+**논문**
+
+1. J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov, [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347), arXiv, 2017<br>확률 비를 자르는 목적함수의 원전.
+2. J. Schulman, P. Moritz, S. Levine, M. Jordan, P. Abbeel, [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438), ICLR, 2016<br>이점을 추정할 때 $\lambda$가 편향과 분산을 절충하는 방법.
+3. L. Engstrom et al., [Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO](https://arxiv.org/abs/2005.12729), ICLR, 2020<br>성능이 구현의 세부에 크게 좌우된다는 분석.

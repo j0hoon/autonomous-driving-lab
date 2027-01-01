@@ -8,79 +8,10 @@
 <link rel="stylesheet" href="../css/viewer.css">
 </head>
 <body>
-<main>
-  <p class="note"><a href="../index.html">뷰어 목록</a> · <a href="https://github.com/j0hoon/autonomous-driving-lab/blob/main/02_control/02_pure_pursuit/README.md">수식과 실험 문서</a></p>
-  <h1>Pure Pursuit: 얼마나 앞을 봐야 하는가?</h1>
-  <p class="lead">전방 주시 거리를 바꿔 보자. 너무 가까우면 핸들이 흔들리고, 너무 멀면 코너를 가로지른다. 그 경계는 식으로 미리 알 수 있다.</p>
-
-  <section class="card" aria-label="주행 화면">
-    <div class="row" id="scenarios" role="group" aria-label="도로">
-      <button data-path="lane_change">차선 변경</button>
-      <button data-path="s_curve">S자 도로</button>
-      <button data-path="straight">직선 도로</button>
-    </div>
-    <canvas id="scene" height="300" style="margin-top:12px" role="img" aria-label="경로를 따라가는 차량, 목표점, 목표점까지의 원호"></canvas>
-    <div style="margin-top:8px">
-      <span class="key"><i class="dash" style="border-color:var(--gray)"></i>기준 경로</span>
-      <span class="key"><i style="border-color:var(--blue)"></i>지나온 길</span>
-      <span class="key"><i style="border-color:var(--orange)"></i>따라갈 원호</span>
-      <span class="key"><i class="dot" style="background:var(--orange)"></i>목표점</span>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <button class="main" id="play">재생</button>
-      <button id="stepOnce" title="제어 주기 0.05초만큼 진행">한 걸음</button>
-      <button id="restart">처음으로</button>
-      <input class="timeline" id="timeline" type="range" min="0" value="0" aria-label="시간">
-      <span id="clock" style="font-variant-numeric:tabular-nums">0.00 s</span>
-    </div>
-    <div class="controls">
-      <label><span>전방 주시 거리 <i>l<sub>d</sub></i></span><output id="lookaheadOut"></output><input id="lookahead" type="range" min="0.5" max="20" step="0.1"></label>
-      <label><span>속도 <i>v</i></span><output id="speedOut"></output><input id="speed" type="range" min="3" max="20" step="0.5"></label>
-      <label><span>조향 지연 <i>τ</i></span><output id="lagOut"></output><input id="lag" type="range" min="0.05" max="0.5" step="0.01"></label>
-      <label><span>처음 횡오차</span><output id="offsetOut"></output><input id="offset" type="range" min="0" max="3" step="0.1"></label>
-    </div>
-  </section>
-
-  <div class="stats" aria-live="polite">
-    <div class="stat"><span>안정성 (식의 예측)</span><b id="verdict"></b><span id="verdictWhy"></span></div>
-    <div class="stat"><span>횡오차 RMS</span><b id="rms"></b><span>전체 주행</span></div>
-    <div class="stat"><span>횡오차 최대</span><b id="max"></b><span>전체 주행</span></div>
-    <div class="stat"><span>조향 속도 RMS</span><b id="rate"></b><span>작을수록 부드럽다</span></div>
-  </div>
-
-  <div class="grid">
-    <section class="card">
-      <h2>횡오차</h2>
-      <canvas id="error" height="230" role="img" aria-label="시간에 따른 횡오차"></canvas>
-      <p class="note" id="errorNote">그래프를 가리키면 값이 보이고, 누르면 그 시각으로 이동한다.</p>
-    </section>
-    <section class="card">
-      <h2>안정성 지도</h2>
-      <canvas id="map" height="230" role="img" aria-label="속도와 전방 주시 거리에 따른 안정 영역" style="touch-action:none;cursor:crosshair"></canvas>
-      <p class="note">점을 끌어 속도와 거리를 함께 바꿀 수 있다.<br><span class="key"><i style="border-color:var(--red)"></i>제어 주기까지 넣은 경계</span><span class="key"><i class="dash" style="border-color:var(--gray)"></i>조향 지연만 넣은 경계 (τv)</span><span class="key" id="pythonKey"><i class="dot" style="background:var(--green)"></i>Python 실험값 (τ = 0.2 s)</span></p>
-    </section>
-  </div>
-
-  <section class="card">
-    <h2>지금 이 순간의 계산</h2>
-    <p class="equation" id="eq1"></p>
-    <p class="equation" id="eq2"></p>
-    <p class="note">α는 차의 방향과 목표점 방향 사이의 각이다. 원호의 곡률 κ를 구해 조향각 δ로 바꾸는 것이 Pure Pursuit의 전부다.</p>
-  </section>
-
-  <section class="card">
-    <h2>해 보기</h2>
-    <p>1. 흔들림은 어디서 시작하는가? <button data-try='{"path":"straight","lookahead":2.5,"speed":10,"lag":0.2,"offset":0.5}'>이 조건으로 시작</button></p>
-    <details><summary>무엇을 볼까</summary><p>조향 지연만 생각하면 경계는 τv = 2.0 m이므로 2.5 m는 안전해 보인다. 하지만 진동이 점점 커지다가 차가 도로를 벗어난다. 제어 명령이 0.05초 동안 유지되는 지연까지 넣으면 경계가 2.7 m이기 때문이다. 거리를 3.5 m로 올리면 진동이 사라진다.</p></details>
-    <p>2. 멀리 보면 왜 코너를 자르는가? <button data-try='{"path":"s_curve","lookahead":20,"speed":10,"lag":0.2,"offset":0}'>이 조건으로 시작</button></p>
-    <details><summary>무엇을 볼까</summary><p>원호는 목표점 하나만 지나면 된다. 그 사이의 경로가 휘어 있어도 모른다. 주황색 원호와 회색 경로가 벌어진 만큼 차가 안쪽으로 들어간다.</p></details>
-    <p>3. 좋은 거리를 정한 뒤 속도만 올리면? <button data-try='{"path":"lane_change","lookahead":4,"speed":20,"lag":0.2,"offset":0}'>이 조건으로 시작</button></p>
-    <details><summary>무엇을 볼까</summary><p>10 m/s에서 잘 달리던 4 m가 20 m/s에서는 경계(5.4 m) 아래로 들어간다. 경계가 속도에 비례하므로 거리도 속도에 비례해 키워야 한다.</p></details>
-  </section>
-
-  <p class="note">계산은 모두 브라우저에서 한다. Python 코드를 JavaScript로 옮겼고, 108가지 조건에서 결과가 같은지 <a href="https://github.com/j0hoon/autonomous-driving-lab/blob/main/tests/test_viewer.py">자동으로 검사</a>한다. 불안정한 주행은 아주 작은 반올림에도 크게 갈라지므로 시간이 지나면 모양이 다를 수 있다.</p>
-</main>
 <script src="../js/adlab.js"></script>
+<script src="../js/names.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/tracking.js"></script>
 <script src="viewer.js"></script>
 </body>
 </html>

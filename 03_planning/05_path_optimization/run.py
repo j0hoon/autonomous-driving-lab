@@ -1,5 +1,6 @@
 import pathlib
 import time
+from dataclasses import replace
 
 import matplotlib
 
@@ -7,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import save_gif
 from adlab.path import Path
 from adlab.road import draw_road, obstacle_road
 from path_qp import Weights, corridor, solve, solve_all_sides
@@ -91,8 +93,39 @@ def scaling_experiment():
     return ["| 도로 길이 [m] | 변수의 수 | 시간 [ms] | 변수당 시간 [μs] |", "| ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """Move the middle obstacle sideways: the best side flips, and the path jumps with it."""
+    road, s = obstacle_road(), np.arange(0.0, 170.0, H)
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    others = [ax.plot([], [], color="#9CA3AF", linewidth=0.8)[0] for _ in range(8)]
+    band, = ax.fill([], [], color="#DBEAFE", zorder=0)
+    line, = ax.plot([], [], color=BLUE, linewidth=2.5)
+    dots = ax.scatter([0, 0, 0], [0, 0, 0], color=RED, s=60, zorder=5)
+    ax.set(xlim=(0, 170), ylim=(-5, 5), xlabel="s [m]", ylabel="d [m]")
+    sweep = 1.8 * np.cos(np.linspace(0.0, 2.0 * np.pi, 60, endpoint=False))
+
+    def draw(k):
+        obstacles = road.obstacles.copy()
+        obstacles[1, 1] = sweep[k]
+        moved = replace(road, obstacles=obstacles)
+        results = {sides: result for sides, result in solve_all_sides(moved, s, H).items() if result is not None}
+        best = min(results, key=lambda sides: results[sides][1])
+        for other in others:
+            other.set_data([], [])
+        for other, (d, _) in zip(others, results.values()):
+            other.set_data(s, d)
+        low, high = corridor(moved, s, best)
+        band.set_xy(np.column_stack([np.r_[s, s[::-1]], np.r_[low, high[::-1]]]))
+        line.set_data(s, results[best][0])
+        dots.set_offsets(obstacles[:, :2])
+        ax.set_title("best: " + "-".join("left" if side > 0 else "right" for side in best) + f", cost {results[best][1]:.1f}")
+
+    save_gif(fig, draw, range(60), RESULTS / "animation.gif", fps=8)
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     tables = ["## 평활화 이득 (횡위치 가중치 1, 2차 미분 가중치 200)", "", *smoothing_experiment(), "",
               "## 좌우 선택 (장애물 3개, 2^3 = 8가지)", "", *side_experiment(), "", "## 변수의 수", "", *scaling_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

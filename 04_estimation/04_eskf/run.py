@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import save_gif
 from eskf import BA, BG, ESKF, GRAVITY, P, TH, ImuNoise, exp_so3, log_so3
 
 RESULTS = pathlib.Path(__file__).parent / "results"
@@ -109,6 +110,40 @@ def outage_experiment():
     return ["| GPS가 끊긴 시간 [s] | 수평 위치 RMSE [m] | 필터가 믿는 값 [m] |", "| ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """GPS stops after 60 s; the error and the filter's own 2 sigma grow together."""
+    truth = trajectory(120.0, 1.0)
+    rows = estimate(truth, 1, outage_after=60.0)
+    real = truth[0][GPS_EVERY::GPS_EVERY, :2]
+    guess, own = real - rows[:, :2], rows[:, 15:17]
+    angle = np.linspace(0.0, 2.0 * np.pi, 60)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), width_ratios=[1.6, 1])
+    line, = axes[0].plot([], [], color=GRAY, label="real")
+    trail, = axes[0].plot([], [], color=BLUE, label="ESKF")
+    ellipse, = axes[0].plot([], [], color=BLUE, linewidth=1, label="own 2 sigma")
+    dot, = axes[0].plot([], [], "o", color=GRAY)
+    axes[0].set(aspect="equal", xlabel="x [m]", ylabel="y [m]")
+    axes[0].legend(loc="upper left")
+    time, distance = np.arange(1, 121), np.hypot(*rows[:, :2].T)
+    error, = axes[1].plot([], [], color=BLUE, label="error")
+    belief, = axes[1].plot([], [], "--", color=GRAY, label="filter's own std")
+    axes[1].axvline(60.0, color=RED, linewidth=1)
+    axes[1].set(xlim=(30, 120), ylim=(0, 1.1 * max(distance.max(), np.hypot(*own.T).max())), xlabel="time [s]", ylabel="horizontal error [m]")
+    axes[1].legend(loc="upper left")
+
+    def draw(k):
+        line.set_data(*real[:k + 1].T)
+        trail.set_data(*guess[:k + 1].T)
+        ellipse.set_data(guess[k, 0] + 2.0 * own[k, 0] * np.cos(angle), guess[k, 1] + 2.0 * own[k, 1] * np.sin(angle))
+        dot.set_data(real[k:k + 1, 0], real[k:k + 1, 1])
+        error.set_data(time[:k + 1], distance[:k + 1])
+        belief.set_data(time[:k + 1], np.hypot(*own[:k + 1].T))
+        axes[0].set(xlim=(real[k, 0] - 200.0, real[k, 0] + 200.0), ylim=(real[k, 1] - 120.0, real[k, 1] + 120.0),
+                    title=f"t = {time[k]} s, " + ("GPS once per second" if time[k] <= 60 else f"no GPS for {time[k] - 60} s"))
+
+    save_gif(fig, draw, range(40, 120), RESULTS / "animation.gif", fps=8)
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -124,3 +159,4 @@ if __name__ == "__main__":
               "## 주행 방식과 관측 가능성", "", *observability_experiment(), "",
               "## GPS가 끊겼을 때", "", *outage_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

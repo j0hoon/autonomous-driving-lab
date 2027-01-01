@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import driving_gif
 from adlab.path import arc, straight
 from adlab.simulation import simulate
 from adlab.stability import boundary, decays, spectral_radius
@@ -68,6 +69,12 @@ def curve_experiment():
     return ["| R [m] | 예측 뒷바퀴 오차 [m] | 측정 [m] |", "| ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    cases = [(f"v = {v:g} m/s, k = 0.5 /s", color, simulate(Stanley(PARAMS.wheelbase, 0.5), straight(300.0), State(y=3.0, v=v), PARAMS))
+             for v, color in [(5.0, GREEN), (10.0, BLUE), (15.0, ORANGE)]]
+    driving_gif(RESULTS / "animation.gif", straight(300.0), cases, 9.0, (-2, 5))
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -85,3 +92,4 @@ if __name__ == "__main__":
               "## 일정한 곡률에서의 정상 오차", "", *curve_experiment(), ""]
     save(fig, "stability.png")
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

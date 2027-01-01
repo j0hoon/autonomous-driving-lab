@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 지난 경험을 버리지 않고 여러 번 다시 쓰며, 일부러 조금은 무작위로 움직이도록 보상을 준다.
 >
+> **이름 풀이**: SAC = Soft Actor-Critic, 무작위성에도 보상을 주는 행위자-평가자
+>
+> **줄임말**: PPO(Proximal Policy Optimization, 정책을 조금씩만 바꾸는 근접 정책 최적화) · DQN(Deep Q-Network, 행동의 가치 Q를 예상하는 심층 신경망) · LQR(Linear Quadratic Regulator, 선형 이차 조절기)
+>
 > **먼저 읽기**: [DQN](../01_dqn/README.md), [PPO](../02_ppo/README.md) · **실행**: 저장소 루트에서 `pip install -e ".[learning]"` 후 `python 05_learning/03_sac/run.py` (32코어에서 약 1분 30초)
 
 ![경험의 재사용](../../assets/figures/sac_replay.svg)
@@ -13,6 +17,10 @@ PPO는 정책을 조금 바꾸고 나면 그때까지 모은 데이터를 버린
 SAC는 DQN처럼 행동의 가치를 배운다. 가치는 누가 그 행동을 했는지와 관계없으므로 옛 데이터도 쓸 수 있다. 다만 행동을 하나씩 비교하지 않고, 가치가 커지는 방향으로 정책을 밀어 연속적인 조향각을 낸다.
 
 핵심 질문은 이것이다. **같은 데이터를 더 여러 번 쓰면 적은 주행으로 배울 수 있는가, 그 대가는 무엇인가?**
+
+![움직이는 예시](results/animation.gif)
+
+학습이 진행되는 모습이다(시드 0). 처음에는 비용이 오히려 치솟지만, 몇만 걸음 만에 LQR에 가까워진다.
 
 ## 2. 문제 정의
 
@@ -78,6 +86,8 @@ tanh를 통과한 행동의 확률은 늘어나고 줄어든 만큼 보정해야
 
 ## 6. 실험
 
+이 장의 수치는 PyTorch 1.12.1에서 얻었다. 난수와 연산 순서가 달라 다른 버전에서는 조금 다르게 나온다.
+
 **조건**: 갱신은 모두 6000번으로 같고 $n$만 바꿨다. 시드 5개. 목표 비용은 15이며 LQR은 12.65다. 전체 표는 [results/tables.md](results/tables.md)에 있다.
 
 ![재사용](results/reuse.png)
@@ -129,5 +139,8 @@ SAC는 주행이 훨씬 적게 들지만 마무리가 거칠다. LQR보다 비�
 
 ## 참고 자료
 
-- T. Haarnoja et al., *Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor*, ICML, 2018
-- T. Haarnoja et al., *Soft Actor-Critic Algorithms and Applications*, arXiv:1812.05905, 2018
+**논문**
+
+1. T. Haarnoja, A. Zhou, P. Abbeel, S. Levine, [Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor](https://proceedings.mlr.press/v80/haarnoja18b.html), ICML, 2018 ([무료 공개본](https://arxiv.org/abs/1801.01290))<br>무작위성에 보상을 주는 목적함수와 SAC의 원전.
+2. T. Haarnoja et al., [Soft Actor-Critic Algorithms and Applications](https://arxiv.org/abs/1812.05905), arXiv, 2018<br>이 레포가 쓰는 자동 온도 조절의 유도.
+3. T. Haarnoja, S. Ha, A. Zhou, J. Tan, G. Tucker, S. Levine, [Learning to Walk via Deep Reinforcement Learning](https://arxiv.org/abs/1812.11103), RSS, 2019<br>자동 온도 조절을 실제 로봇의 학습에 쓴 예.

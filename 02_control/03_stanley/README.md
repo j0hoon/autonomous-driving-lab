@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 앞바퀴를 경로와 나란히 맞추고, 앞바퀴가 벗어난 만큼 경로 쪽으로 더 꺾는다.
 >
+> **이름 풀이**: Stanley = 2005년 사막 무인차 대회(DARPA Grand Challenge)에서 우승한 스탠퍼드 대학교 차량의 이름
+>
+> **줄임말**: DARPA(Defense Advanced Research Projects Agency, 미국 방위고등연구계획국)
+>
 > **먼저 읽기**: [Pure Pursuit](../02_pure_pursuit/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/03_stanley/run.py`
 
 ![Stanley 기하](../../assets/figures/stanley_geometry.svg)
@@ -16,6 +20,10 @@ Pure Pursuit은 앞쪽의 한 점을 보고, Stanley는 **앞바퀴 바로 아�
 2005년 DARPA Grand Challenge에서 우승한 차량 Stanley가 사용한 방법이다.
 
 이 주제의 핵심 질문은 하나다. **왜 속도로 나누는가?**
+
+![움직이는 예시](results/animation.gif)
+
+속도가 3배 달라도 오차가 줄어드는 데 걸리는 시간은 비슷하다.
 
 ## 2. 문제 정의
 
@@ -163,5 +171,12 @@ arctan이 90도에 가까워지고 식 (3)은 $\dot{e}_f \approx -v$가 된다. 
 
 ## 참고 자료
 
-- G. M. Hoffmann, C. J. Tomlin, M. Montemerlo, S. Thrun, *Autonomous Automobile Trajectory Tracking for Off-Road Driving*, American Control Conference, 2007
+**논문**
+
+1. G. M. Hoffmann, C. J. Tomlin, M. Montemerlo, S. Thrun, [Autonomous Automobile Trajectory Tracking for Off-Road Driving: Controller Design, Experimental Validation and Racing](https://doi.org/10.1109/ACC.2007.4282788), American Control Conference, 2007 ([무료 공개본](https://ai.stanford.edu/~gabeh/papers/hoffmann_stanley_control07.pdf))<br>제어 법칙의 유도와 수렴 분석.
+2. S. Thrun et al., [Stanley: The Robot that Won the DARPA Grand Challenge](https://doi.org/10.1002/rob.20147), Journal of Field Robotics, 2006 ([무료 공개본](https://ai.stanford.edu/~gabeh/papers/thrun.stanley05.pdf))<br>제어기가 전체 차량 시스템에서 쓰인 모습.
+3. J. M. Snider, [Automatic Steering Methods for Autonomous Automobile Path Tracking](https://www.ri.cmu.edu/publications/automatic-steering-methods-for-autonomous-automobile-path-tracking/), CMU-RI-TR-09-08, 2009<br>게인, 속도, 경로 모양에 따른 거동을 다른 제어기와 나란히 비교.
+
+**더 볼 것**
+
 - [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)의 Stanley 예제

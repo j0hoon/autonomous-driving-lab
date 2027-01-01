@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 차량의 위치를 지도의 $(x, y)$ 대신 "길을 따라 얼마나 갔고, 길에서 얼마나 벗어났는가"로 표현한다.
 >
+> **이름 풀이**: Frenet = 곡선을 따라 움직이는 좌표계를 만든 수학자 Jean Frédéric Frenet의 이름
+>
+> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · MPC(Model Predictive Control, 모델 예측 제어)
+>
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 00_foundations/01_frenet/run.py`
 
 ![Frenet 좌표계](../../assets/figures/frenet_frame.svg)
@@ -14,6 +18,10 @@
 - $d$: 길에서 옆으로 벗어난 거리 (왼쪽이 양수)
 
 굽은 길도 $(s, d)$로 보면 곧은 길이 된다. 그래서 제어와 계획이 훨씬 쉬워진다. 대신 확인할 것이 있다. **길을 펴는 대가로 무엇을 잃는가?**
+
+![움직이는 예시](results/animation.gif)
+
+같은 속도로 나란히 달려도 커브 안쪽 차의 $s$가 가장 빨리 늘어난다.
 
 ## 2. 문제 정의
 
@@ -186,5 +194,12 @@ Newton은 예측 3과 일치한다. 중심에서 10 cm 떨어진 곳에서는 1 
 
 ## 참고 자료
 
-- M. Werling et al., *Optimal Trajectory Generation for Dynamic Street Scenarios in a Frenét Frame*, ICRA, 2010
+**논문**
+
+1. A. Micaelli, C. Samson, [Trajectory Tracking for Unicycle-Type and Two-Steering-Wheels Mobile Robots](https://inria.hal.science/inria-00074575), INRIA RR-2097, 1993<br>투영점을 기준으로 한 운동식에서 $1 - \kappa d$가 나오는 과정.
+2. M. Werling, J. Ziegler, S. Kammel, S. Thrun, [Optimal Trajectory Generation for Dynamic Street Scenarios in a Frenét Frame](https://doi.org/10.1109/ROBOT.2010.5509799), ICRA, 2010<br>Frenet 좌표를 도로 주행 계획에 쓴 대표 논문. 직교 좌표로 되돌리는 식도 있다.
+3. R. Reiter, A. Nurkanović, J. Frey, M. Diehl, [Frenet-Cartesian Model Representations for Automotive Obstacle Avoidance within Nonlinear MPC](https://doi.org/10.1016/j.ejcon.2023.100847), European Journal of Control, 2023 ([무료 공개본](https://arxiv.org/abs/2212.13115))<br>두 좌표계의 장단점 비교.
+
+**더 볼 것**
+
 - [chhRobotics](https://github.com/CHH3213/chhRobotics)의 좌표 변환 정리

@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 경로 위 앞쪽의 한 점을 정하고, 그 점을 지나는 원호를 따라가도록 조향한다.
 >
+> **이름 풀이**: Pure Pursuit = 순수 추적. 앞의 목표점을 뒤쫓는다는 뜻
+>
+> **줄임말**: RMS(Root Mean Square, 제곱평균제곱근) · MPC(Model Predictive Control, 모델 예측 제어)
+>
 > **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/02_pure_pursuit/run.py`
 
 ![Pure Pursuit 기하](../../assets/figures/pure_pursuit_geometry.svg)
@@ -13,7 +17,7 @@
 - 가까이 보면 경로에 빠르게 붙지만 핸들이 흔들린다.
 - 멀리 보면 부드럽지만 코너를 가로지른다.
 
-![전방 주시 거리에 따른 주행](results/pure_pursuit.gif)
+![전방 주시 거리에 따른 주행](results/animation.gif)
 
 10 m/s로 같은 S자 도로를 달린 실제 시간의 기록이다. 주황색 점이 목표점, 주황색 선이 따라갈 원호다.
 
@@ -162,5 +166,12 @@ $\omega_n = \sqrt{2}v/l_d$가 작아져 반응 자체가 느려지기 때문이�
 
 ## 참고 자료
 
-- R. C. Coulter, *Implementation of the Pure Pursuit Path Tracking Algorithm*, CMU-RI-TR-92-01, 1992
+**논문**
+
+1. R. C. Coulter, [Implementation of the Pure Pursuit Path Tracking Algorithm](https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/), CMU-RI-TR-92-01, 1992<br>기하학적 유도와 전방 주시 거리의 효과를 짧게 정리한 표준 문헌.
+2. A. Ollero, G. Heredia, [Stability Analysis of Mobile Robot Path Tracking](https://doi.org/10.1109/IROS.1995.525925), IROS, 1995<br>전방 주시 거리, 속도, 지연에 따른 안정 경계. 6.1절과 바로 이어진다.
+3. S. Macenski, S. Singh, F. Martín, J. Ginés, [Regulated Pure Pursuit for Robot Path Tracking](https://doi.org/10.1007/s10514-023-10097-6), Autonomous Robots, 2023 ([무료 공개본](https://arxiv.org/abs/2305.20026))<br>곡률과 장애물에 따라 속도를 조절하는 확장.
+
+**더 볼 것**
+
 - [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)의 Pure Pursuit 예제

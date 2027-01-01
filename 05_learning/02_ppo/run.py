@@ -12,6 +12,7 @@ import torch
 for topic in ("04_lqr", "05_mpc"):
     sys.path.insert(0, str(pathlib.Path(__file__).parents[2] / "02_control" / topic))
 
+from adlab.animation import learning_gif, probe
 from adlab.path import straight
 from adlab.tracking_env import OBS_SCALE, Q_HEADING, Q_LATERAL, R_STEER, evaluate
 from adlab.vehicle import State, VehicleParams
@@ -54,13 +55,23 @@ def mpc_costs(car):
     return normalised_costs(mpc_policy(CARS[car]), CARS[car])
 
 
+def snapshots(_=None):
+    """Train once more with seed 0 and probe the policy after every evaluation."""
+    torch.set_num_threads(1)
+    taken, tensor = [], lambda obs: torch.as_tensor(obs, dtype=torch.float32)
+    train(0, watch=lambda steps, net: taken.append((steps, probe(lambda obs: net(tensor(obs)).detach().numpy()[:, 0]))))
+    return taken
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     tasks = [(car, seed) for car in CARS for seed in range(SEEDS)]
     with ProcessPoolExecutor() as pool:
+        taken = pool.submit(snapshots)
         mpc = pool.map(mpc_costs, CARS)
         outcomes = dict(zip(tasks, pool.map(job, tasks)))
         mpc = dict(zip(CARS, mpc))
+        taken = taken.result()
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
     lines = ["## LQR, MPC, PPO의 비용", "", f"비용은 초기 오차 배율의 제곱으로 나눴다. PPO는 시드 {SEEDS}개의 평균 ± 표준편차다.", "",
              "| 조향 속도 제한 | 초기 오차 배율 | LQR | MPC | PPO | LQR을 이긴 시드 | MPC를 이긴 시드 |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -82,3 +93,4 @@ if __name__ == "__main__":
     fig.tight_layout()
     fig.savefig(RESULTS / "learning.png", dpi=150)
     (RESULTS / "tables.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    learning_gif(RESULTS / "animation.gif", "PPO", taken)

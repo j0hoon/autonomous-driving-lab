@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 가능한 자세를 수천 개 뿌려 놓고, 측정과 맞는 것은 늘리고 맞지 않는 것은 없앤다.
 >
+> **이름 풀이**: Particle Filter = 입자 필터. 입자는 가능한 상태 하나를 뜻한다
+>
+> **줄임말**: NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · ESKF(Error-State Kalman Filter, 오차 상태 칼만 필터)
+>
 > **먼저 읽기**: [EKF와 UKF](../02_ekf_ukf/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 04_estimation/03_particle_filter/run.py` (약 1분)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
@@ -13,6 +17,10 @@ Kalman 계열의 필터는 "대략 여기, 오차는 이 정도"라고만 말한
 Particle filter는 분포의 모양을 정하지 않는다. 가능한 자세를 점으로 뿌리고, 점의 밀도로 확률을 나타낸다. 어떤 모양이든 표현할 수 있지만 점이 많이 필요하다.
 
 핵심 질문은 이것이다. **점은 몇 개나 필요하고, 모자라면 어떻게 실패하는가?**
+
+![움직이는 예시](results/animation.gif)
+
+직진하는 4초 동안 진짜와 거울상에 입자 무리가 하나씩 남는다. 평균(초록)은 아무도 없는 곳을 가리킨다. 차가 왼쪽으로 돌면 거울상이 사라진다.
 
 ## 2. 문제 정의
 
@@ -182,6 +190,13 @@ weights = np.exp(log_weights - log_weights.max())
 
 ## 참고 자료
 
-- N. J. Gordon, D. J. Salmond, A. F. M. Smith, *Novel Approach to Nonlinear/Non-Gaussian Bayesian State Estimation*, IEE Proceedings F, 1993
+**논문**
+
+1. N. J. Gordon, D. J. Salmond, A. F. M. Smith, [Novel Approach to Nonlinear/Non-Gaussian Bayesian State Estimation](https://doi.org/10.1049/ip-f-2.1993.0015), IEE Proceedings F, 1993<br>다시 뽑기를 포함한 입자 필터의 원전.
+2. S. Thrun, D. Fox, W. Burgard, F. Dellaert, [Robust Monte Carlo Localization for Mobile Robots](https://doi.org/10.1016/S0004-3702%2801%2900069-8), Artificial Intelligence, 2001 ([무료 공개본](http://robots.stanford.edu/papers/thrun.robust-mcl.pdf))<br>로봇 측위에서 실패하는 모습과 보완 방법.
+3. R. Douc, O. Cappé, E. Moulines, [Comparison of Resampling Schemes for Particle Filtering](https://doi.org/10.1109/ISPA.2005.195385), ISPA, 2005 ([무료 공개본](https://arxiv.org/abs/cs/0507025))<br>다시 뽑는 방법에 따른 분산 비교.
+
+**더 볼 것**
+
 - F. Dellaert, D. Fox, W. Burgard, S. Thrun, *Monte Carlo Localization for Mobile Robots*, ICRA, 1999
 - [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)의 Particle Filter 예제

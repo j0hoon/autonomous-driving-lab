@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import osqp
 from scipy import sparse
+from adlab.animation import save_gif
 
 from qp import normal_equations, projected_gradient, qr_least_squares
 
@@ -91,6 +92,32 @@ def convergence_experiment():
     return ["| cond(P) | 예측 수렴 비율 상한 | 측정 평균 비율 |", "| ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """Projected gradient descent walks along the box edge to an answer that clipping misses."""
+    p, g = problem(10.0)
+    center, one = np.linalg.solve(p, -g), np.ones(2)
+    steps = projected_gradient(p, g, -one, one, 60)
+    clipped = np.clip(center, -one, one)
+    u = np.stack(np.meshgrid(np.linspace(-1.6, 2.6, 200), np.linspace(-1.6, 2.0, 200)), axis=-1) - center
+    cost = lambda point: 0.5 * (point - center) @ p @ (point - center)
+    levels = np.sort([*(cost(clipped) * np.array([0.03, 0.12, 0.3, 2.0, 4.0, 8.0])), cost(steps[-1]), cost(clipped)])
+    fig, ax = plt.subplots(figsize=(6.4, 5.4))
+    ax.contour(u[..., 0] + center[0], u[..., 1] + center[1], 0.5 * np.einsum("...i,ij,...j", u, p, u), levels,
+               colors="#9CA3AF", linewidths=0.8)
+    ax.fill([-1, 1, 1, -1], [-1, -1, 1, 1], color="#DBEAFE", zorder=0)
+    ax.plot(*center, "o", color=ORANGE, label="unconstrained optimum")
+    ax.plot(*clipped, "s", color=RED, label=f"clipped, cost {cost(clipped):.2f}")
+    trail, = ax.plot([], [], "o-", color=GREEN, markersize=4, label=f"projected gradient, final cost {cost(steps[-1]):.2f}")
+    ax.set(xlabel="$u_1$", ylabel="$u_2$", aspect="equal")
+    ax.legend(loc="lower left")
+
+    def draw(k):
+        trail.set_data(*steps[:k + 1].T)
+        ax.set_title(f"iteration {min(k, len(steps) - 1)}, cost {cost(steps[min(k, len(steps) - 1)]):.2f}")
+
+    save_gif(fig, draw, range(30), RESULTS / "animation.gif", fps=4)
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -106,3 +133,4 @@ if __name__ == "__main__":
               "## 잘라내기와 QP", "", *clipping_experiment(), "",
               "## 경사하강법의 수렴 비율", "", *convergence_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

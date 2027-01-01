@@ -18,7 +18,7 @@ def action_set(levels):
     return np.linspace(-1.0, 1.0, levels) ** 3
 
 
-def train(seed, steps=200_000, levels=9, envs=16, batch=256, every=10_000, gamma=GAMMA):
+def train(seed, steps=200_000, levels=9, envs=16, batch=256, every=10_000, gamma=GAMMA, watch=lambda steps, net: None):
     """Return the learning curve as (environment steps, cost) pairs, the greedy policy and the action values."""
     torch.manual_seed(seed)
     rng, env = np.random.default_rng(seed), TrackingEnv(envs, seed)
@@ -30,6 +30,7 @@ def train(seed, steps=200_000, levels=9, envs=16, batch=256, every=10_000, gamma
     greedy = lambda obs: values(obs).argmax(1)
     policy = lambda obs: actions[greedy(obs)]
     memory, obs, curve = np.zeros((steps, 8), dtype=np.float32), env.reset(), []
+    watch(0, q)
     for k in range(steps // envs):
         epsilon = max(0.05, 1.0 - k * envs / (0.2 * steps))
         chosen = np.where(rng.random(envs) < epsilon, rng.integers(levels, size=envs), greedy(obs))
@@ -50,4 +51,5 @@ def train(seed, steps=200_000, levels=9, envs=16, batch=256, every=10_000, gamma
                     a.lerp_(b, 0.005)
         if (k + 1) % (every // envs) == 0:
             curve.append(((k + 1) * envs, evaluate(policy)))
+            watch((k + 1) * envs, q)
     return curve, policy, values

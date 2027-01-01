@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 비선형 모델을 EKF는 접선으로 바꾸고, UKF는 대표점 몇 개를 직접 통과시켜 본다.
 >
+> **이름 풀이**: EKF = Extended Kalman Filter, 확장 칼만 필터 · UKF = Unscented Kalman Filter, 무향 칼만 필터
+>
+> **줄임말**: NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · ESKF(Error-State Kalman Filter, 오차 상태 칼만 필터)
+>
 > **먼저 읽기**: [Kalman Filter](../01_kalman_filter/README.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 04_estimation/02_ekf_ukf/run.py`
 
 ![비선형 변환](../../assets/figures/unscented_transform.svg)
@@ -13,6 +17,10 @@
 두 가지 타협이 있다. **EKF**는 현재 추정에서 접선을 긋고 그 직선이 진짜인 것처럼 계산한다. **UKF**는 분포를 대표하는 점을 몇 개 골라 진짜 함수에 통과시킨 뒤, 나온 점들의 평균과 공분산을 잰다.
 
 핵심 질문은 이것이다. **접선으로 충분한 때와 부족한 때는 무엇으로 갈리는가?**
+
+![움직이는 예시](results/animation.gif)
+
+같은 틀린 위치에서 출발한다. 회색이 실제 차다. EKF는 몇 m 틀렸을 때도 확신해서 NEES가 크게 치솟는다.
 
 ## 2. 문제 정의
 
@@ -172,6 +180,13 @@ NEES가 3이면 일관된 것이고, 중앙값으로는 2.37이다.
 
 ## 참고 자료
 
-- S. J. Julier, J. K. Uhlmann, *Unscented Filtering and Nonlinear Estimation*, Proceedings of the IEEE, 2004
+**논문**
+
+1. G. L. Smith, S. F. Schmidt, L. A. McGee, [Application of Statistical Filter Theory to the Optimal Estimation of Position and Velocity on Board a Circumlunar Vehicle](https://ntrs.nasa.gov/citations/19620006857), NASA TR R-135, 1962<br>달 탐사 항법에서 나온 EKF의 초기 원전.
+2. S. J. Julier, J. K. Uhlmann, [New Extension of the Kalman Filter to Nonlinear Systems](https://doi.org/10.1117/12.280797), SPIE Proceedings 3068, 1997<br>접선 대신 대표점을 쓰는 UKF의 초기 원전.
+3. S. J. Julier, J. K. Uhlmann, [Unscented Filtering and Nonlinear Estimation](https://doi.org/10.1109/JPROC.2003.823141), Proceedings of the IEEE, 2004<br>극좌표 변환의 예로 접선의 편향을 설명한다. 6.1절과 바로 이어진다.
+
+**더 볼 것**
+
 - S. Thrun, W. Burgard, D. Fox, *Probabilistic Robotics*, MIT Press, 2005
 - [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)의 Localization 예제

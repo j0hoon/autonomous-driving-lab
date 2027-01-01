@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: 오차와 조향에 각각 비용을 매기고, 총비용이 가장 작은 피드백 게인을 계산한다.
 >
+> **이름 풀이**: LQR = Linear Quadratic Regulator, 선형 이차 조절기
+>
+> **줄임말**: PID(Proportional-Integral-Derivative, 비례-적분-미분) · DARE(Discrete Algebraic Riccati Equation, 이산 대수 리카티 방정식) · MPC(Model Predictive Control, 모델 예측 제어)
+>
 > **먼저 읽기**: [PID](../01_pid/README.md), [Frenet 좌표계](../../00_foundations/01_frenet/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/04_lqr/run.py`
 
 ![LQR 오차 상태](../../assets/figures/lqr_error_state.svg)
@@ -14,6 +18,10 @@ PID에서는 게인을 직접 골랐다. LQR은 질문을 바꾼다. "게인이 
 - 핸들을 많이 쓰는 것이 싫으면 조향의 가중치 $r$을 키운다.
 
 그러면 가장 좋은 게인은 수학이 계산해 준다. 이 주제의 핵심 질문은 하나다. **"최적"이라는 말은 어디까지 믿을 수 있는가?**
+
+![움직이는 예시](results/animation.gif)
+
+2 m 벗어나 출발한다. 조향을 싸게 매긴 맨 위는 조향 장치가 따라오지 못할 만큼 빠른 명령을 내다가 경로를 떠난다.
 
 ## 2. 문제 정의
 
@@ -165,6 +173,14 @@ return 0.0, float(feedforward - self.gain @ x)                                  
 </details>
 
 ## 참고 자료
+
+**논문**
+
+1. R. E. Kalman, [Contributions to the Theory of Optimal Control](https://doi.org/10.1109/9780470544334.ch8), Boletín de la Sociedad Matemática Mexicana, 1960<br>LQR과 Riccati 방정식의 원전 (링크는 IEEE 재수록본).
+2. H. Peng, M. Tomizuka, [Preview Control for Vehicle Lateral Guidance in Highway Automation](https://doi.org/10.1115/1.2899196), Journal of Dynamic Systems, Measurement, and Control, 1993<br>앞쪽 도로의 곡률을 피드포워드로 쓰는 횡방향 제어.
+3. N. R. Kapania, J. C. Gerdes, [Design of a Feedback-Feedforward Steering Controller for Accurate Path Tracking and Stability at the Limits of Handling](https://doi.org/10.1080/00423114.2015.1055279), Vehicle System Dynamics, 2015<br>피드백과 피드포워드의 역할 분담, 정상 오차와 안정성의 절충.
+
+**더 볼 것**
 
 - B. D. O. Anderson, J. B. Moore, *Optimal Control: Linear Quadratic Methods*, Prentice Hall, 1990
 - J. M. Snider, *Automatic Steering Methods for Autonomous Automobile Path Tracking*, CMU-RI-TR-09-08, 2009

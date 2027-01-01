@@ -14,6 +14,7 @@ for topic in ("03_planning/01_astar", "03_planning/02_hybrid_astar", "03_plannin
               "02_control/02_pure_pursuit", "02_control/04_lqr"):
     sys.path.insert(0, str(ROOT / topic))
 
+from adlab.animation import Car, save_gif
 from adlab.path import Path
 from adlab.road import draw_road, obstacle_road
 from adlab.simulation import metrics, simulate
@@ -66,10 +67,11 @@ def open_space():
     controllers = {"Pure Pursuit": PurePursuit(PARAMS.wheelbase, 3.0), "LQR": LQR(PARAMS, speed, r=10.0)}
     fig, ax = plt.subplots(figsize=(9, 6))
     draw_world(ax, world)
-    rows = []
+    rows, logs = [], []
     for name, (points, elapsed) in plans.items():
         lines, log = track(name, points, elapsed, controllers, speed, world.car_clearance, 3.0)
         rows += lines
+        logs.append(log)
         ax.plot(*points, "--", color=COLORS[name], linewidth=1)
         ax.plot(log.x, log.y, color=COLORS[name], label=name)
     ax.set_title("Open space at 3 m/s (dashed: planned, solid: driven by Pure Pursuit)")
@@ -77,6 +79,7 @@ def open_space():
     fig.tight_layout()
     fig.savefig(RESULTS / "open_space.png", dpi=150)
     plt.close(fig)
+    animation(world, plans, logs)
     return [*HEADER, *rows]
 
 
@@ -107,6 +110,25 @@ def structured_road():
     fig.savefig(RESULTS / "road.png", dpi=150)
     plt.close(fig)
     return [*HEADER, *rows]
+
+
+def animation(world, plans, logs):
+    """Each plan and the car that follows it with Pure Pursuit."""
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.2))
+    artists = []
+    for ax, (name, (points, _)) in zip(axes, plans.items()):
+        draw_world(ax, world)
+        ax.plot(*points, "--", color="#6B7280", linewidth=1.2)
+        ax.set_title(name)
+        artists.append((ax.plot([], [], color=COLORS[name], linewidth=2)[0], Car(ax, COLORS[name])))
+
+    def draw(k):
+        for (trail, car), log in zip(artists, logs):
+            i = min(k, len(log.t) - 1)
+            trail.set_data(log.x[:i + 1], log.y[:i + 1])
+            car.set(log.x[i], log.y[i], log.yaw[i], log.steer[i])
+
+    save_gif(fig, draw, range(0, max(len(log.t) for log in logs) + 50, 6), RESULTS / "animation.gif")
 
 
 if __name__ == "__main__":

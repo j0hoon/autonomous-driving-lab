@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import Car, save_gif
 from particle_filter import ParticleFilter
 
 RESULTS = pathlib.Path(__file__).parent / "results"
@@ -70,6 +71,7 @@ def mirror_experiment():
         ax.set(xlim=(0, 60), ylim=(0, 40), aspect="equal", xlabel="x [m]", title=f"t = {(k + 1) * DT:g} s")
     axes[0].set_ylabel("y [m]")
     save(fig, "mirror.png", legend_axes=[axes[2]])
+    animation(truth, clouds)
     return ["| 주행 | 거울상 쪽 가중치: 4초 | 6초 | 8초 |", "| --- | ---: | ---: | ---: |", *rows]
 
 
@@ -112,6 +114,29 @@ def outlier_experiment():
     save(fig, "outliers.png")
     return ["| 이상치 비율 | 가능도 | 위치 오차 중앙값 [m] | 최대 [m] | NEES 중앙값 (일관되면 1.39) | 실패율 |",
             "| ---: | --- | ---: | ---: | ---: | ---: |", *rows]
+
+
+def animation(truth, clouds):
+    """Two clouds survive the straight drive; the turn after 4 s removes the mirror image."""
+    fig, ax = plt.subplots(figsize=(7.5, 5.2))
+    dots, = ax.plot([], [], ".", color=BLUE, markersize=3, alpha=0.4)
+    line, = ax.plot([], [], color=ORANGE)
+    mean, = ax.plot([], [], "x", color="#059669", markersize=10, markeredgewidth=2.5, label="weighted mean")
+    car = Car(ax, ORANGE)
+    ax.plot(*PAIR.T, "^", color="#111827", label="landmarks")
+    ax.set(xlim=(0, 60), ylim=(0, 40), aspect="equal", xlabel="x [m]", ylabel="y [m]")
+    ax.legend(loc="lower right")
+
+    def draw(k):
+        k = min(k, len(truth) - 1)
+        cloud, weights = clouds[k]
+        dots.set_data(*cloud[np.random.default_rng(0).choice(len(cloud), 1500, p=weights), :2].T)
+        line.set_data(*truth[:k + 1, :2].T)
+        mean.set_data(*(weights @ cloud[:, :2])[:, None])
+        car.set(*truth[k])
+        ax.set_title(f"t = {(k + 1) * DT:.1f} s: {100 * weights[cloud[:, 1] > 20.0].sum():.0f} % of the weight is above y = 20 m")
+
+    save_gif(fig, draw, range(len(truth) + 3), RESULTS / "animation.gif", fps=2)
 
 
 def save(fig, name, legend_axes=None):

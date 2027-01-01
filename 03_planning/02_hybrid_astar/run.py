@@ -11,6 +11,7 @@ import numpy as np
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path[:0] = [str(ROOT / "03_planning" / "01_astar"), str(ROOT / "02_control" / "02_pure_pursuit")]
 
+from adlab.animation import Car, save_gif
 from adlab.path import Path
 from adlab.simulation import metrics, simulate
 from adlab.vehicle import State, VehicleParams
@@ -90,9 +91,34 @@ def tracking_experiment():
             "| --- | ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """Two heuristics search at the same pace, then the car drives the path that was found."""
+    world, titles = two_walls(), ["straight-line h", "obstacle-aware h"]
+    results = [hybrid_astar(world, TWO_WALLS_START, TWO_WALLS_GOAL, True, aware) for aware in (False, True)]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
+    artists = []
+    for ax in axes:
+        draw_world(ax, world)
+        Car(ax, RED).set(*TWO_WALLS_GOAL)
+        artists.append((ax.plot([], [], ".", color="#93C5FD", markersize=2, zorder=0)[0],
+                        ax.plot([], [], color=ORANGE, linewidth=2)[0], Car(ax, BLUE)))
+    pace = max(len(result.expanded) for result in results) // 50 + 1
+
+    def draw(k):
+        for ax, title, result, (dots, line, car) in zip(axes, titles, results, artists):
+            shown, needed = min(k * pace, len(result.expanded)), len(result.expanded) // pace + 1
+            dots.set_data(*result.expanded[:shown, :2].T)
+            line.set_data(*(result.poses[:, :2].T if k >= needed else ([], [])))
+            car.set(*result.poses[min(max(k - needed, 0) * len(result.poses) // 40, len(result.poses) - 1)])
+            ax.set_title(f"{title}: {shown} poses expanded", fontsize=10)
+
+    save_gif(fig, draw, range(95), RESULTS / "animation.gif")
+
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     tables = [f"최소 회전 반지름 {RADIUS:.2f} m", "", "## 탐색 조건", "", *search_experiment(), "",
               "## 전진만으로 돌아 나오는 데 필요한 공간", "", *turning_space_experiment(), "",
               "## Pure Pursuit 추종 (3 m/s, 전방 주시 거리 3 m)", "", *tracking_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from adlab.animation import Car, save_gif
 from adlab.path import Path
 from frenet import chord_projection, nearest_sample, newton_projection
 
@@ -82,6 +83,33 @@ def sensitivity_experiment():
     return ["| d [m] | 예측 [m] | Newton 측정 [m] | 현 투영 측정 [m] |", "| ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """Three cars at the same speed on a left curve, seen on the map and in Frenet coordinates."""
+    radius, speed, cases = 20.0, 10.0, [(10.0, RED), (0.0, GRAY), (-10.0, BLUE)]
+    path = circle(0.1, radius, 64.0)
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4), width_ratios=[1, 1.3])
+    for ax in axes:
+        ax.set_aspect("equal")
+    axes[0].plot(path.x, path.y, "--", color=GRAY)
+    axes[0].set(xlim=(-5, 35), ylim=(-14, 44), xlabel="x [m]", ylabel="y [m]", title="map: same speed")
+    axes[1].axhline(0.0, linestyle="--", color=GRAY)
+    axes[1].set(xlim=(-3, 68), ylim=(-16, 16), xlabel="s [m]", ylabel="d [m]", title="Frenet: different ds/dt")
+    artists = [[(ax.plot([], [], color=color)[0], Car(ax, color)) for ax in axes] for _, color in cases]
+    tracks = [[] for _ in cases]
+
+    def draw(k):
+        for (d, _), track, ((trail, car), (straight, flat)) in zip(cases, tracks, artists):
+            s = min(speed * 0.05 * k / (1.0 - d / radius), 58.0)
+            x, y = circle_point(s, d, radius)
+            track.append((x, y, *newton_projection(path, x, y)[:2]))
+            trail.set_data(*np.array(track)[:, :2].T)
+            straight.set_data(*np.array(track)[:, 2:].T)
+            car.set(x, y, s / radius)
+            flat.set(*track[-1][2:], 0.0)
+
+    save_gif(fig, draw, range(60), RESULTS / "animation.gif")
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -97,3 +125,4 @@ if __name__ == "__main__":
               "## 나란히 달릴 때 s의 변화율 (R = 20 m, v = 10 m/s)", "", *speed_experiment(), "",
               "## 위치가 1 cm 변할 때 s의 최대 변화 (R = 20 m)", "", *sensitivity_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()

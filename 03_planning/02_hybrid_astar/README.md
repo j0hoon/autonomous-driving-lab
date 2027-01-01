@@ -2,6 +2,10 @@
 
 > **한 줄 요약**: A\*의 탐색에 차량의 움직임을 넣어, 처음부터 차가 따라갈 수 있는 경로만 찾는다.
 >
+> **이름 풀이**: Hybrid A\* = 격자 탐색(A\*)과 연속적인 차량 움직임을 섞었다는 뜻
+>
+> **줄임말**: RMS(Root Mean Square, 제곱평균제곱근)
+>
 > **먼저 읽기**: [A\*](../01_astar/README.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/02_hybrid_astar/run.py` (약 20초)
 
 ![A\*와 Hybrid A\*](../../assets/figures/hybrid_astar.svg)
@@ -13,6 +17,10 @@ A\*의 경로는 칸의 중심을 잇는다. 자동차는 제자리에서 돌 �
 Hybrid A\*는 칸 대신 **차량의 움직임**으로 나아간다. 핸들을 왼쪽, 가운데, 오른쪽으로 두고 조금씩 굴려 본 뒤, 도착한 연속적인 자세를 그대로 저장한다. 격자는 "비슷한 자세를 이미 보았는가"를 판단할 때만 쓴다.
 
 대신 상태에 방향각이 더해져 탐색할 양이 크게 늘어난다. 핵심 질문은 이것이다. **차량의 제약을 지키면서도 탐색을 감당할 수 있는가?**
+
+![움직이는 예시](results/animation.gif)
+
+두 휴리스틱이 같은 빠르기로 탐색한다. 벽을 아는 오른쪽은 5분의 1만 살펴보고 길을 찾아 먼저 출발한다.
 
 ## 2. 문제 정의
 
@@ -166,6 +174,13 @@ Reeds-Shepp 곡선은 후진도 포함한다. 주차처럼 마지막에 후진�
 
 ## 참고 자료
 
+**논문**
+
+1. D. Dolgov, S. Thrun, M. Montemerlo, J. Diebel, [Path Planning for Autonomous Vehicles in Unknown Semi-structured Environments](https://doi.org/10.1177/0278364909359210), International Journal of Robotics Research, 2010 ([무료 공개본](https://ai.stanford.edu/~ddolgov/papers/dolgov_gpp_stair08.pdf))<br>두 휴리스틱의 결합을 설명하는 핵심 논문 (무료 링크는 2008년 선행 논문).
+2. J. A. Reeds, L. A. Shepp, [Optimal Paths for a Car that Goes Both Forwards and Backwards](https://doi.org/10.2140/pjm.1990.145.367), Pacific Journal of Mathematics, 1990<br>후진을 허용한 최단 경로의 원전.
+3. L. E. Dubins, [On Curves of Minimal Length with a Constraint on Average Curvature, and with Prescribed Initial and Terminal Positions and Tangents](https://doi.org/10.2307/2372560), American Journal of Mathematics, 1957<br>전진만 할 때의 최단 경로가 원호와 직선으로 이루어진다는 결과의 원전.
+
+**더 볼 것**
+
 - D. Dolgov, S. Thrun, M. Montemerlo, J. Diebel, *Practical Search Techniques in Path Planning for Autonomous Driving*, AAAI Workshop, 2008
-- L. E. Dubins, *On Curves of Minimal Length with a Constraint on Average Curvature*, American Journal of Mathematics, 1957
 - [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)의 Hybrid A\* 예제
