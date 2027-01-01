@@ -1,69 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420">
-  <rect width="1000" height="420" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450">
+  <rect width="1000" height="450" fill="#FFFFFF"/>
 
   <!-- Dependency arrows -->
   <!-- 00->01 -->
-  <path d="M 213.00,234.00 C 244.00,234.00 244.00,156.00 267.85,156.00" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="275.00,156.00 264.00,159.75 264.00,152.25" fill="#111827"/>
+  <path d="M 213.00,248.50 C 244.00,248.50 244.00,154.00 267.85,154.00" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="275.00,154.00 264.00,157.75 264.00,150.25" fill="#111827"/>
   <!-- 00->04 -->
-  <path d="M 213.00,262.00 C 244.00,262.00 244.00,348.00 267.85,348.00" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="275.00,348.00 264.00,351.75 264.00,344.25" fill="#111827"/>
+  <path d="M 213.00,276.50 C 244.00,276.50 244.00,375.00 267.85,375.00" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="275.00,375.00 264.00,378.75 264.00,371.25" fill="#111827"/>
   <!-- 01->02 -->
-  <path d="M 469.00,140.00 C 500.00,140.00 500.00,80.00 523.85,80.00" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="531.00,80.00 520.00,83.75 520.00,76.25" fill="#111827"/>
+  <path d="M 469.00,138.00 C 500.00,138.00 500.00,75.00 523.85,75.00" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="531.00,75.00 520.00,78.75 520.00,71.25" fill="#111827"/>
   <!-- 01->03 -->
-  <path d="M 469.00,164.00 C 500.00,164.00 500.00,234.00 523.85,234.00" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="531.00,234.00 520.00,237.75 520.00,230.25" fill="#111827"/>
+  <path d="M 469.00,162.00 C 500.00,162.00 500.00,225.00 523.85,225.00" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="531.00,225.00 520.00,228.75 520.00,221.25" fill="#111827"/>
   <!-- 02->03 -->
-  <path d="M 628.00,123.00 C 628.00,157.00 628.00,157.00 628.00,183.85" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="628.00,191.00 624.25,180.00 631.75,180.00" fill="#111827"/>
+  <path d="M 628.00,118.00 C 628.00,150.00 628.00,150.00 628.00,174.85" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="628.00,182.00 624.25,171.00 631.75,171.00" fill="#111827"/>
   <!-- 02->05 -->
-  <path d="M 725.00,72.00 C 756.00,72.00 756.00,72.00 779.85,72.00" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="787.00,72.00 776.00,75.75 776.00,68.25" fill="#111827"/>
-  <!-- 02->06 -->
-  <path d="M 725.00,94.00 C 766.00,94.00 758.00,218.00 779.85,218.00" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="787.00,218.00 776.00,221.75 776.00,214.25" fill="#111827"/>
-  <!-- 03->06 -->
-  <path d="M 725.00,238.00 C 756.00,238.00 756.00,238.00 779.85,238.00" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="787.00,238.00 776.00,241.75 776.00,234.25" fill="#111827"/>
+  <path d="M 725.00,67.00 C 756.00,67.00 756.00,67.00 779.85,67.00" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="787.00,67.00 776.00,70.75 776.00,63.25" fill="#111827"/>
+  <!-- 02->07 -->
+  <path d="M 725.00,89.00 C 766.00,89.00 758.00,209.00 779.85,209.00" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="787.00,209.00 776.00,212.75 776.00,205.25" fill="#111827"/>
+  <!-- 03->07 -->
+  <path d="M 725.00,229.00 C 756.00,229.00 756.00,229.00 779.85,229.00" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="787.00,229.00 776.00,232.75 776.00,225.25" fill="#111827"/>
   <!-- 04->06 -->
-  <path d="M 469.00,348.00 C 820.00,348.00 884.00,348.00 884.00,284.15" fill="none" stroke="#111827" stroke-width="2.2"/>
-  <polygon points="884.00,277.00 887.75,288.00 880.25,288.00" fill="#111827"/>
+  <path d="M 469.00,375.00 C 500.00,375.00 500.00,375.00 523.85,375.00" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="531.00,375.00 520.00,378.75 520.00,371.25" fill="#111827"/>
+  <!-- 06->07 -->
+  <path d="M 725.00,375.00 C 848.00,375.00 884.00,375.00 884.00,275.15" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <polygon points="884.00,268.00 887.75,279.00 880.25,279.00" fill="#111827"/>
 
   <!-- Chapter boxes -->
   <g>
-    <rect x="23.00" y="209.00" width="186.00" height="78.00" rx="10" fill="#F3F4F6" stroke="#6B7280" stroke-width="2.2"/>
-    <text x="116.00" y="240.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#6B7280">00</text>
-    <text x="116.00" y="269.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Foundations</text>
+    <rect x="23.00" y="223.50" width="186.00" height="78.00" rx="10" fill="#F3F4F6" stroke="#6B7280" stroke-width="2.2"/>
+    <text x="116.00" y="254.50" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#6B7280">00</text>
+    <text x="116.00" y="283.50" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Foundations</text>
   </g>
   <g>
-    <rect x="279.00" y="113.00" width="186.00" height="78.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
-    <text x="372.00" y="144.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB">01</text>
-    <text x="372.00" y="173.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Vehicle Models</text>
+    <rect x="279.00" y="111.00" width="186.00" height="78.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+    <text x="372.00" y="142.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB">01</text>
+    <text x="372.00" y="171.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Vehicle Models</text>
   </g>
   <g>
-    <rect x="535.00" y="41.00" width="186.00" height="78.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
-    <text x="628.00" y="72.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB">02</text>
-    <text x="628.00" y="101.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Control</text>
+    <rect x="535.00" y="36.00" width="186.00" height="78.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+    <text x="628.00" y="67.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB">02</text>
+    <text x="628.00" y="96.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Control</text>
   </g>
   <g>
-    <rect x="535.00" y="195.00" width="186.00" height="78.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
-    <text x="628.00" y="226.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB">03</text>
-    <text x="628.00" y="255.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Planning</text>
+    <rect x="535.00" y="186.00" width="186.00" height="78.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+    <text x="628.00" y="217.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB">03</text>
+    <text x="628.00" y="246.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Planning</text>
   </g>
   <g>
-    <rect x="279.00" y="309.00" width="186.00" height="78.00" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
-    <text x="372.00" y="340.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#059669">04</text>
-    <text x="372.00" y="369.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Estimation</text>
+    <rect x="279.00" y="336.00" width="186.00" height="78.00" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+    <text x="372.00" y="367.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#059669">04</text>
+    <text x="372.00" y="396.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Estimation</text>
   </g>
   <g>
-    <rect x="791.00" y="41.00" width="186.00" height="78.00" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.2"/>
-    <text x="884.00" y="72.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#EA580C">05</text>
-    <text x="884.00" y="101.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Learning</text>
+    <rect x="791.00" y="36.00" width="186.00" height="78.00" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.2"/>
+    <text x="884.00" y="67.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#EA580C">05</text>
+    <text x="884.00" y="96.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Learning</text>
   </g>
   <g>
-    <rect x="791.00" y="195.00" width="186.00" height="78.00" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.8"/>
-    <text x="884.00" y="226.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB">06</text>
-    <text x="884.00" y="255.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Integration</text>
+    <rect x="535.00" y="336.00" width="186.00" height="78.00" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+    <text x="628.00" y="367.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#059669">06</text>
+    <text x="628.00" y="396.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Prediction</text>
+  </g>
+  <g>
+    <rect x="791.00" y="186.00" width="186.00" height="78.00" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.8"/>
+    <text x="884.00" y="217.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#2563EB">07</text>
+    <text x="884.00" y="246.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111827">Integration</text>
   </g>
 </svg>

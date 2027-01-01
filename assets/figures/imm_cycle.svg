@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
+  <rect width="800" height="440" fill="#FFFFFF"/>
+
+  <!-- ==================== RETURN LOOP: weigh -> mix ==================== -->
+  <!-- Main return line under everything -->
+  <polyline points="448.00,362.00 448.00,408.00 34.00,408.00 34.00,136.00" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Mid-return directional arrowhead pointing left -->
+  <polygon points="235.00,408.00 245.50,403.60 245.50,412.40" fill="#111827"/>
+
+  <!-- Branches from return line into both lanes of mix -->
+  <line x1="34.00" y1="136.00" x2="67.50" y2="136.00" stroke="#6B7280" stroke-width="2.4"/>
+  <polygon points="76.00,136.00 66.00,140.20 66.00,131.80" fill="#6B7280"/>
+  <line x1="34.00" y1="296.00" x2="67.50" y2="296.00" stroke="#2563EB" stroke-width="2.4"/>
+  <polygon points="76.00,296.00 66.00,300.20 66.00,291.80" fill="#2563EB"/>
+  <circle cx="34.00" cy="296.00" r="3.6" fill="#111827"/>
+
+  <!-- ==================== INTER-STAGE ARROWS ==================== -->
+  <!-- mix -> filter -->
+  <line x1="196.00" y1="136.00" x2="229.50" y2="136.00" stroke="#6B7280" stroke-width="2.4"/>
+  <polygon points="238.00,136.00 228.00,140.20 228.00,131.80" fill="#6B7280"/>
+  <line x1="196.00" y1="296.00" x2="229.50" y2="296.00" stroke="#2563EB" stroke-width="2.4"/>
+  <polygon points="238.00,296.00 228.00,300.20 228.00,291.80" fill="#2563EB"/>
+
+  <!-- filter -> weigh -->
+  <line x1="346.00" y1="136.00" x2="379.50" y2="136.00" stroke="#6B7280" stroke-width="2.4"/>
+  <polygon points="388.00,136.00 378.00,140.20 378.00,131.80" fill="#6B7280"/>
+  <line x1="346.00" y1="296.00" x2="379.50" y2="296.00" stroke="#2563EB" stroke-width="2.4"/>
+  <polygon points="388.00,296.00 378.00,300.20 378.00,291.80" fill="#2563EB"/>
+
+  <!-- weigh -> combine (smooth bezier curves) -->
+  <path d="M 508.00,136.00 C 532.00,136.00 530.00,200.00 545.50,200.00" fill="none" stroke="#6B7280" stroke-width="2.4"/>
+  <polygon points="554.00,200.00 544.00,204.20 544.00,195.80" fill="#6B7280"/>
+  <path d="M 508.00,296.00 C 532.00,296.00 530.00,232.00 545.50,232.00" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+  <polygon points="554.00,232.00 544.00,236.20 544.00,227.80" fill="#2563EB"/>
+
+  <!-- combine -> estimate -->
+  <line x1="652.00" y1="216.00" x2="685.50" y2="216.00" stroke="#111827" stroke-width="2.4"/>
+  <polygon points="694.00,216.00 684.00,220.20 684.00,211.80" fill="#111827"/>
+
+  <!-- ==================== ORANGE MEASUREMENT INPUT z ==================== -->
+  <text x="292.00" y="222.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-style="italic" font-weight="bold" fill="#EA580C">z</text>
+  <line x1="292.00" y1="202.00" x2="292.00" y2="177.50" stroke="#EA580C" stroke-width="2.6"/>
+  <polygon points="292.00,169.00 296.20,179.00 287.80,179.00" fill="#EA580C"/>
+  <line x1="292.00" y1="230.00" x2="292.00" y2="254.50" stroke="#EA580C" stroke-width="2.6"/>
+  <polygon points="292.00,263.00 287.80,253.00 296.20,253.00" fill="#EA580C"/>
+
+  <!-- ==================== STAGE BOXES ==================== -->
+  <!-- 1. MIX -->
+  <rect x="76.00" y="66.00" width="120.00" height="296.00" rx="10" fill="#FFFFFF" stroke="#6B7280" stroke-width="2.2"/>
+  <text x="136.00" y="94.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#111827">mix</text>
+  <!-- Crossing arrows inside mix -->
+  <line x1="95.00" y1="136.00" x2="170.50" y2="136.00" stroke="#6B7280" stroke-width="2.2"/>
+  <polygon points="180.00,136.00 171.00,139.80 171.00,132.20" fill="#6B7280"/>
+  <line x1="95.00" y1="296.00" x2="170.50" y2="296.00" stroke="#2563EB" stroke-width="2.2"/>
+  <polygon points="180.00,296.00 171.00,299.80 171.00,292.20" fill="#2563EB"/>
+  <line x1="93.49" y1="138.60" x2="175.29" y2="281.75" stroke="#6B7280" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <polygon points="180.00,290.00 172.24,284.07 178.83,280.30" fill="#6B7280"/>
+  <line x1="93.49" y1="293.40" x2="175.29" y2="150.25" stroke="#2563EB" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <polygon points="180.00,142.00 178.83,151.70 172.24,147.93" fill="#2563EB"/>
+  <circle cx="92.00" cy="136.00" r="3.4" fill="#6B7280"/>
+  <circle cx="92.00" cy="296.00" r="3.4" fill="#2563EB"/>
+  <text x="136.00" y="344.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#111827"><tspan font-style="italic" font-weight="bold">p</tspan><tspan dy="4" font-size="16" font-style="italic">ij</tspan></text>
+
+  <!-- 2. FILTER (one per lane) + lane labels -->
+  <text x="292.00" y="89.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#6B7280">straight</text>
+  <rect x="238.00" y="103.00" width="108.00" height="66.00" rx="10" fill="#F3F4F6" stroke="#6B7280" stroke-width="2.4"/>
+  <text x="292.00" y="142.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#111827">filter</text>
+
+  <rect x="238.00" y="263.00" width="108.00" height="66.00" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.4"/>
+  <text x="292.00" y="302.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#2563EB">filter</text>
+  <text x="292.00" y="353.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#2563EB">turn</text>
+
+  <!-- 3. WEIGH (with probability bars mu_1, mu_2) -->
+  <rect x="388.00" y="66.00" width="120.00" height="296.00" rx="10" fill="#FFFFFF" stroke="#6B7280" stroke-width="2.2"/>
+  <text x="448.00" y="94.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#111827">weigh</text>
+
+  <!-- mu_1 bar (gray, straight) -->
+  <text x="448.00" y="128.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#6B7280"><tspan font-style="italic" font-weight="bold">&#x03BC;</tspan><tspan dy="4" font-size="16">1</tspan></text>
+  <rect x="406.00" y="140.00" width="84.00" height="18.00" rx="4" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.4"/>
+  <rect x="406.00" y="140.00" width="25.20" height="18.00" rx="4" fill="#6B7280"/>
+
+  <!-- mu_2 bar (blue, turn) -->
+  <text x="448.00" y="288.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#2563EB"><tspan font-style="italic" font-weight="bold">&#x03BC;</tspan><tspan dy="4" font-size="16">2</tspan></text>
+  <rect x="406.00" y="300.00" width="84.00" height="18.00" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+  <rect x="406.00" y="300.00" width="58.80" height="18.00" rx="4" fill="#2563EB"/>
+
+  <!-- 4. COMBINE -->
+  <rect x="554.00" y="179.00" width="98.00" height="74.00" rx="10" fill="#F3F4F6" stroke="#111827" stroke-width="2.2"/>
+  <text x="603.00" y="222.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#111827">combine</text>
+
+  <!-- 5. ESTIMATE -->
+  <rect x="694.00" y="179.00" width="90.00" height="74.00" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.6"/>
+  <text x="739.00" y="222.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#2563EB">estimate</text>
+</svg>

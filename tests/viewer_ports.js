@@ -3,6 +3,7 @@
 
 const path = (name) => `${__dirname}/../docs/js/${name}.js`;
 const [LA, ADLab, Control, Planning, Estimation, Basics] = ["linalg", "adlab", "control", "planning", "estimation", "basics"].map((n) => require(path(n)));
+const Traffic = require(path("traffic"));
 const POLICIES = require(path("policies"));
 
 /** Returns the numbers that NumPy drew, in order, so that random algorithms can be compared step by step. */
@@ -119,6 +120,30 @@ const tasks = {
     const { policy } = Basics.learnedPolicy(c.name, layers);
     return [Math.log(c.starts.reduce((sum, x) => sum + Basics.rollout(policy, x)[99].cost, 0) / c.starts.length)];
   }),
+  safety: (c) => {
+    const barrier = c.headway ? Traffic.headwayBarrier(c.headway) : Traffic.rssBarrier(c.delay);
+    return Traffic.follow({ ...c, barrier, wanted: (v) => Math.min(Math.max(c.cruise - v, -5), 2), lead: () => c.leadAccel, seconds: 12 })
+      .map((r) => [r.gap, r.v, r.accel, r.h]);
+  },
+  speedPlan: (c) => {
+    const found = Traffic.search(c.blocked, c.v, 12);
+    if (!found) return null;
+    const plan = Traffic.smooth(Traffic.corridor(c.blocked, found.sides), c.v, 12);
+    return [found.accels, found.sides, [found.cost], plan ? plan.accels : [], [plan ? plan.cost : -1]];
+  },
+  imm: (c) => {
+    const filter = new Traffic.IMM(c.x, LA.diag([0.16, 0.16, 1, 1]), c.rates, 0.3, 0.1, 0.4, c.change);
+    return c.z.map((z) => {
+      const [x, P] = filter.step(z);
+      return [...x, ...P.flat(), ...filter.weights, ...filter.forecast(2)];
+    });
+  },
+  ring: (c) => Traffic.ring(22, 260, 200, { ...Traffic.DRIVER, accel: c.accel }).rows.filter((_, k) => k % 200 === 0).flatMap((r) => [r.x, r.v]),
+  waves: (c) => c.speeds.map((v) => [Traffic.waveGain(v, 0.15), Traffic.criticalAccel(v)]),
+  lanes: (c) => {
+    const road = new Traffic.RingRoad(900, c.x, c.lane, c.x.map(() => 15), c.wanted, { politeness: c.politeness }, { ...Traffic.DRIVER, accel: 1.5 });
+    return Array.from({ length: 400 }, () => { road.step(0.25); return [...road.x, ...road.v, ...road.lane]; });
+  },
   lqrCost: (c) => [c.starts.reduce((sum, x) => sum + Basics.rollout(Basics.lqrPolicy(), x)[99].cost, 0) / c.starts.length],
 };
 

@@ -2,7 +2,7 @@
 
 > **한 줄 요약**: 경로를 점의 열로 두고, 지나갈 수 있는 범위 안에서 가장 부드러운 모양을 QP로 한 번에 구한다.
 >
-> **줄임말**: QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리)
+> **줄임말**: QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리) · ST(Station-Time, 경로를 따라 잰 거리와 시간)
 >
 > **먼저 읽기**: [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md), [Frenet Lattice Planner](../04_frenet_lattice/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/05_path_optimization/run.py`
 >
@@ -156,6 +156,7 @@ constraints = sparse.vstack([sparse.eye(n), h**2 * second], format="csc")       
 - **조합이 지수적으로 늘어난다**: 장애물이 10개면 1024개다. 실제 시스템은 동적 계획법이나 lattice로 통로를 먼저 고른다.
 - **경로만 다루고 속도는 다루지 않는다**: 같은 방식으로 $s(t)$를 푸는 속도 최적화를 이어 붙이는 것이 일반적이다.
 - **식 (1)은 근사다**: 많이 벗어나거나 도로의 곡률이 크면 오차가 커진다.
+- **시간을 모른다**: 장애물이 움직이면 언제 지나갈지도 정해야 한다. [ST 그래프 속도 계획](../07_speed_planning/README.md)이 같은 구조를 시간에 적용한다.
 
 ## 8. 확인 문제
 

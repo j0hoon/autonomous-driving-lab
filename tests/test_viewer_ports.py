@@ -16,7 +16,8 @@ TOPICS = ["00_foundations/01_frenet", "00_foundations/02_least_squares_qp", "01_
           "01_vehicle_models/02_dynamic_bicycle", "02_control/01_pid", "02_control/03_stanley", "02_control/04_lqr", "02_control/05_mpc",
           "03_planning/01_astar", "03_planning/02_hybrid_astar", "03_planning/03_rrt_star", "03_planning/04_frenet_lattice",
           "03_planning/05_path_optimization", "04_estimation/01_kalman_filter", "04_estimation/02_ekf_ukf",
-          "04_estimation/03_particle_filter", "04_estimation/04_eskf"]
+          "04_estimation/03_particle_filter", "04_estimation/04_eskf",
+          "02_control/07_safety_filter", "03_planning/07_speed_planning", "06_prediction/01_imm", "06_prediction/02_idm_mobil"]
 sys.path[:0] = [str(ROOT), *(str(ROOT / topic) for topic in TOPICS)]
 
 from adlab import path as roads
@@ -263,7 +264,81 @@ def make_cases():
     cases += [("imuDrive", dict(curving=c), imu_drive, 1e-8) for c in (0.0, 1.0)]
     starts = TrackingEnv(200, 12345).x.tolist()
     cases += [("learned", dict(name=n, starts=starts), learned, 3e-3) for n in ("dqn", "ppo", "sac")]
+    cases += traffic_cases(np.random.default_rng(7))
     return [*cases, ("lqrCost", dict(starts=starts), lqr_cost, 1e-6)]
+
+
+def topic_run(topic):
+    """The experiments of one topic; every topic calls its file run.py."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(topic.replace("/", "_"), ROOT / topic / "run.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def safety(case):
+    from safety_filter import headway_barrier, rss_barrier
+    run = topic_run("02_control/07_safety_filter")
+    barrier = headway_barrier(case["headway"]) if case["headway"] else rss_barrier(case["delay"])
+    return run.drive(case["gap"], case["v"], barrier, case["alpha"], run.cruise(case["cruise"]), case["vLead"], case["leadAccel"], case["delay"], 12.0)[1:].T
+
+
+def speed_plan(case):
+    from speed_planner import Blocked, corridor, search, smooth
+    blocked = [Blocked(**one) for one in case["blocked"]]
+    found = search(blocked, case["v"], 12.0)
+    if found is None:
+        return None
+    plan = smooth(*corridor(blocked, found[1]), case["v"], 12.0, eps=1e-9)
+    return [found[0], found[1], [found[2]], plan[0] if plan else [], [plan[1] if plan else -1.0]]
+
+
+def imm(case):
+    from imm import IMM
+    one = IMM(np.array(case["x"]), np.diag([0.16, 0.16, 1.0, 1.0]), case["rates"], 0.3, 0.1, 0.4, case["change"])
+    rows = []
+    for z in case["z"]:
+        x, P = one.step(np.array(z))
+        rows.append(np.r_[x, P.ravel(), one.weights, one.forecast(2.0)])
+    return rows
+
+
+def ring(case):
+    from idm import Driver
+    x, v, _ = topic_run("06_prediction/02_idm_mobil").ring(22, 260.0, 200.0, Driver(accel=case["accel"]), 1.0)
+    return [row for k in range(0, len(x), 200) for row in (x[k], v[k])]
+
+
+def waves(case):
+    from idm import critical_accel, wave_gain
+    return [[wave_gain(v, 0.15), critical_accel(v)] for v in case["speeds"]]
+
+
+def lanes(case):
+    from idm import Driver
+    from mobil import Changing, RingRoad
+    road = RingRoad(900.0, case["x"], case["lane"], [15.0] * len(case["x"]), case["wanted"], Changing(case["politeness"]), Driver(accel=1.5))
+    rows = []
+    for _ in range(400):
+        road.step(0.25)
+        rows.append(np.r_[road.x, road.v, road.lane])
+    return rows
+
+
+def traffic_cases(rng):
+    cases = [("safety", dict(gap=g, v=v, headway=h, delay=d, alpha=a, cruise=v + 2.0, vLead=w, leadAccel=b), safety, 1e-7)
+             for g, v, h, d, a, w, b in [(80.0, 20.0, 1.0, 0.0, 1.0, 0.0, 0.0), (80.0, 20.0, 0.0, 0.0, 1.0, 0.0, 0.0), (40.0, 25.0, 0.0, 0.5, 2.0, 25.0, -6.0), (30.0, 15.0, 1.5, 0.3, 0.5, 12.0, 0.0)]]
+    for count in (1, 2, 3, 3, 4, 4):
+        blocked = [dict(start=float(rng.uniform(1, 6)), end=0.0, low=float(rng.uniform(15, 80)), high=0.0, speed=float(rng.choice([0.0, 5.0]))) for _ in range(count)]
+        for one in blocked:
+            one.update(end=one["start"] + float(rng.uniform(0.5, 2.0)), high=one["low"] + float(rng.uniform(6, 10)))
+        cases.append(("speedPlan", dict(blocked=blocked, v=float(rng.uniform(6, 15))), speed_plan, 2e-3))
+    z = np.column_stack([np.arange(1, 121), 0.05 * np.maximum(np.arange(1, 121) - 60, 0) ** 1.5]) + rng.normal(0.0, 0.4, (120, 2))
+    cases += [("imm", dict(x=[0.0, 0.0, 10.0, 0.0], rates=r, change=c, z=z.tolist()), imm, 1e-7) for r, c in [([0.0], 0.0), ([0.0, 0.4, -0.4], 0.02)]]
+    cases += [("ring", dict(accel=a), ring, 1e-5) for a in (0.6, 2.5)] + [("waves", dict(speeds=[5.0, 10.0, 20.0]), waves, 1e-9)]
+    x = np.arange(24) * 37.5
+    return cases + [("lanes", dict(x=x.tolist(), lane=[i % 2 for i in range(24)], wanted=np.where(rng.permutation(24) < 6, 18.0, 30.0).tolist(), politeness=p), lanes, 1e-5) for p in (0.0, 1.0)]
 
 
 def run_python(item):

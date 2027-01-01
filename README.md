@@ -8,7 +8,7 @@
 - **애니메이션과 뷰어**: 주제마다 움직이는 예시, 그리고 값을 바꿔 보는 **[뷰어](https://j0hoon.github.io/autonomous-driving-lab/)**
 - **대표 논문**: 주제마다 3편과 고른 이유
 
-> 기초, 차량 모델, 제어, 계획, 추정, 학습 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
+> 기초, 차량 모델, 제어, 계획, 추정, 학습, 추적과 예측 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
 
 ![학습 순서](assets/figures/learning_roadmap.svg)
 
@@ -22,7 +22,8 @@
 | `03_planning/` | 경로 및 궤적 계획 |
 | `04_estimation/` | 상태 추정 및 측위 |
 | `05_learning/` | 강화학습 기반 주행 |
-| `06_integration/` | 추정, 계획, 제어 통합 |
+| `06_prediction/` | 다른 차량의 추적과 예측 |
+| `07_integration/` | 추정, 예측, 계획, 제어 통합 |
 | `adlab/` | 공용 차량 모델, 시나리오, 평가 지표 |
 | `docs/` | 브라우저에서 조작하는 뷰어 |
 
@@ -43,6 +44,7 @@
   - [x] [LQR](02_control/04_lqr/README.md): Linear Quadratic Regulator, 선형 이차 조절기
   - [x] [MPC](02_control/05_mpc/README.md): Model Predictive Control, 모델 예측 제어
   - [x] [제어기 종합 비교](02_control/06_comparison/README.md)
+  - [x] [안전 필터](02_control/07_safety_filter/README.md): CBF(Control Barrier Function, 제어 장벽 함수)와 RSS(Responsibility-Sensitive Safety, 책임에 민감한 안전)
 - **03 Planning**
   - [x] [A\*](03_planning/01_astar/README.md)
   - [x] [Hybrid A\*](03_planning/02_hybrid_astar/README.md)
@@ -50,6 +52,7 @@
   - [x] [Frenet Lattice Planner](03_planning/04_frenet_lattice/README.md)
   - [x] [최적화 기반 경로 계획](03_planning/05_path_optimization/README.md)
   - [x] [플래너 종합 비교](03_planning/06_comparison/README.md)
+  - [x] [ST 그래프 속도 계획](03_planning/07_speed_planning/README.md): Station-Time, 경로를 따라 잰 거리와 시간
 - **04 Estimation**
   - [x] [Kalman Filter](04_estimation/01_kalman_filter/README.md)
   - [x] [EKF와 UKF](04_estimation/02_ekf_ukf/README.md): Extended Kalman Filter, 확장 칼만 필터 / Unscented Kalman Filter, 무향 칼만 필터
@@ -60,7 +63,10 @@
   - [x] [PPO](05_learning/02_ppo/README.md): Proximal Policy Optimization
   - [x] [SAC](05_learning/03_sac/README.md): Soft Actor-Critic
   - [x] [LQR, MPC와 비교](05_learning/02_ppo/README.md#6-실험)
-- **06 Integration**
+- **06 Prediction**
+  - [x] [IMM 추적과 단기 예측](06_prediction/01_imm/README.md): Interacting Multiple Model, 상호작용 다중 모델
+  - [x] [IDM과 MOBIL](06_prediction/02_idm_mobil/README.md): Intelligent Driver Model, 지능형 운전자 모델 / Minimizing Overall Braking Induced by Lane changes, 차선 변경의 전체 제동을 최소로
+- **07 Integration**
   - [ ] 전체 스택 통합 주행
 
 ## 공통 차량 모델
