@@ -1,0 +1,40 @@
+:root {
+  --ink: #111827; --muted: #4b5563; --line: #e5e7eb; --page: #f9fafb; --card: #ffffff;
+  --gray: #6b7280; --blue: #2563eb; --orange: #ea580c; --red: #dc2626; --green: #059669;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.6;
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 1.7rem; margin: 4px 0; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+a { color: var(--blue); }
+p { margin: 6px 0; }
+.lead { color: var(--muted); max-width: 70ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 16px; }
+.note { color: var(--muted); font-size: .9rem; }
+canvas { display: block; width: 100%; touch-action: pan-y; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, select { font: inherit; color: var(--ink); background: #fff; border: 1px solid #d1d5db; border-radius: 8px;
+  padding: 6px 14px; cursor: pointer; }
+button:hover { background: #f3f4f6; }
+button[aria-pressed="true"], button.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin-top: 12px; }
+.controls label { display: grid; grid-template-columns: 1fr auto; font-size: .95rem; }
+.controls output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.controls input { grid-column: 1 / -1; width: 100%; accent-color: var(--blue); }
+.timeline { flex: 1 1 200px; accent-color: var(--blue); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.grid .card { min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.stat b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .85rem; }
+.equation { font-family: Cambria, "Times New Roman", serif; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.key { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; vertical-align: middle; font-size: .88rem; color: var(--muted); }
+.key i { width: 18px; height: 0; border-top: 3px solid; }
+.key i.dot { width: 10px; height: 10px; border: 0; border-radius: 50%; }
+.key i.dash { border-top-style: dashed; }
+details { margin: 4px 0 12px; }
+summary { cursor: pointer; color: var(--blue); }

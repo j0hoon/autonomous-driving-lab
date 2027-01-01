@@ -4,6 +4,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
 import numpy as np
 from scipy.optimize import fsolve
 
@@ -93,6 +94,43 @@ def tracking_experiment():
     return [header, "| --- | ---: | ---: | ---: | ---: | ---: |", *rows]
 
 
+def animation():
+    """Three lookahead distances on the same S-curve, in real time, with the goal point and the arc to it."""
+    path, cases = s_curve(), [(2.2, RED, "too close: swings until it leaves the road"), (5.0, BLUE, "good"), (20.0, RED, "too far: cuts the corner")]
+    logs = [run(path, 10.0, lookahead) for lookahead, _, _ in cases]
+    fig, axes = plt.subplots(3, 1, figsize=(8, 6.6), sharex=True)
+    artists = []
+    for ax, (lookahead, color, note) in zip(axes, cases):
+        ax.plot(path.x, path.y, "--", color=GRAY, linewidth=1.5)
+        ax.set(xlim=(-15, 30), ylim=(-2.5, 8.5), aspect="equal", yticks=[0, 6])
+        ax.set_title(f"$l_d$ = {lookahead:g} m, {note}", loc="left", fontsize=11, color="#111827")
+        trail, = ax.plot([], [], color=color, linewidth=2.5)
+        body, = ax.plot([], [], color="#111827", linewidth=6, solid_capstyle="round")
+        arc, = ax.plot([], [], color=ORANGE, linewidth=2)
+        goal, = ax.plot([], [], "o", color=ORANGE, markersize=8)
+        artists.append((trail, body, arc, goal))
+    axes[-1].set_xlabel("x [m]")
+    fig.tight_layout()
+
+    def draw(k):
+        for (lookahead, _, _), log, (trail, body, arc, goal) in zip(cases, logs, artists):
+            k = min(k, len(log.t) - 1)
+            x, y, yaw = log.x[k], log.y[k], log.yaw[k]
+            gx, gy = PurePursuit(PARAMS.wheelbase, lookahead).goal_point(State(x=x, y=y, yaw=yaw), path)
+            angle = np.linspace(0.0, np.arctan2(gy - y, gx - x) - yaw, 200)
+            reach = np.hypot(gx - x, gy - y) * np.linspace(0.0, 1.0, 200) if abs(angle[-1]) < 1e-6 \
+                else np.hypot(gx - x, gy - y) * np.sin(angle) / np.sin(angle[-1])
+            trail.set_data(log.x[:k + 1], log.y[:k + 1])
+            body.set_data([x, x + PARAMS.wheelbase * np.cos(yaw)], [y, y + PARAMS.wheelbase * np.sin(yaw)])
+            arc.set_data(x + reach * np.cos(yaw + angle), y + reach * np.sin(yaw + angle))
+            goal.set_data([gx], [gy])
+        axes[0].set_xlim(logs[1].x[min(k, len(logs[1].t) - 1)] - 15.0, logs[1].x[min(k, len(logs[1].t) - 1)] + 30.0)
+
+    frames = range(0, round(10.0 / CONTROL_DT), 2)
+    FuncAnimation(fig, draw, frames=frames).save(RESULTS / "pure_pursuit.gif", writer=PillowWriter(fps=10), dpi=90)
+    plt.close(fig)
+
+
 def save(fig, name):
     for ax in fig.axes:
         ax.grid(alpha=0.3)
@@ -105,4 +143,5 @@ if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     tables = ["## 안정 경계", "", *stability_experiment(), "", "## 추종 성능", "", *tracking_experiment(), ""]
     (RESULTS / "tables.md").write_text("\n".join(tables), encoding="utf-8")
+    animation()
     print("\n".join(tables).encode("ascii", "replace").decode())
