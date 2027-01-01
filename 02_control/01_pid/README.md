@@ -7,6 +7,8 @@
 > **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기)
 >
 > **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/01_pid/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/pid/)
 
 ![PID 횡방향 제어](../../assets/figures/pid_lateral.svg)
 

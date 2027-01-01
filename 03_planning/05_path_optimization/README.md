@@ -5,6 +5,8 @@
 > **줄임말**: QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리)
 >
 > **먼저 읽기**: [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md), [Frenet Lattice Planner](../04_frenet_lattice/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/05_path_optimization/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/)
 
 ![통로와 경로](../../assets/figures/path_corridor.svg)
 

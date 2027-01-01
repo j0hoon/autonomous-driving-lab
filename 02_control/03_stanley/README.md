@@ -7,6 +7,8 @@
 > **줄임말**: DARPA(Defense Advanced Research Projects Agency, 미국 방위고등연구계획국)
 >
 > **먼저 읽기**: [Pure Pursuit](../02_pure_pursuit/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/03_stanley/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/stanley/)
 
 ![Stanley 기하](../../assets/figures/stanley_geometry.svg)
 

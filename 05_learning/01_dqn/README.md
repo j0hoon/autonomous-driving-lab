@@ -7,6 +7,8 @@
 > **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · PPO(Proximal Policy Optimization, 정책을 조금씩만 바꾸는 근접 정책 최적화) · SAC(Soft Actor-Critic, 무작위성에도 보상을 주는 행위자-평가자)
 >
 > **먼저 읽기**: [LQR](../../02_control/04_lqr/README.md) · **실행**: 저장소 루트에서 `pip install -e ".[learning]"` 후 `python 05_learning/01_dqn/run.py` (32코어에서 약 1분)
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn)
 
 ![작은 차이와 학습 오차](../../assets/figures/dqn_gap.svg)
 

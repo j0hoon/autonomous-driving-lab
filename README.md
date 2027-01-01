@@ -5,7 +5,7 @@
 - **수식 정리**: 문제 정의부터 최종 식까지의 유도 과정
 - **구현**: 핵심 알고리즘을 직접 작성한 코드
 - **실험 결과**: 같은 차량 모델과 시나리오에서 측정한 비교 결과
-- **애니메이션과 뷰어**: 주제마다 움직이는 예시, 그리고 값을 바꿔 보는 뷰어 ([docs/](docs)를 내려받아 `docs/index.html`을 열면 됩니다)
+- **애니메이션과 뷰어**: 주제마다 움직이는 예시, 그리고 값을 바꿔 보는 **[뷰어](https://j0hoon.github.io/autonomous-driving-lab/)**
 - **대표 논문**: 주제마다 3편과 고른 이유
 
 > 기초, 차량 모델, 제어, 계획, 추정, 학습 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.

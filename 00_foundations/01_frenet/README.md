@@ -7,6 +7,8 @@
 > **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · MPC(Model Predictive Control, 모델 예측 제어)
 >
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 00_foundations/01_frenet/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/frenet/)
 
 ![Frenet 좌표계](../../assets/figures/frenet_frame.svg)
 

@@ -7,6 +7,8 @@
 > **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · MPC(Model Predictive Control, 모델 예측 제어) · QP(Quadratic Programming, 이차 계획법)
 >
 > **먼저 읽기**: [LQR](../../02_control/04_lqr/README.md), [MPC](../../02_control/05_mpc/README.md), [DQN](../01_dqn/README.md) · **실행**: 저장소 루트에서 `pip install -e ".[learning]"` 후 `python 05_learning/02_ppo/run.py` (32코어에서 약 1분 30초)
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=ppo)
 
 ![확률 비의 제한](../../assets/figures/ppo_clip.svg)
 

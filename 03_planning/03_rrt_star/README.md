@@ -5,6 +5,8 @@
 > **이름 풀이**: RRT = Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무
 >
 > **먼저 읽기**: [A\*](../01_astar/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/03_rrt_star/run.py` (약 1~3분)
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/)
 
 ![RRT\* 재연결](../../assets/figures/rrt_rewire.svg)
 

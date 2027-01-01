@@ -7,6 +7,8 @@
 > **줄임말**: RRT(Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무)
 >
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/01_astar/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/astar/)
 
 ![A\* 탐색](../../assets/figures/astar_search.svg)
 

@@ -3,6 +3,8 @@
 > **한 줄 요약**: 타이어가 미끄러지면서 힘을 만든다는 사실을 넣어, 빠른 속도에서의 움직임을 계산한다.
 >
 > **먼저 읽기**: [Kinematic Bicycle Model](../01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 01_vehicle_models/02_dynamic_bicycle/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

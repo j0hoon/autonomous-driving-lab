@@ -7,6 +7,8 @@
 > **줄임말**: GPS(Global Positioning System, 위성 측위 시스템) · NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · RMSE(Root Mean Square Error, 오차의 제곱평균제곱근) · EKF(Extended Kalman Filter, 확장 칼만 필터) · UKF(Unscented Kalman Filter, 무향 칼만 필터) · NIS(Normalized Innovation Squared, 정규화 측정 잔차 제곱)
 >
 > **먼저 읽기**: [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 04_estimation/01_kalman_filter/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/)
 
 ![예측과 측정의 결합](../../assets/figures/kalman_update.svg)
 

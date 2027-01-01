@@ -7,6 +7,8 @@
 > **줄임말**: PID(Proportional-Integral-Derivative, 비례-적분-미분) · DARE(Discrete Algebraic Riccati Equation, 이산 대수 리카티 방정식) · MPC(Model Predictive Control, 모델 예측 제어)
 >
 > **먼저 읽기**: [PID](../01_pid/README.md), [Frenet 좌표계](../../00_foundations/01_frenet/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/04_lqr/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/lqr/)
 
 ![LQR 오차 상태](../../assets/figures/lqr_error_state.svg)
 

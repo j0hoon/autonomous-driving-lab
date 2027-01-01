@@ -5,6 +5,8 @@
 > **줄임말**: RRT(Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무) · QP(Quadratic Programming, 이차 계획법) · LQR(Linear Quadratic Regulator, 선형 이차 조절기)
 >
 > **먼저 읽기**: [A\*](../01_astar/README.md), [Hybrid A\*](../02_hybrid_astar/README.md), [RRT\*](../03_rrt_star/README.md), [Frenet Lattice](../04_frenet_lattice/README.md), [최적화 기반 경로](../05_path_optimization/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/06_comparison/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/)
 
 ## 1. 무엇을 비교하는가
 

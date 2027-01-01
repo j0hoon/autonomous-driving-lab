@@ -7,6 +7,8 @@
 > **줄임말**: NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · ESKF(Error-State Kalman Filter, 오차 상태 칼만 필터)
 >
 > **먼저 읽기**: [EKF와 UKF](../02_ekf_ukf/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 04_estimation/03_particle_filter/run.py` (약 1분)
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

@@ -7,6 +7,8 @@
 > **줄임말**: MPC(Model Predictive Control, 모델 예측 제어) · KKT(Karush-Kuhn-Tucker, 제약이 있는 최적해의 조건을 만든 세 사람의 이름) · QR(행렬을 직교 행렬 Q와 위삼각 행렬 R의 곱으로 나누는 분해) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리)
 >
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 00_foundations/02_least_squares_qp/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/least_squares_qp/)
 
 ![QP의 기하](../../assets/figures/qp_geometry.svg)
 

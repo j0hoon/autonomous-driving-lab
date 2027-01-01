@@ -5,6 +5,8 @@
 > **줄임말**: RK4(4차 Runge-Kutta, 만든 두 사람의 이름을 딴 적분법)
 >
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 01_vehicle_models/01_kinematic_bicycle/run.py`
+>
+> **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 
