@@ -57,7 +57,7 @@ $$
 두 식을 합치면 2차 시스템이 된다.
 
 $$
-\ddot{e} + \frac{2v}{l_d}\dot{e} + \frac{2v^2}{l_d^2}e = 0, \qquad \omega_n = \frac{\sqrt{2}\,v}{l_d}, \quad \zeta = \frac{1}{\sqrt{2}} \qquad (3)
+\ddot{e} + \frac{2v}{l_d}\dot{e} + \frac{2v^2}{l_d^2}e = 0, \qquad \omega_n = \frac{\sqrt{2} v}{l_d}, \quad \zeta = \frac{1}{\sqrt{2}} \qquad (3)
 $$
 
 감쇠비가 $l_d$와 무관하게 항상 0.707이다. 즉 **이상적인 차량에서는 아무리 가까이 봐도 불안정해지지 않는다.** 그렇다면 실제로 핸들이 흔들리는 이유는 무엇일까?
