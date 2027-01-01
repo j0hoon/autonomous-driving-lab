@@ -6,47 +6,54 @@
 - **구현**: 핵심 알고리즘을 직접 작성한 코드
 - **실험 결과**: 같은 차량 모델과 시나리오에서 측정한 비교 결과
 
-> 현재 초기 단계이며, 아래 주제는 모두 작성 예정입니다.
+> 현재 파일럿 단계입니다. 첫 주제인 [Pure Pursuit](02_control/02_pure_pursuit/README.md)부터 공개합니다.
+
+![학습 순서](assets/figures/learning_roadmap.svg)
 
 ## 구조
 
-폴더는 해당 주제를 시작할 때 추가합니다.
-
 | 폴더 | 내용 |
 | --- | --- |
-| `common/` | 차량 모델, 시뮬레이션 환경, 평가 지표 |
-| `planning/` | 경로 및 궤적 계획 |
-| `control/` | 경로 추종 및 차량 제어 |
-| `estimation/` | 상태 추정 및 측위 |
-| `learning/` | 강화학습 기반 주행 |
+| `00_foundations/` | 좌표 변환, Frenet 좌표계, 최적화 기초 |
+| `01_vehicle_models/` | Kinematic, dynamic bicycle model, 타이어 모델 |
+| `02_control/` | 경로 추종 및 차량 제어 |
+| `03_planning/` | 경로 및 궤적 계획 |
+| `04_estimation/` | 상태 추정 및 측위 |
+| `05_learning/` | 강화학습 기반 주행 |
+| `06_integration/` | 추정, 계획, 제어 통합 |
+| `adlab/` | 공용 차량 모델, 시나리오, 평가 지표 |
+
+장 폴더는 해당 주제를 시작할 때 추가합니다. 진행 계획은 [PLAN.md](PLAN.md), 작성 규칙은 [docs/STYLE.md](docs/STYLE.md)에 있습니다.
 
 ## 로드맵
 
-### Common
-- [ ] Kinematic bicycle model
-- [ ] Gymnasium 형식(`reset` / `step`)의 시뮬레이션 환경
-- [ ] 평가 지표
-
-### Control
-- [ ] PID
-- [ ] Pure Pursuit
-- [ ] Stanley
-- [ ] LQR
-- [ ] MPC
-
-### Planning
-- [ ] A* / Hybrid A*
-- [ ] RRT / RRT*
-- [ ] Frenet 좌표계 기반 Lattice Planner
-
-### Estimation
-- [ ] Kalman Filter
-- [ ] Extended Kalman Filter
-- [ ] Particle Filter
-
-### Learning
-- [ ] 경로 추종 강화학습 (PPO, SAC)
-- [ ] 강화학습과 기존 제어기(Pure Pursuit, LQR, MPC) 비교
+- **00 Foundations**
+  - [ ] 좌표 변환과 Frenet 좌표계
+  - [ ] 최소제곱과 QP
+- **01 Vehicle Models**
+  - [ ] Kinematic bicycle model
+  - [ ] Dynamic bicycle model과 타이어 모델
+- **02 Control**
+  - [ ] PID
+  - [x] [Pure Pursuit](02_control/02_pure_pursuit/README.md)
+  - [ ] Stanley
+  - [ ] LQR
+  - [ ] MPC
+  - [ ] 제어기 종합 비교
+- **03 Planning**
+  - [ ] A* / Hybrid A*
+  - [ ] RRT / RRT*
+  - [ ] Frenet Lattice Planner
+  - [ ] 최적화 기반 궤적 계획
+- **04 Estimation**
+  - [ ] KF / EKF / UKF
+  - [ ] Particle Filter
+  - [ ] ESKF
+- **05 Learning**
+  - [ ] DQN / PPO / SAC
+  - [ ] 기존 제어기와 비교
+- **06 Integration**
+  - [ ] 전체 스택 통합 주행
 
 ## 공통 차량 모델
 
@@ -60,6 +67,8 @@ $$
 \dot{v} &= a
 \end{aligned}
 $$
+
+![Kinematic bicycle model](assets/figures/kinematic_bicycle.svg)
 
 | 기호 | 의미 |
 | --- | --- |
@@ -79,19 +88,38 @@ $$
 | 승차감 | 가속도, 저크, 조향 변화율 |
 | 계산 시간 | 제어 주기당 평균 및 최대 계산 시간 |
 
-## 주제별 문서 형식
-
-각 주제 폴더의 `README.md`는 다음 순서로 작성합니다.
-
-1. 문제 정의
-2. 수식 유도
-3. 구현
-4. 실험 조건과 결과
-5. 한계와 배운 점
-6. 참고 자료
-
 ## 참고한 레포
 
-- [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)
-- [MotionPlanning](https://github.com/zhm-real/MotionPlanning)
-- [Motion Planning for Autonomous Driving with MPC](https://github.com/TGoldC/Motion-Planning-for-Autonomous-Driving-with-MPC)
+### 이론과 구현
+
+- [Algorithms for Automated Driving](https://github.com/thomasfermi/Algorithms-for-Automated-Driving): 차선 인식, 제어, 카메라 보정 웹북과 CARLA 실습
+- [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python): 칼만 필터 Jupyter 책
+- [SLAM in Autonomous Driving](https://github.com/gaoxiang12/slam_in_autonomous_driving): ESKF와 LiDAR SLAM 책의 C++ 코드
+- [chhRobotics](https://github.com/CHH3213/chhRobotics): 차량 모델, 좌표 변환, 계획, 제어 (Python)
+- [MPCC](https://github.com/alexliniger/MPCC): 자율주행 레이싱용 Model Predictive Contouring Control
+
+### 알고리즘 구현 모음
+
+- [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics): 로보틱스 알고리즘 예제와 교재
+- [CppRobotics](https://github.com/onlytailei/CppRobotics): PythonRobotics의 C++ 구현
+- [MotionPlanning](https://github.com/zhm-real/MotionPlanning): 자율주행 경로 계획과 추종
+- [PathPlanning](https://github.com/zhm-real/PathPlanning): 탐색 및 샘플링 기반 경로 계획
+- [Motion Planning for Autonomous Driving with MPC](https://github.com/TGoldC/Motion-Planning-for-Autonomous-Driving-with-MPC): CommonRoad 기반 MPC
+- [ros_motion_planning](https://github.com/ai-winter/ros_motion_planning): ROS C++ 플래너
+- [python_motion_planning](https://github.com/ai-winter/python_motion_planning): 경로 계획, 추종, 궤적 최적화 (Python)
+- [self-driving-car](https://github.com/ndrplz/self-driving-car): Udacity 자율주행 프로젝트 모음
+
+### 강화학습
+
+- [HighwayEnv](https://github.com/Farama-Foundation/HighwayEnv): 주행 의사결정 환경
+- [rl-agents](https://github.com/eleurent/rl-agents): 강화학습 및 계획 에이전트 구현
+- [Autonomous Driving in CARLA using Deep RL](https://github.com/idreesshaikh/Autonomous-Driving-in-Carla-using-Deep-Reinforcement-Learning): CARLA 기반 PPO 주행
+
+### 자료 목록
+
+- [End-to-end Autonomous Driving](https://github.com/OpenDriveLab/End-to-end-Autonomous-Driving): End-to-end 자율주행 자료
+- [Awesome Autonomous Driving](https://github.com/autonomousdrivingkr/Awesome-Autonomous-Driving): 분야별 논문, 데이터셋, 강의
+
+## 라이선스
+
+이 레포의 코드와 문서는 [MIT 라이선스](LICENSE)를 따릅니다.

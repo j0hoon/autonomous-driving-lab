@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#FFFFFF"/>
+
+  <!-- Formula callout -->
+  <rect x="556" y="34" width="214" height="48" rx="8" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="663" y="65" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#111827"><tspan font-style="italic" font-weight="bold">R</tspan> = <tspan font-style="italic">l</tspan><tspan dy="4" font-size="16" font-style="italic">d</tspan><tspan dy="-4"> / (2 sin &#x03B1;)</tspan></text>
+
+  <!-- Reference path (grey dashed, exact through G) -->
+  <path d="M 85.00,500.00 C 300.00,500.00 448.22,409.19 486.86,322.40 C 525.50,235.62 545.00,145.00 490.00,72.00" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-dasharray="9,6"/>
+
+  <!-- Vehicle silhouette around rear axle P -->
+  <rect x="197.00" y="436.00" width="100.00" height="38.00" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+
+  <!-- Radii R from C to P and C to G -->
+  <line x1="215.00" y1="110.00" x2="215.00" y2="455.00" stroke="#6B7280" stroke-width="2" stroke-dasharray="6,5"/>
+  <line x1="215.00" y1="110.00" x2="486.86" y2="322.40" stroke="#6B7280" stroke-width="2" stroke-dasharray="6,5"/>
+  <polyline points="229.00,455.00 229.00,441.00 215.00,441.00" fill="none" stroke="#6B7280" stroke-width="1.6"/>
+
+  <!-- Vehicle heading ray -->
+  <line x1="215.00" y1="455.00" x2="566.60" y2="455.00" stroke="#111827" stroke-width="2.0" stroke-dasharray="7,5"/>
+  <polygon points="575.00,455.00 563.00,459.00 563.00,451.00" fill="#111827"/>
+
+  <!-- Circular pursuit arc (blue, tangent to heading at P, passing through G) -->
+  <path d="M 215.00,455.00 A 345.00,345.00 0 0,0 486.86,322.40" fill="none" stroke="#2563EB" stroke-width="3.6"/>
+
+  <!-- Lookahead chord l_d from P to G -->
+  <line x1="215.00" y1="455.00" x2="486.86" y2="322.40" stroke="#EA580C" stroke-width="2.4"/>
+
+  <!-- Angle arcs: alpha at P and 2 alpha at C -->
+  <path d="M 317.00,455.00 A 102.00,102.00 0 0,0 306.68,410.29" fill="none" stroke="#EA580C" stroke-width="2.2"/>
+  <path d="M 215.00,178.00 A 68.00,68.00 0 0,0 268.58,151.86" fill="none" stroke="#111827" stroke-width="2.0"/>
+
+  <!-- Key points C, P, G -->
+  <circle cx="215.00" cy="110.00" r="5.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="215.00" cy="455.00" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="486.86" cy="322.40" r="7" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Labels -->
+  <text x="201.00" y="100.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#111827">C</text>
+  <text x="187.00" y="462.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#2563EB">P</text>
+  <text x="502.86" y="328.40" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#EA580C">G</text>
+  <text x="345.87" y="417.21" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#EA580C">&#x03B1;</text>
+  <text x="256.21" y="200.49" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#111827">2<tspan font-style="italic">&#x03B1;</tspan></text>
+  <text x="340.41" y="373.13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#EA580C"><tspan font-style="italic">l</tspan><tspan dy="4" font-size="16" font-style="italic">d</tspan></text>
+  <text x="191.00" y="288.50" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#111827">R</text>
+  <text x="365.71" y="203.29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#111827">R</text>
+  <text x="585.00" y="461.00" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#111827">Heading</text>
+  <text x="474.00" y="76.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6B7280">Reference path</text>
+  <text x="422.24" y="436.08" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#2563EB">Pursuit arc</text>
+</svg>

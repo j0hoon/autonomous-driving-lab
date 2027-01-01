@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#FFFFFF"/>
+
+  <!-- World coordinate axes -->
+  <line x1="65.00" y1="508.00" x2="736.60" y2="508.00" stroke="#111827" stroke-width="2.0"/>
+  <polygon points="745.00,508.00 733.00,512.00 733.00,504.00" fill="#111827"/>
+  <line x1="65.00" y1="508.00" x2="65.00" y2="50.40" stroke="#111827" stroke-width="2.0"/>
+  <polygon points="65.00,42.00 69.00,54.00 61.00,54.00" fill="#111827"/>
+  <text x="757.00" y="514.00" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#111827">X</text>
+  <text x="59.00" y="30.00" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#111827">Y</text>
+
+  <!-- Perpendiculars to wheels meeting at ICR -->
+  <line x1="380.00" y1="432.00" x2="221.40" y2="91.87" stroke="#6B7280" stroke-width="2" stroke-dasharray="7,5"/>
+  <line x1="538.60" y1="358.04" x2="221.40" y2="91.87" stroke="#6B7280" stroke-width="2" stroke-dasharray="7,5"/>
+  <polyline points="399.94,422.70 390.64,402.76 370.70,412.06" fill="none" stroke="#6B7280" stroke-width="1.6"/>
+  <polyline points="552.75,341.19 535.89,327.05 521.75,343.90" fill="none" stroke="#6B7280" stroke-width="1.6"/>
+
+  <!-- Reference lines for theta and delta -->
+  <line x1="380.00" y1="432.00" x2="494.00" y2="432.00" stroke="#6B7280" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="538.60" y1="358.04" x2="660.96" y2="300.99" stroke="#6B7280" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="538.60" y1="358.04" x2="625.38" y2="254.63" stroke="#EA580C" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Angle arcs -->
+  <path d="M 450.00,432.00 A 70.00,70.00 0 0,0 443.44,402.42" fill="none" stroke="#111827" stroke-width="2.0"/>
+  <path d="M 609.30,325.08 A 78.00,78.00 0 0,0 588.74,298.29" fill="none" stroke="#EA580C" stroke-width="2.2"/>
+  <path d="M 245.06,142.63 A 56.00,56.00 0 0,0 264.29,127.87" fill="none" stroke="#6B7280" stroke-width="1.8"/>
+
+  <!-- Wheelbase dimension L -->
+  <line x1="386.76" y1="446.50" x2="405.36" y2="486.38" stroke="#6B7280" stroke-width="1.4"/>
+  <line x1="545.37" y1="372.54" x2="563.96" y2="412.42" stroke="#6B7280" stroke-width="1.4"/>
+  <line x1="408.32" y1="476.17" x2="554.24" y2="408.13" stroke="#111827" stroke-width="1.8"/>
+  <polygon points="401.98,479.13 409.56,471.73 412.52,478.07" fill="#111827"/>
+  <polygon points="560.58,405.17 553.00,412.57 550.04,406.22" fill="#111827"/>
+
+  <!-- Vehicle body and wheels -->
+  <line x1="380.00" y1="432.00" x2="538.60" y2="358.04" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round"/>
+  <g transform="translate(380.00,432.00) rotate(-25.00)">
+    <rect x="-28.00" y="-9.00" width="56.00" height="18.00" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.6"/>
+  </g>
+  <g transform="translate(538.60,358.04) rotate(-50.00)">
+    <rect x="-28.00" y="-9.00" width="56.00" height="18.00" rx="5" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.6"/>
+  </g>
+
+  <!-- Velocity vector v along body at rear axle -->
+  <line x1="380.00" y1="432.00" x2="458.76" y2="395.27" stroke="#059669" stroke-width="3.2"/>
+  <polygon points="467.01,391.43 457.13,401.00 453.32,392.84" fill="#059669"/>
+
+  <!-- Key points -->
+  <circle cx="380.00" cy="432.00" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="538.60" cy="358.04" r="4.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="221.40" cy="91.87" r="5.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.8"/>
+
+  <!-- Labels -->
+  <text x="348.00" y="466.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#111827">(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)</text>
+  <text x="465.91" y="418.95" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" fill="#111827">&#x03B8;</text>
+  <text x="619.53" y="301.95" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#EA580C">&#x03B4;</text>
+  <text x="268.88" y="159.75" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-style="italic" fill="#6B7280">&#x03B4;</text>
+  <text x="488.89" y="464.46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#111827">L</text>
+  <text x="429.02" y="387.66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-style="italic" font-weight="bold" fill="#059669">v</text>
+  <text x="207.40" y="81.87" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#111827">ICR</text>
+  <text x="280.70" y="267.94" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#111827"><tspan font-style="italic" font-weight="bold">R</tspan> = <tspan font-style="italic">L</tspan> / tan(&#x03B4;)</text>
+</svg>
