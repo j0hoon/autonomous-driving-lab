@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#FFFFFF"/>
+
+  <!-- Gray dashed curve gently bending left (up) from left to right -->
+  <path d="M 48.00,290.00 A 820.00,820.00 0 0,0 385.00,218.45" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-dasharray="7,5"/>
+
+  <!-- 10 orange GPS dots scattered 10-25 px around the curve -->
+  <circle cx="63.73" cy="273.88" r="5.0" fill="#EA580C"/>
+  <circle cx="90.98" cy="309.00" r="5.0" fill="#EA580C"/>
+  <circle cx="116.09" cy="264.25" r="5.0" fill="#EA580C"/>
+  <circle cx="145.49" cy="297.51" r="5.0" fill="#EA580C"/>
+  <circle cx="167.37" cy="263.37" r="5.0" fill="#EA580C"/>
+  <circle cx="200.27" cy="300.51" r="5.0" fill="#EA580C"/>
+  <circle cx="219.27" cy="259.05" r="5.0" fill="#EA580C"/>
+  <circle cx="252.35" cy="283.20" r="5.0" fill="#EA580C"/>
+  <circle cx="268.26" cy="238.61" r="5.0" fill="#EA580C"/>
+  <circle cx="302.84" cy="266.85" r="5.0" fill="#EA580C"/>
+
+  <!-- Blue car near the right part of the curve -->
+  <g transform="translate(385.00,218.45) rotate(-34.00)">
+    <!-- Wheels -->
+    <rect x="-48.00" y="-28.00" width="24.00" height="8.00" rx="2.8" fill="#111827"/>
+    <rect x="-48.00" y="20.00" width="24.00" height="8.00" rx="2.8" fill="#111827"/>
+    <rect x="24.00" y="-28.00" width="24.00" height="8.00" rx="2.8" fill="#111827"/>
+    <rect x="24.00" y="20.00" width="24.00" height="8.00" rx="2.8" fill="#111827"/>
+    <!-- Car body -->
+    <rect x="-60.00" y="-24.00" width="120.00" height="48.00" rx="9.1" fill="#2563EB" fill-opacity="0.25" stroke="#2563EB" stroke-width="2"/>
+    <!-- Windscreen strip (front) -->
+    <rect x="27.60" y="-17.28" width="16.80" height="34.56" rx="4.2" fill="#2563EB" fill-opacity="0.55"/>
+  </g>
+
+  <!-- True heading (gray line along body axis) -->
+  <line x1="385.00" y1="218.45" x2="559.10" y2="101.02" stroke="#6B7280" stroke-width="2.4"/>
+
+  <!-- Estimated heading (red arrow, 10 deg CW from true heading) -->
+  <line x1="385.00" y1="218.45" x2="566.34" y2="137.71" stroke="#DC2626" stroke-width="2.8"/>
+  <polygon points="576.84,133.03 567.21,143.35 562.73,133.30" fill="#DC2626"/>
+
+  <!-- Car centre dot -->
+  <circle cx="385.00" cy="218.45" r="4.0" fill="#111827"/>
+
+  <!-- Labels -->
+  <text x="168.00" y="212.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#EA580C">GPS</text>
+  <text x="573.10" y="106.02" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#6B7280">true heading</text>
+  <text x="590.84" y="138.03" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#DC2626">estimated heading</text>
+  <text x="590.84" y="162.03" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#111827">= direction of motion</text>
+</svg>

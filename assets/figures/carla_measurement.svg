@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#FFFFFF"/>
+
+  <!-- Large car turning left, heading 20 deg CCW, front wheels 15 deg further CCW -->
+  <g transform="translate(240.00,228.00) rotate(-20.00)">
+    <!-- Wheels -->
+    <rect x="-103.00" y="-60.00" width="50.00" height="16.00" rx="5.6" fill="#111827"/>
+    <rect x="-103.00" y="44.00" width="50.00" height="16.00" rx="5.6" fill="#111827"/>
+    <g transform="translate(78.00,-52.00) rotate(-15.00)">
+      <rect x="-25.00" y="-8.00" width="50.00" height="16.00" rx="5.6" fill="#111827"/>
+    </g>
+    <g transform="translate(78.00,52.00) rotate(-15.00)">
+      <rect x="-25.00" y="-8.00" width="50.00" height="16.00" rx="5.6" fill="#111827"/>
+    </g>
+    <!-- Car body -->
+    <rect x="-130.00" y="-52.00" width="260.00" height="104.00" rx="19.8" fill="#2563EB" fill-opacity="0.25" stroke="#2563EB" stroke-width="2"/>
+    <!-- Windscreen strip (front) -->
+    <rect x="59.80" y="-37.44" width="36.40" height="74.88" rx="9.1" fill="#2563EB" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Body heading ray (gray dashed) from rear axle centre -->
+  <line x1="166.70" y1="254.68" x2="603.66" y2="95.64" stroke="#6B7280" stroke-width="2.4" stroke-dasharray="7,5"/>
+
+  <!-- Velocity arrow (blue) 12 deg CW from heading (8 deg CCW from horizontal) -->
+  <line x1="166.70" y1="254.68" x2="615.79" y2="191.56" stroke="#2563EB" stroke-width="2.8"/>
+  <polygon points="627.18,189.96 615.07,197.22 613.54,186.32" fill="#2563EB"/>
+
+  <!-- Rear axle centre marker -->
+  <circle cx="166.70" cy="254.68" r="5.0" fill="#111827"/>
+
+  <!-- Slip angle alpha arc (red) between heading and velocity -->
+  <path d="M 500.29,133.26 A 355.00,355.00 0 0,1 518.25,205.27" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+
+  <!-- Labels -->
+  <text x="617.66" y="101.64" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#6B7280">heading</text>
+  <text x="641.18" y="195.96" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#2563EB">velocity</text>
+  <text x="534.45" y="169.99" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-style="italic" font-weight="bold" fill="#DC2626">&#x03B1;</text>
+
+  <!-- Bottom caption -->
+  <text x="400.00" y="380.00" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#6B7280">angles exaggerated</text>
+</svg>

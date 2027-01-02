@@ -4,7 +4,9 @@
 >
 > **이름 풀이**: CARLA(Car Learning to Act, 자율주행 시뮬레이터). 게임 엔진 위에서 차의 물리까지 계산한다
 >
-> **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md), [Dynamic Bicycle Model](../../01_vehicle_models/02_dynamic_bicycle/README.md) · **실행**: CARLA 0.9.16 서버를 켜고 `pip install -e . carla==0.9.16` 후 `python 08_carla/01_vehicle_measurement/run.py --port 2000` (약 20초). 서버가 없으면 `--replot`으로 저장된 측정값에서 표와 그림만 다시 만든다
+> **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md), [Dynamic Bicycle Model](../../01_vehicle_models/02_dynamic_bicycle/README.md) · **실행**: CARLA 0.9.16 서버를 켜고 `pip install -e . carla==0.9.16` 후 `python 08_carla/01_vehicle_measurement/run.py --port 2000` (약 35초). 서버가 없으면 `--replot`으로 저장된 측정값에서 표와 그림만 다시 만든다
+
+![비스듬히 도는 차](../../assets/figures/carla_measurement.svg)
 
 ## 1. 직관
 
@@ -131,13 +133,13 @@ yaw_accel = -pull / p.inertia_ratio * (front - rear)     # 식 (4)
 
 10 m/s에서 핸들을 30도 꺾어도 차는 16.9 m/s²로 돈다. 중력의 1.7배다. 마른 도로의 승용차는 약 0.9배에서 미끄러진다. CARLA의 타이어 마찰 설정이 3.5이기 때문이다. **CARLA의 기본 차로는 미끄러지는 상황을 시험할 수 없다.**
 
-페달에서 손을 떼는 것만으로 10 m/s에서 4.1 m/s²로 느려지고, 브레이크를 끝까지 밟아도 7.3 m/s²다. 속도를 유지하려면 스로틀을 0.4쯤 밟고 있어야 한다.
+페달에서 손을 떼는 것만으로 10 m/s에서 4.1 m/s²로 느려지고, 브레이크를 끝까지 밟아도 7.4 m/s²다. 속도를 유지하려면 스로틀을 0.4쯤 밟고 있어야 한다.
 
 ## 7. 한계
 
 - **차 한 종류만 쟀다**: 다른 차는 `run.py`를 다시 돌려야 한다.
 - **느린 속도**: 5 m/s에서는 식 (2)와 (4)가 20% 넘게 어긋난다. 주차처럼 느린 주행에는 쓰지 않는다.
-- **페달의 지연은 표에 없다**: 페달을 바꾼 뒤 가속도가 자리를 잡기까지 약 0.3초가 걸린다.
+- **페달의 지연은 표에 없다**: 페달을 바꾼 뒤 가속도가 자리를 잡기까지 약 0.3초가 걸린다. [속도 계획](../05_speed_planning/README.md#61-지연)에서 따로 잰다.
 - **평지뿐이다**: 오르막, 젖은 길, 요철은 재지 않았다.
 
 다음 주제에서는 이 모델로 [제어기 5종의 결과를 먼저 예측하고 CARLA에서 확인한다](../02_controller_comparison/README.md).

@@ -23,7 +23,7 @@ LATERAL_ACCEL = 3.0
 GRIP_ANGLES = [2.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0]
 WEAVE = [25.0] * 8 + [0.0] * 6 + [-20.0] * 8 + [20.0] * 8
 PEDALS = [-1.0, -0.7, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
-PEDAL_SPEEDS = np.arange(0.0, 21.0, 2.0)
+PEDAL_SPEEDS = np.arange(0.0, 25.0, 2.0)
 
 
 def hold(car, v):
@@ -57,14 +57,14 @@ def weave(car):
 
 
 def pedal_runs(car, pedal):
-    """Speed histories with a fixed pedal, from standstill and from 21 m/s."""
+    """Speed histories with a fixed pedal, from standstill and from 28 m/s."""
     runs = []
-    for first in (0.0, 21.0):
+    for first in (0.0, 28.0):
         car.place(-90.0)
         while car.state().v < first:
             car.press(1.0, 0.0)
         speeds = []
-        for _ in range(140):
+        for _ in range(180):
             car.press(pedal, 0.0)
             speeds.append(car.state().v)
         runs.append(speeds)

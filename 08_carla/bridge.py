@@ -64,9 +64,11 @@ class Vehicle:
         self.pedals = PedalMap() if PEDAL_MAP.exists() else None  # The first measurement makes it.
         self.curve = np.array([(p.x / 3.6, p.y) for p in physics.steering_curve]).T
 
-    def advance(self):
+    def advance(self, *others):
+        """Move the world, and every car in it that is listed here, by one control period."""
         self.world.tick()
-        self.now = None
+        for car in (self, *others):
+            car.now = None
 
     def place(self, x=0.0, y=0.0):
         """Stop and put the rear axle at (x, y), heading along the road."""
@@ -122,11 +124,19 @@ class Vehicle:
 
     def press(self, pedal, steer):
         """Hold a pedal (throttle positive, brake negative) and a steering angle for one control period."""
+        self.command(pedal, steer)
+        self.advance()
+
+    def command(self, pedal, steer):
+        """Set the controls without moving the world on."""
         steer = np.clip(steer, -MAX_STEER, MAX_STEER)
         self.actor.apply_control(carla.VehicleControl(
             throttle=float(np.clip(pedal, 0.0, 1.0)), brake=float(np.clip(-pedal, 0.0, 1.0)),
             steer=self.steer_input(steer, self.state().v)))
-        self.advance()
 
     def tick(self, accel, steer):
-        self.press(self.pedals(accel, self.state().v), steer)
+        self.ask(accel, steer)
+        self.advance()
+
+    def ask(self, accel, steer):
+        self.command(self.pedals(accel, self.state().v), steer)
