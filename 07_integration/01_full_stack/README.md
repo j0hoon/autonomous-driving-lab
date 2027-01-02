@@ -68,7 +68,7 @@ $$
 **2단계. 필터 오차의 크기를 구한다.** 횡방향만 보면 상태는 횡위치와 방향 둘이다. 방향은 조향각 센서의 잡음만큼 흔들리고, 속도를 곱해 횡위치로 쌓인다. GPS는 횡위치를 잰다. 이 2차 시스템의 정상 상태 리카티 방정식은 손으로 풀린다.
 
 $$
-\sigma_\varepsilon^2 = \sqrt{2} \, r^{3/4} (v^2 q)^{1/4}, \qquad r = \sigma_g^2 T_g, \quad q = \left(\frac{v \sigma_\delta}{L}\right)^2 T \qquad (3)
+\sigma_\varepsilon^2 = \sqrt{2} r^{3/4} (v^2 q)^{1/4}, \qquad r = \sigma_g^2 T_g, \quad q = \left(\frac{v \sigma_\delta}{L}\right)^2 T \qquad (3)
 $$
 
 $r$은 1초 동안 모은 GPS의 불확실성이고 $q$는 1초 동안 쌓인 방향의 불확실성이다. 정리하면 $\sigma_\varepsilon$은 $\sigma_g$의 3/4제곱에 비례한다. GPS가 두 배 나빠져도 필터 오차는 1.68배만 커진다.
