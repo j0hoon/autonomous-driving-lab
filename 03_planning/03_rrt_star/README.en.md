@@ -19,7 +19,7 @@
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/03_rrt_star/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/03_planning/03_rrt_star/README.en.md)
 
 ![RRT\* rewiring](../../assets/figures/rrt_rewire.svg)
 

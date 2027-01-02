@@ -19,7 +19,7 @@
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/astar/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/01_astar/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/03_planning/01_astar/README.en.md)
 
 ![A\* Search](../../assets/figures/astar_search.svg)
 

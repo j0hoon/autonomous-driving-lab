@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=sac&lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/05_learning/03_sac/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/05_learning/03_sac/README.ja.md)
 
 ![経験の再利用](../../assets/figures/sac_replay.svg)
 

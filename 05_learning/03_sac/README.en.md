@@ -19,7 +19,7 @@
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=sac&lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/05_learning/03_sac/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/05_learning/03_sac/README.en.md)
 
 ![Experience reuse](../../assets/figures/sac_replay.svg)
 

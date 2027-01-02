@@ -19,7 +19,7 @@
 >
 > **动手试试**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/ekf_ukf/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/04_estimation/02_ekf_ukf/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/04_estimation/02_ekf_ukf/README.zh.md)
 
 ![非线性变换](../../assets/figures/unscented_transform.svg)
 

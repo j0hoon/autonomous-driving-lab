@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/06_prediction/02_idm_mobil/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/06_prediction/02_idm_mobil/README.ja.md)
 
 ![IDM と MOBIL が見ているもの](../../assets/figures/idm_mobil.svg)
 

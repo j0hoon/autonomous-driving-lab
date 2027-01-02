@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # DQN: CARLA 실험
 
 > **한 줄 요약**: 가치를 정확히 알면 조향각 9개로도 CARLA의 직선에서 LQR만큼 달린다. 커브에서는 31 cm 밀려나고(5개면 차로를 벗어난다), 커브를 바깥에서 알려 주면 3 cm로 준다. 배운 DQN은 비용이 그 1.5~2배이고 시드마다 크게 다르다.

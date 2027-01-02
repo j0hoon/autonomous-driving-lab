@@ -19,7 +19,7 @@
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/stanley/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/03_stanley/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/02_control/03_stanley/README.en.md)
 
 ![Stanley geometry](../../assets/figures/stanley_geometry.svg)
 

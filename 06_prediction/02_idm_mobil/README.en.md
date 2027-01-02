@@ -19,7 +19,7 @@
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/06_prediction/02_idm_mobil/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/06_prediction/02_idm_mobil/README.en.md)
 
 ![What IDM and MOBIL observe](../../assets/figures/idm_mobil.svg)
 

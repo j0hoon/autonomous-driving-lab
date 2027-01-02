@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Particle Filter: CARLA 실험
 
 > **한 줄 요약**: CARLA 라이다로 본 기둥만으로 Town01 전체에서 차를 찾는다. 거울상은 원래대로 회전하면 사라지고, 기둥을 모두 쓰면 처음부터 없다. 그러나 원래 필터는 입자를 12800개 써도 62%만 찾고 37%는 틀린 곳을 확신한다. 정답 옆에 놓인 입자가 다시 뽑는 동안 사라지기 때문이다. 가능도를 0.1제곱으로 약하게 하면 84%를 찾고 틀린 확신은 0%가 된다.

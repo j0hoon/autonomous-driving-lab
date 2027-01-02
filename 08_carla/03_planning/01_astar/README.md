@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # A\*: CARLA 실험
 
 > **한 줄 요약**: 주차장에서도 휴리스틱은 탐색량만 바꾸고(Dijkstra의 42%) 경로 길이는 바꾸지 않는다. 하지만 차가 그 경로를 따라가면 모서리에서 1.4~1.9 m 밀려나 주차된 차나 울타리를 들이받는다. 도시의 길에서는 격자 대신 차로의 그래프를 탐색해야 하고, 그 경로는 횡오차 13 cm 안으로 달릴 수 있다.

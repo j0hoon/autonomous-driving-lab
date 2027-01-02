@@ -19,7 +19,7 @@
 >
 > **亲自体验**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/02_pure_pursuit/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/02_control/02_pure_pursuit/README.zh.md)
 
 ![Pure Pursuit 几何示意](../../assets/figures/pure_pursuit_geometry.svg)
 

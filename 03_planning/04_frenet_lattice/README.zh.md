@@ -19,7 +19,7 @@
 >
 > **动手体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/03_planning/04_frenet_lattice/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/03_planning/04_frenet_lattice/README.zh.md)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

@@ -19,7 +19,7 @@
 >
 > **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/03_planning/02_hybrid_astar/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/03_planning/02_hybrid_astar/README.zh.md)
 
 ![A\* 与 Hybrid A\*](../../assets/figures/hybrid_astar.svg)
 

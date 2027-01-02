@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Kinematic Bicycle Model: CARLA 실험
 
 > **한 줄 요약**: 중점법의 적분 오차는 CARLA에서도 무시할 수 있다(2초에 0.1 mm). 그러나 미끄러지지 않는다는 가정이 만드는 모델 오차가 수천 배 크다. 2초 앞의 위치가 10 m/s에서 0.28 m, 25 m/s에서 1.13 m 어긋난다.

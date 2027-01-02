@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # RRT와 RRT\*: CARLA 실험
 
 > **한 줄 요약**: 주차장에서도 RRT는 처음 찾은 길에 멈추고, RRT\*는 최단보다 5~6% 긴 곳까지 줄인다. 하지만 표본 500개로는 대부분 길을 못 찾고, RRT\*도 가끔 먼 길로 돌아간 채 멈춘다. 꺾인 선을 그대로 따라간 CARLA 차는 열 번 중 여덟 번 부딪혔다.

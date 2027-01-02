@@ -19,7 +19,7 @@
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/imm/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/06_prediction/01_imm/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/06_prediction/01_imm/README.en.md)
 
 ![One step of IMM](../../assets/figures/imm_cycle.svg)
 

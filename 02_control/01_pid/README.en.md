@@ -19,7 +19,7 @@
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/pid/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/01_pid/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/02_control/01_pid/README.en.md)
 
 ![PID lateral control](../../assets/figures/pid_lateral.svg)
 

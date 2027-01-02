@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Pure Pursuit: CARLA 실험
 
 > **한 줄 요약**: "너무 가까이 보면 흔들리고 너무 멀리 보면 커브를 가로지른다"는 그대로다. 경계는 원래 차의 절반쯤(10 m/s에서 1.4 m)이지만 속도에 비례하지 않고 더 빨리 커지며, 많이 벗어나 출발하면 1.9 m로 늘어난다.

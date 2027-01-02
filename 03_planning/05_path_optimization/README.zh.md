@@ -17,7 +17,7 @@
 >
 > **亲自尝试**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/03_planning/05_path_optimization/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/03_planning/05_path_optimization/README.zh.md)
 
 ![走廊与路径](../../assets/figures/path_corridor.svg)
 

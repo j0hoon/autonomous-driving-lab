@@ -17,7 +17,7 @@
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/01_vehicle_models/01_kinematic_bicycle/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/01_vehicle_models/01_kinematic_bicycle/README.en.md)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 

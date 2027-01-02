@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/04_frenet_lattice/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/03_planning/04_frenet_lattice/README.ja.md)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

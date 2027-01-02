@@ -17,7 +17,7 @@
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/01_vehicle_models/02_dynamic_bicycle/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/01_vehicle_models/02_dynamic_bicycle/README.en.md)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

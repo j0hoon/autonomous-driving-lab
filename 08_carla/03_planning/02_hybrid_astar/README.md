@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Hybrid A\*: CARLA 실험
 
 > **한 줄 요약**: 차들이 들어찬 주차장에서 Hybrid A\*의 경로는 CARLA 차가 그대로 따라간다(최대 횡오차 0.29 m, 충돌 없음). 돌아 나올 공간도 식과 1 cm 안에서 맞는다. 하지만 벽을 아는 휴리스틱은 주차장에서 거의 도움이 되지 않았고, 차의 폭을 알려 주어야 했다. 후진 주차는 마지막을 후진으로 이을 수 있게 고쳐야 풀린다.

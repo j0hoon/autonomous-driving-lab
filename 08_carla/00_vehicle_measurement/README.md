@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # CARLA 차량 측정
 
 > **한 줄 요약**: 시뮬레이터의 차를 믿지 말고 잰다. 몇 가지를 재면 작은 모델로 그 차를 거의 그대로 흉내 낼 수 있다.

@@ -17,7 +17,7 @@
 >
 > **試してみる**：[ブラウザで値を変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/control_comparison/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/06_comparison/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/02_control/06_comparison/README.ja.md)
 
 ## 1. 何を比較するか
 

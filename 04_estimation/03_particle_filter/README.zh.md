@@ -19,7 +19,7 @@
 >
 > **动手试试**：[在浏览器中交互调参的查看器](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/04_estimation/03_particle_filter/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/04_estimation/03_particle_filter/README.zh.md)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

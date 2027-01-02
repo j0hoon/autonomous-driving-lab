@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザでパラメータを変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/04_estimation/03_particle_filter/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/04_estimation/03_particle_filter/README.ja.md)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

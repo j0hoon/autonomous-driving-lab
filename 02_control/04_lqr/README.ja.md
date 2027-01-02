@@ -19,7 +19,7 @@
 >
 > **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/lqr/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/04_lqr/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/02_control/04_lqr/README.ja.md)
 
 ![LQR 誤差状態](../../assets/figures/lqr_error_state.svg)
 

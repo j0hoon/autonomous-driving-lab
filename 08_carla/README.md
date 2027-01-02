@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../assets/badges/lang-ko.svg)](README.md)
+[![中文](../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # CARLA 실험
 
 01장부터 07장까지의 주제마다 같은 질문을 CARLA(Car Learning to Act, 자율주행 시뮬레이터)의 도시와 차로 다시 시험한 짝 문서다. 원리와 수식 유도는 원래 문서에 두고, 여기서는 물리 엔진과 도시 도로 위에서 원래 결론이 그대로인지, 달라졌다면 왜 달라졌는지 확인한다.

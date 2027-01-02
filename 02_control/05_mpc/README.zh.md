@@ -19,7 +19,7 @@
 >
 > **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/mpc/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/05_mpc/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/02_control/05_mpc/README.zh.md)
 
 ![MPC 预测时域](../../assets/figures/mpc_horizon.svg)
 

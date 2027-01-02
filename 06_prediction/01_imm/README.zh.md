@@ -19,7 +19,7 @@
 >
 > **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/imm/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/06_prediction/01_imm/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/06_prediction/01_imm/README.zh.md)
 
 ![IMM 的一步流程](../../assets/figures/imm_cycle.svg)
 

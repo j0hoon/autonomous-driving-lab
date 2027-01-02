@@ -19,7 +19,7 @@
 >
 > **交互体验**：[浏览器端实时调参视图](https://j0hoon.github.io/autonomous-driving-lab/full_stack/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/07_integration/01_full_stack/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/07_integration/01_full_stack/README.zh.md)
 
 ![一个控制周期内发生的事情](../../assets/figures/full_stack.svg)
 

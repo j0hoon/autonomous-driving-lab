@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # SAC: CARLA 실험
 
 > **한 줄 요약**: 실제 시간으로 5분(6000걸음)만 달리며 배운 SAC도 80분 달린 SAC만큼 CARLA에서 달린다. LQR보다 비용이 높은 이유는 대부분 정책이 가운데에서 최대 36 cm 옆에 서기 때문이다. 다시 배우지 않고 그만큼 옮기면 비용은 LQR과 거의 같아지고, 커브의 횡오차는 13 cm에서 2.5 cm로 준다.

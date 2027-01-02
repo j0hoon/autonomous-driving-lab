@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # IMM: CARLA 실험
 
 > **한 줄 요약**: IMM은 CARLA에서도 도는 차를 회전 중에 0.2~1.5초 만에 알아채고, 계속 도는 차의 3초 뒤를 1.8 m 안으로 맞힌다. 차선을 바꾸는 차에서는 여기서도 10 m를 틀린다. 달라지는 것은 센서다. 라이다는 상대 차의 중심이 아니라 보이는 면을 재므로 점들의 평균은 2 m 가까이 쏠리고, 크기를 아는 상자를 **점의 모양에서 구한 방향**으로 맞춰야 몇 cm로 준다.

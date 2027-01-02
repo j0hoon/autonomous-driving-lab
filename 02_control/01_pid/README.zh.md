@@ -19,7 +19,7 @@
 >
 > **在线试玩**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/pid/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/01_pid/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/02_control/01_pid/README.zh.md)
 
 ![PID 横向控制](../../assets/figures/pid_lateral.svg)
 

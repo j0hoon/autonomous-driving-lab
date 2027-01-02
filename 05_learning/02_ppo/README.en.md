@@ -19,7 +19,7 @@
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=ppo&lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/05_learning/02_ppo/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/05_learning/02_ppo/README.en.md)
 
 ![Probability ratio clipping](../../assets/figures/ppo_clip.svg)
 

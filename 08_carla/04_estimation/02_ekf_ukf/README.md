@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # EKF와 UKF: CARLA 실험
 
 > **한 줄 요약**: CARLA 라이다로 잰 진짜 기둥에서도 EKF가 과신하기 시작하는 곳은 식대로다. 센서가 정확할수록 경계는 좁아져, 거리를 3 cm로 재면 초기 위치를 0.6 m 안으로 알아야 한다. 그러나 모델이 틀리면 EKF든 UKF든 똑같이 틀린다. 커브에서 미끄러지는 각을 모르면 NEES가 둘 다 정상의 10배를 넘고, NIS는 눈치채지 못한다.

@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # MPC: CARLA 실험
 
 > **한 줄 요약**: 앞을 0.5초만 봐도 충분하고, 한계를 아는 MPC만 갑작스러운 차선 변경을 해낸다는 결론이 CARLA에서도 그대로다. LQR은 1 m만 떨어져도 실패하지만 이 MPC는 3.5 m 옆 차로로 한 번에 옮겨 간다. 계산은 가장 느린 순간에도 5.6 ms로, 제어 주기 50 ms 안에 든다.

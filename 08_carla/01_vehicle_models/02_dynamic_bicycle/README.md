@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Dynamic Bicycle Model: CARLA 실험
 
 > **한 줄 요약**: 원래 차는 빠를수록 덜 돌았지만, CARLA의 차는 30 m/s에서도 운동학 모델과 1.4% 안에서 똑같이 돈다. 대신 차체가 비스듬해져 위치가 어긋난다(25 m/s에서 1.5초 앞이 0.84 m). 타이어 모델은 이것을 2 cm 안으로 맞힌다. 마찰 한계는 마찰을 실제 도로처럼 0.9로 낮춰야 나타난다.

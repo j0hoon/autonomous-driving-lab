@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # PPO: CARLA 실험
 
 > **한 줄 요약**: 직선에서 배운 PPO는 CARLA에서도 그대로 통한다. 큰 오차에서는 바퀴 속도의 한계를 겪어 본 덕에 여기서도 LQR보다 비용이 낮다. 그러나 커브는 배운 적이 없어 23 cm 밀려나고, 커브를 바깥에서 알려 주면 2 cm로 준다. 작은 오차에서 지는 이유는 시드마다 최대 4 cm 옆에 서기 때문이고, 그만큼 옮겨 주면 LQR과 같아진다.

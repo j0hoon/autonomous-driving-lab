@@ -19,7 +19,7 @@
 >
 > **Try It Yourself**: [Interactive Browser Viewer](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/02_pure_pursuit/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/02_control/02_pure_pursuit/README.en.md)
 
 ![Pure Pursuit Geometry](../../assets/figures/pure_pursuit_geometry.svg)
 

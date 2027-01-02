@@ -19,7 +19,7 @@
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/07_safety_filter/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/02_control/07_safety_filter/README.en.md)
 
 ![Safety filter structure and safe set](../../assets/figures/safety_filter.svg)
 

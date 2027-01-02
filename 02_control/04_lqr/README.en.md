@@ -19,7 +19,7 @@
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/lqr/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/04_lqr/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/02_control/04_lqr/README.en.md)
 
 ![LQR error state](../../assets/figures/lqr_error_state.svg)
 

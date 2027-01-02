@@ -19,7 +19,7 @@
 >
 > **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/07_safety_filter/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/02_control/07_safety_filter/README.zh.md)
 
 ![安全滤波器结构与安全区域](../../assets/figures/safety_filter.svg)
 

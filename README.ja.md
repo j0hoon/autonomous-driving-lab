@@ -12,7 +12,7 @@
 <!-- hero:start -->
 <p align="center">
 <img src="gallery/results/carla_drive.gif" width="720"><br>
-<sub>統合走行スタックが CARLA（Car Learning to Act、自動運転シミュレータ）の市街地を走る様子、3 倍速。8 回走って衝突も車線逸脱もありませんでした。<a href="08_carla/07_integration/01_full_stack/README.md">詳細（韓国語）</a></sub>
+<sub>統合走行スタックが CARLA（Car Learning to Act、自動運転シミュレータ）の市街地を走る様子、3 倍速。8 回走って衝突も車線逸脱もありませんでした。<a href="08_carla/07_integration/01_full_stack/README.ja.md">詳細</a></sub>
 </p>
 
 <!-- hero:end -->
@@ -30,7 +30,7 @@
 <!-- gallery:start -->
 ## ひと目で見る
 
-同じグループの手法はすべて**同じ状況**を解きます。名前を押すと数式と実装の文書へ、CARLA を押すと同じ手法をシミュレータの都市で試した文書（韓国語）へ移動します。最初の 4 グループの動画と数値は [gallery/run.py](gallery/run.py) が作ります。
+同じグループの手法はすべて**同じ状況**を解きます。名前を押すと数式と実装の文書へ、CARLA を押すと同じ手法をシミュレータの都市で試した文書へ移動します。最初の 4 グループの動画と数値は [gallery/run.py](gallery/run.py) が作ります。
 
 ### 経路探索：2 枚の壁を回って目標まで
 
@@ -38,12 +38,12 @@
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/astar.gif" width="100%"><br><b><a href="03_planning/01_astar/README.ja.md">A&#42;</a></b> · <a href="08_carla/03_planning/01_astar/README.md">CARLA</a><br>長さ 87.9 m · 最大横方向誤差 1.92 m · <b>壁に衝突</b></td>
-<td width="50%" align="center"><img src="gallery/results/hybrid_astar.gif" width="100%"><br><b><a href="03_planning/02_hybrid_astar/README.ja.md">Hybrid A&#42;</a></b> · <a href="08_carla/03_planning/02_hybrid_astar/README.md">CARLA</a><br>長さ 85.4 m · 最大横方向誤差 0.28 m · 余裕 0.59 m</td>
+<td width="50%" align="center"><img src="gallery/results/astar.gif" width="100%"><br><b><a href="03_planning/01_astar/README.ja.md">A&#42;</a></b> · <a href="08_carla/03_planning/01_astar/README.ja.md">CARLA</a><br>長さ 87.9 m · 最大横方向誤差 1.92 m · <b>壁に衝突</b></td>
+<td width="50%" align="center"><img src="gallery/results/hybrid_astar.gif" width="100%"><br><b><a href="03_planning/02_hybrid_astar/README.ja.md">Hybrid A&#42;</a></b> · <a href="08_carla/03_planning/02_hybrid_astar/README.ja.md">CARLA</a><br>長さ 85.4 m · 最大横方向誤差 0.28 m · 余裕 0.59 m</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/rrt.gif" width="100%"><br><b><a href="03_planning/03_rrt_star/README.ja.md">RRT</a></b> · <a href="08_carla/03_planning/03_rrt_star/README.md">CARLA</a><br>長さ 114.5 m · 最大横方向誤差 4.72 m · <b>壁に衝突</b></td>
-<td width="50%" align="center"><img src="gallery/results/rrt_star.gif" width="100%"><br><b><a href="03_planning/03_rrt_star/README.ja.md">RRT&#42;</a></b> · <a href="08_carla/03_planning/03_rrt_star/README.md">CARLA</a><br>長さ 84.5 m · 最大横方向誤差 0.43 m · 余裕 1.02 m</td>
+<td width="50%" align="center"><img src="gallery/results/rrt.gif" width="100%"><br><b><a href="03_planning/03_rrt_star/README.ja.md">RRT</a></b> · <a href="08_carla/03_planning/03_rrt_star/README.ja.md">CARLA</a><br>長さ 114.5 m · 最大横方向誤差 4.72 m · <b>壁に衝突</b></td>
+<td width="50%" align="center"><img src="gallery/results/rrt_star.gif" width="100%"><br><b><a href="03_planning/03_rrt_star/README.ja.md">RRT&#42;</a></b> · <a href="08_carla/03_planning/03_rrt_star/README.ja.md">CARLA</a><br>長さ 84.5 m · 最大横方向誤差 0.43 m · 余裕 1.02 m</td>
 </tr>
 </table>
 
@@ -53,8 +53,8 @@
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/lattice.gif" width="100%"><br><b><a href="03_planning/04_frenet_lattice/README.ja.md">Frenet Lattice</a></b> · <a href="08_carla/03_planning/04_frenet_lattice/README.md">CARLA</a><br>長さ 180.7 m · 最大横方向誤差 6 cm · 余裕 0.28 m</td>
-<td width="50%" align="center"><img src="gallery/results/path_qp.gif" width="100%"><br><b><a href="03_planning/05_path_optimization/README.ja.md">Path QP</a></b> · <a href="08_carla/03_planning/05_path_optimization/README.md">CARLA</a><br>長さ 179.9 m · 最大横方向誤差 12 cm · 余裕 0.54 m</td>
+<td width="50%" align="center"><img src="gallery/results/lattice.gif" width="100%"><br><b><a href="03_planning/04_frenet_lattice/README.ja.md">Frenet Lattice</a></b> · <a href="08_carla/03_planning/04_frenet_lattice/README.ja.md">CARLA</a><br>長さ 180.7 m · 最大横方向誤差 6 cm · 余裕 0.28 m</td>
+<td width="50%" align="center"><img src="gallery/results/path_qp.gif" width="100%"><br><b><a href="03_planning/05_path_optimization/README.ja.md">Path QP</a></b> · <a href="08_carla/03_planning/05_path_optimization/README.ja.md">CARLA</a><br>長さ 179.9 m · 最大横方向誤差 12 cm · 余裕 0.54 m</td>
 </tr>
 </table>
 
@@ -64,20 +64,20 @@
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/pid.gif" width="100%"><br><b><a href="02_control/01_pid/README.ja.md">PID</a></b> · <a href="08_carla/02_control/01_pid/README.md">CARLA</a><br>誤差 5.4 cm · 操舵速度 12.8 deg/s</td>
-<td width="50%" align="center"><img src="gallery/results/pure_pursuit.gif" width="100%"><br><b><a href="02_control/02_pure_pursuit/README.ja.md">Pure Pursuit</a></b> · <a href="08_carla/02_control/02_pure_pursuit/README.md">CARLA</a><br>誤差 0.5 cm · 操舵速度 3.8 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/pid.gif" width="100%"><br><b><a href="02_control/01_pid/README.ja.md">PID</a></b> · <a href="08_carla/02_control/01_pid/README.ja.md">CARLA</a><br>誤差 5.4 cm · 操舵速度 12.8 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/pure_pursuit.gif" width="100%"><br><b><a href="02_control/02_pure_pursuit/README.ja.md">Pure Pursuit</a></b> · <a href="08_carla/02_control/02_pure_pursuit/README.ja.md">CARLA</a><br>誤差 0.5 cm · 操舵速度 3.8 deg/s</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/stanley.gif" width="100%"><br><b><a href="02_control/03_stanley/README.ja.md">Stanley</a></b> · <a href="08_carla/02_control/03_stanley/README.md">CARLA</a><br>誤差 2.8 cm · 操舵速度 4.9 deg/s</td>
-<td width="50%" align="center"><img src="gallery/results/lqr.gif" width="100%"><br><b><a href="02_control/04_lqr/README.ja.md">LQR</a></b> · <a href="08_carla/02_control/04_lqr/README.md">CARLA</a><br>誤差 1.1 cm · 操舵速度 4.7 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/stanley.gif" width="100%"><br><b><a href="02_control/03_stanley/README.ja.md">Stanley</a></b> · <a href="08_carla/02_control/03_stanley/README.ja.md">CARLA</a><br>誤差 2.8 cm · 操舵速度 4.9 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/lqr.gif" width="100%"><br><b><a href="02_control/04_lqr/README.ja.md">LQR</a></b> · <a href="08_carla/02_control/04_lqr/README.ja.md">CARLA</a><br>誤差 1.1 cm · 操舵速度 4.7 deg/s</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/mpc.gif" width="100%"><br><b><a href="02_control/05_mpc/README.ja.md">MPC</a></b> · <a href="08_carla/02_control/05_mpc/README.md">CARLA</a><br>誤差 0.2 cm · 操舵速度 4.5 deg/s</td>
-<td width="50%" align="center"><img src="gallery/results/dqn.gif" width="100%"><br><b><a href="05_learning/01_dqn/README.ja.md">DQN</a></b> · <a href="08_carla/05_learning/01_dqn/README.md">CARLA</a><br>誤差 22.6 cm · 操舵速度 47.0 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/mpc.gif" width="100%"><br><b><a href="02_control/05_mpc/README.ja.md">MPC</a></b> · <a href="08_carla/02_control/05_mpc/README.ja.md">CARLA</a><br>誤差 0.2 cm · 操舵速度 4.5 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/dqn.gif" width="100%"><br><b><a href="05_learning/01_dqn/README.ja.md">DQN</a></b> · <a href="08_carla/05_learning/01_dqn/README.ja.md">CARLA</a><br>誤差 22.6 cm · 操舵速度 47.0 deg/s</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/ppo.gif" width="100%"><br><b><a href="05_learning/02_ppo/README.ja.md">PPO</a></b> · <a href="08_carla/05_learning/02_ppo/README.md">CARLA</a><br>誤差 1.1 cm · 操舵速度 4.2 deg/s</td>
-<td width="50%" align="center"><img src="gallery/results/sac.gif" width="100%"><br><b><a href="05_learning/03_sac/README.ja.md">SAC</a></b> · <a href="08_carla/05_learning/03_sac/README.md">CARLA</a><br>誤差 7.9 cm · 操舵速度 2.7 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/ppo.gif" width="100%"><br><b><a href="05_learning/02_ppo/README.ja.md">PPO</a></b> · <a href="08_carla/05_learning/02_ppo/README.ja.md">CARLA</a><br>誤差 1.1 cm · 操舵速度 4.2 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/sac.gif" width="100%"><br><b><a href="05_learning/03_sac/README.ja.md">SAC</a></b> · <a href="08_carla/05_learning/03_sac/README.ja.md">CARLA</a><br>誤差 7.9 cm · 操舵速度 2.7 deg/s</td>
 </tr>
 </table>
 
@@ -87,30 +87,30 @@
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/kalman.gif" width="100%"><br><b><a href="04_estimation/01_kalman_filter/README.ja.md">Kalman Filter</a></b> · <a href="08_carla/04_estimation/01_kalman_filter/README.md">CARLA</a><br>1 秒に 1 回の GNSS（Global Navigation Satellite System、衛星測位システム）<br>誤差 1.42 m</td>
-<td width="50%" align="center"><img src="gallery/results/eskf.gif" width="100%"><br><b><a href="04_estimation/04_eskf/README.ja.md">ESKF</a></b> · <a href="08_carla/04_estimation/04_eskf/README.md">CARLA</a><br>同じ GNSS + IMU（Inertial Measurement Unit、慣性計測装置）<br>誤差 1.05 m</td>
+<td width="50%" align="center"><img src="gallery/results/kalman.gif" width="100%"><br><b><a href="04_estimation/01_kalman_filter/README.ja.md">Kalman Filter</a></b> · <a href="08_carla/04_estimation/01_kalman_filter/README.ja.md">CARLA</a><br>1 秒に 1 回の GNSS（Global Navigation Satellite System、衛星測位システム）<br>誤差 1.42 m</td>
+<td width="50%" align="center"><img src="gallery/results/eskf.gif" width="100%"><br><b><a href="04_estimation/04_eskf/README.ja.md">ESKF</a></b> · <a href="08_carla/04_estimation/04_eskf/README.ja.md">CARLA</a><br>同じ GNSS + IMU（Inertial Measurement Unit、慣性計測装置）<br>誤差 1.05 m</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/ekf.gif" width="100%"><br><b><a href="04_estimation/02_ekf_ukf/README.ja.md">EKF</a></b> · <a href="08_carla/04_estimation/02_ekf_ukf/README.md">CARLA</a><br>目印までの距離と方位、約 5 m ずれた出発<br>誤差 0.11 m</td>
-<td width="50%" align="center"><img src="gallery/results/ukf.gif" width="100%"><br><b><a href="04_estimation/02_ekf_ukf/README.ja.md">UKF</a></b> · <a href="08_carla/04_estimation/02_ekf_ukf/README.md">CARLA</a><br>目印までの距離と方位、約 5 m ずれた出発<br>誤差 0.11 m</td>
+<td width="50%" align="center"><img src="gallery/results/ekf.gif" width="100%"><br><b><a href="04_estimation/02_ekf_ukf/README.ja.md">EKF</a></b> · <a href="08_carla/04_estimation/02_ekf_ukf/README.ja.md">CARLA</a><br>目印までの距離と方位、約 5 m ずれた出発<br>誤差 0.11 m</td>
+<td width="50%" align="center"><img src="gallery/results/ukf.gif" width="100%"><br><b><a href="04_estimation/02_ekf_ukf/README.ja.md">UKF</a></b> · <a href="08_carla/04_estimation/02_ekf_ukf/README.ja.md">CARLA</a><br>目印までの距離と方位、約 5 m ずれた出発<br>誤差 0.11 m</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="gallery/results/particle.gif" width="100%"><br><b><a href="04_estimation/03_particle_filter/README.ja.md">Particle Filter</a></b> · <a href="08_carla/04_estimation/03_particle_filter/README.md">CARLA</a><br>目印までの距離のみ、出発位置は不明<br>誤差 0.56 m · 20 回中 13 回発見</td>
+<td width="50%" align="center"><img src="gallery/results/particle.gif" width="100%"><br><b><a href="04_estimation/03_particle_filter/README.ja.md">Particle Filter</a></b> · <a href="08_carla/04_estimation/03_particle_filter/README.ja.md">CARLA</a><br>目印までの距離のみ、出発位置は不明<br>誤差 0.56 m · 20 回中 13 回発見</td>
 </tr>
 </table>
 
 ### CARLA の都市で
 
-同じ手法を物理エンジンの車と市街地の道路で再検証しました。全体の一覧とわかったことは [08 章](08_carla/README.md)（韓国語）にあります。
+同じ手法を物理エンジンの車と市街地の道路で再検証しました。全体の一覧とわかったことは [08 章](08_carla/README.ja.md)にあります。
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="08_carla/02_control/06_comparison/results/carla.gif" width="100%"><br><a href="08_carla/02_control/06_comparison/README.md">カーブ：02 章の PID と、すべり角を教えた PID</a></td>
-<td width="50%" align="center"><img src="08_carla/03_planning/02_hybrid_astar/results/carla.gif" width="100%"><br><a href="08_carla/03_planning/02_hybrid_astar/README.md">Hybrid A&#42; で見つけた後退駐車</a></td>
+<td width="50%" align="center"><img src="08_carla/02_control/06_comparison/results/carla.gif" width="100%"><br><a href="08_carla/02_control/06_comparison/README.ja.md">カーブ：02 章の PID と、すべり角を教えた PID</a></td>
+<td width="50%" align="center"><img src="08_carla/03_planning/02_hybrid_astar/results/carla.gif" width="100%"><br><a href="08_carla/03_planning/02_hybrid_astar/README.ja.md">Hybrid A&#42; で見つけた後退駐車</a></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="08_carla/02_control/07_safety_filter/results/carla.gif" width="100%"><br><a href="08_carla/02_control/07_safety_filter/README.md">安全フィルタ：20 m/s で現れたトラックの前で止まる</a></td>
-<td width="50%" align="center"><img src="08_carla/04_estimation/03_particle_filter/results/carla.gif" width="100%"><br><a href="08_carla/04_estimation/03_particle_filter/README.md">Particle Filter：都市のどこにいるか知らずに出発</a></td>
+<td width="50%" align="center"><img src="08_carla/02_control/07_safety_filter/results/carla.gif" width="100%"><br><a href="08_carla/02_control/07_safety_filter/README.ja.md">安全フィルタ：20 m/s で現れたトラックの前で止まる</a></td>
+<td width="50%" align="center"><img src="08_carla/04_estimation/03_particle_filter/results/carla.gif" width="100%"><br><a href="08_carla/04_estimation/03_particle_filter/README.ja.md">Particle Filter：都市のどこにいるか知らずに出発</a></td>
 </tr>
 </table>
 
@@ -194,7 +194,7 @@
 - **07 Integration（統合）**
   - [x] [フルスタック統合走行](07_integration/01_full_stack/README.ja.md)：部品を一つずつ外し、推定誤差がどこへ向かうかを測る
 - **08 CARLA**
-  - [x] [26 のトピックを CARLA で再検証](08_carla/README.md)：物理エンジンの車と市街地の道路で何が変わらず、何がなぜ変わるか（韓国語）
+  - [x] [26 のトピックを CARLA で再検証](08_carla/README.ja.md)：物理エンジンの車と市街地の道路で何が変わらず、何がなぜ変わるか
 
 ## 共通車両モデル
 

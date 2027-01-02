@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/ekf_ukf/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/04_estimation/02_ekf_ukf/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/04_estimation/02_ekf_ukf/README.ja.md)
 
 ![非線形変換](../../assets/figures/unscented_transform.svg)
 

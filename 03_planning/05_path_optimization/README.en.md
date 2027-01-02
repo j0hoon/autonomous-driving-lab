@@ -17,7 +17,7 @@
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/05_path_optimization/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/03_planning/05_path_optimization/README.en.md)
 
 ![Corridor and path](../../assets/figures/path_corridor.svg)
 

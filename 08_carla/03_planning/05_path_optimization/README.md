@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # 최적화 기반 경로: CARLA 실험
 
 > **한 줄 요약**: 길가에 차가 선 도심 도로에서도 평활화의 이득은 식 그대로이고(파장 20 m에서 계획 0.340, 실제로 달린 길 0.331), 좌우 선택에 따라 비용이 3.7배 달라진다. "장애물마다 덜 비켜가는 쪽"을 고르는 방법은 장애물 사이가 20 m이면 통하지만 14 m이면 실패한다.

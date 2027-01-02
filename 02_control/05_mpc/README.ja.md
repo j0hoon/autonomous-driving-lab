@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/mpc/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/05_mpc/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/02_control/05_mpc/README.ja.md)
 
 ![MPC 予測ホライゾン](../../assets/figures/mpc_horizon.svg)
 

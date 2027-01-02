@@ -19,7 +19,7 @@
 >
 > **自分で試す**：[ブラウザでパラメータを変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/full_stack/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/07_integration/01_full_stack/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/07_integration/01_full_stack/README.ja.md)
 
 ![1 サイクルで起きること](../../assets/figures/full_stack.svg)
 

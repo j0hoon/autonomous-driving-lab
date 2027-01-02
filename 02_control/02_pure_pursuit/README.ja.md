@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/02_pure_pursuit/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/02_control/02_pure_pursuit/README.ja.md)
 
 ![Pure Pursuit の幾何学](../../assets/figures/pure_pursuit_geometry.svg)
 

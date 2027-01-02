@@ -17,7 +17,7 @@
 >
 > **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/01_vehicle_models/02_dynamic_bicycle/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/01_vehicle_models/02_dynamic_bicycle/README.ja.md)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

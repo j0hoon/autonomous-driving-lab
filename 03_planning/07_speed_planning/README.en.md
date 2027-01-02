@@ -19,7 +19,7 @@
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/07_speed_planning/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/03_planning/07_speed_planning/README.en.md)
 
 ![Two choices on the ST graph](../../assets/figures/st_graph.svg)
 

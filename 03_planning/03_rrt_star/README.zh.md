@@ -19,7 +19,7 @@
 >
 > **动手体验**：[可在浏览器中调参的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/03_planning/03_rrt_star/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/03_planning/03_rrt_star/README.zh.md)
 
 ![RRT\* 重布线](../../assets/figures/rrt_rewire.svg)
 

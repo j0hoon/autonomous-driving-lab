@@ -17,7 +17,7 @@
 >
 > **在线体验**：[在浏览器中调参的可视化工具](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/01_vehicle_models/02_dynamic_bicycle/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/01_vehicle_models/02_dynamic_bicycle/README.zh.md)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

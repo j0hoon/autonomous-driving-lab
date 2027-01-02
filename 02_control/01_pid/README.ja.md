@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/pid/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/01_pid/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/02_control/01_pid/README.ja.md)
 
 ![PID 横方向制御](../../assets/figures/pid_lateral.svg)
 

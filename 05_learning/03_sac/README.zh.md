@@ -19,7 +19,7 @@
 >
 > **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=sac&lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/05_learning/03_sac/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/05_learning/03_sac/README.zh.md)
 
 ![经验复用](../../assets/figures/sac_replay.svg)
 

@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # IDM과 MOBIL: CARLA 실험
 
 > **한 줄 요약**: CARLA의 차로 줄을 세워도 흔들림은 원래 문서의 식대로 커진다. 10 m/s에서 느긋한 운전자(a = 0.6)는 45초 주기의 흔들림을 한 대마다 1.046배로 키우고(예측 1.044배), 12대가 도는 원형 교차로에는 이유 없는 정체가 생긴다. 0.1초의 페달 지연은 이 경계를 거의 옮기지 않는다. 오히려 0.19 m/s²까지 틀리는 페달 표가 정체를 통째로 숨겼다. 남의 손해를 내 손해처럼 여기는 운전자들(p = 1)은 여기서도 전체를 가장 빠르게 한다(7.48에서 9.84 m/s).

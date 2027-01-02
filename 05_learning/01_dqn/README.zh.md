@@ -19,7 +19,7 @@
 >
 > **在线体验**：[在浏览器中调整参数的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn&lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/05_learning/01_dqn/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/05_learning/01_dqn/README.zh.md)
 
 ![微小差距与学习误差](../../assets/figures/dqn_gap.svg)
 

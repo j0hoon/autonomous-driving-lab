@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # 플래너 종합 비교: CARLA 실험
 
 > **한 줄 요약**: 차가 가득 찬 주차장에서 원래 게인으로 달리면 차의 회전 한계를 모르는 A\*와 RRT\*의 경로는 14번 모두 다른 차나 울타리와 겹치고 그중 13번 충돌한다. 한계를 아는 Hybrid A\*는 한 번도 충돌하지 않았다. 도로에서는 Lattice와 QP 모두 0.59 m 넘는 여유로 지나가고, 같은 경로에서도 제어기에 따라 횡오차가 1.6~4.5배 다르다.

@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # PID: CARLA 실험
 
 > **한 줄 요약**: "미분 항이 없으면 반드시 흔들린다"는 그대로다. 달라진 것은 둘이다. 필요한 미분 게인이 속도에 따라 커지고(5 m/s의 0.021에서 20 m/s의 0.042로), 커브에서는 타이어가 미끄러지는 만큼 원래 식보다 1.4~2.2배 더 밀려난다.

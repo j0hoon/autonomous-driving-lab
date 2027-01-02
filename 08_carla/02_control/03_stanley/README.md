@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Stanley: CARLA 실험
 
 > **한 줄 요약**: 수렴 시간이 속도와 무관하게 $1/k$라는 결론은 CARLA에서도 그대로다(세 속도 모두 2.00초). 커브에서는 반대다. 뒷바퀴가 안쪽으로 8.8 cm 들어올 것이라는 예측과 달리 10 m/s에서 바깥으로 9.6 cm 밀려난다. 안정 경계를 재다가 공용 차량 모델의 잘못도 찾았다.

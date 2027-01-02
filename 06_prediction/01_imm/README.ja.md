@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/imm/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/06_prediction/01_imm/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/06_prediction/01_imm/README.ja.md)
 
 ![IMM の 1 ステップ](../../assets/figures/imm_cycle.svg)
 

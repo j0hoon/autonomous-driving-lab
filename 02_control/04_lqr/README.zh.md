@@ -19,7 +19,7 @@
 >
 > **在线体验**：[在浏览器中调整参数的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/lqr/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/04_lqr/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/02_control/04_lqr/README.zh.md)
 
 ![LQR 误差状态](../../assets/figures/lqr_error_state.svg)
 

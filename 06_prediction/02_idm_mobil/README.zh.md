@@ -19,7 +19,7 @@
 >
 > **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/06_prediction/02_idm_mobil/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/06_prediction/02_idm_mobil/README.zh.md)
 
 ![IDM 与 MOBIL 关注的物理量](../../assets/figures/idm_mobil.svg)
 

@@ -19,7 +19,7 @@
 >
 > **在线体验**：[可在浏览器中调参的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/?lang=zh)
 >
-> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/04_estimation/01_kalman_filter/README.md)
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验](../../08_carla/04_estimation/01_kalman_filter/README.zh.md)
 
 ![预测与测量的结合](../../assets/figures/kalman_update.svg)
 

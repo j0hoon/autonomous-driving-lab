@@ -19,7 +19,7 @@
 >
 > **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/04_estimation/01_kalman_filter/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/04_estimation/01_kalman_filter/README.ja.md)
 
 ![予測と観測の結合](../../assets/figures/kalman_update.svg)
 

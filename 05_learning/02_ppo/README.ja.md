@@ -19,7 +19,7 @@
 >
 > **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=ppo&lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/05_learning/02_ppo/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/05_learning/02_ppo/README.ja.md)
 
 ![確率比の制限](../../assets/figures/ppo_clip.svg)
 

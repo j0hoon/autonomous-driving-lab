@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Kalman Filter: CARLA 실험
 
 > **한 줄 요약**: CARLA의 차에서도 이득은 미리 계산한 값 그대로다. 그러나 가속도의 크기를 정확히 재서 알려 주어도 위치 오차는 0.52 m가 아니라 1.12 m이고, NEES는 2가 아니라 10.6이다. 실제 가속은 한 번 시작하면 1.7초쯤 이어지기 때문이다. 이 시간까지 넣어 잡음을 5.8배로 키우면 NEES가 1.13으로 내려온다.

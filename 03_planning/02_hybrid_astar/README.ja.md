@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザでパラメータを変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/02_hybrid_astar/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/03_planning/02_hybrid_astar/README.ja.md)
 
 ![A\* と Hybrid A\*](../../assets/figures/hybrid_astar.svg)
 

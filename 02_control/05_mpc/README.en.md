@@ -19,7 +19,7 @@
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/mpc/?lang=en)
 >
-> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/05_mpc/README.md)
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads](../../08_carla/02_control/05_mpc/README.en.md)
 
 ![MPC prediction horizon](../../assets/figures/mpc_horizon.svg)
 

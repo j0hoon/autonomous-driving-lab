@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # 속도 계획: CARLA 실험
 
 > **한 줄 요약**: 딜레마 존의 경계는 CARLA에서도 식대로다. 경계 바로 안쪽의 계획은 10~16 m/s에서 모두 지켜지고, 한가운데에서는 계획의 최대 감속으로 밟아도 횡단보도를 3.3~6.3 m 침범한다. 다만 계획은 부탁한 가속도가 바로 나온다고 믿는데, 실제로는 0.12초 늦고 몇 % 모자라 정지선을 0.9~5.8 m 넘는다. 이 차이는 되먹임이 7 cm 안으로 메우고, 보행자 앞의 안전은 여유를 둔 계획기가 만든다.

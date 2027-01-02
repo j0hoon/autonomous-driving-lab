@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # 제어기 종합 비교: CARLA 실험
 
 > **한 줄 요약**: 02장의 제어기 5종을 그대로 옮기면 CARLA의 커브에서 모두 밀려난다(최대 24 cm). 순위는 믿을 수 없다. 이 차가 비스듬히 도는 각을 알려 주고 다시 튜닝하면 다섯 모두 가운데로 돌아오고, 차이는 커브의 입구에서만 난다.

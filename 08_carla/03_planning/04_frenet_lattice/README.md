@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Frenet Lattice Planner: CARLA 실험
 
 > **한 줄 요약**: 차선 변경의 횡가속도는 CARLA에서도 식대로다. 단, 조향을 미리 시작해야 한다. 그러지 않으면 최대값이 식보다 최대 43% 커진다. 후보를 늘려도 주행이 꾸준히 좋아지지 않는 것도 그대로이고, 촘촘할수록 차는 옆 차로의 가운데까지 가지 않고 차선 근처에서 돌아온다.

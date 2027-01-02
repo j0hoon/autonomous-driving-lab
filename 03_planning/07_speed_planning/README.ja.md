@@ -19,7 +19,7 @@
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/?lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/07_speed_planning/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/03_planning/07_speed_planning/README.ja.md)
 
 ![ST グラフにおける 2 つの選択](../../assets/figures/st_graph.svg)
 

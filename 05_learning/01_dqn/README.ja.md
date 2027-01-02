@@ -19,7 +19,7 @@
 >
 > **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn&lang=ja)
 >
-> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/05_learning/01_dqn/README.md)
+> **CARLA 実験**：[同じ実験を CARLA の街と車で](../../08_carla/05_learning/01_dqn/README.ja.md)
 
 ![小さな差と学習誤差](../../assets/figures/dqn_gap.svg)
 

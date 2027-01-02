@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # LQR: CARLA 실험
 
 > **한 줄 요약**: 곡률 피드포워드의 효과와 큰 게인의 위험은 CARLA에서도 그대로다. 다만 이 차에서는 피드포워드만으로 4~12 cm가 남아 미끄럼각까지 알려 줘야 하고, 게인이 큰 LQR이 도로를 벗어나는 까닭은 명령이 늦어서가 아니라 **바퀴가 제어 주기 안에서 서서히 돌기 때문**이다.
