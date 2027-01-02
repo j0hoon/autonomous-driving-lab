@@ -33,6 +33,7 @@
 | `05_learning/` | 강화학습 기반 주행 |
 | `06_prediction/` | 다른 차량의 추적과 예측 |
 | `07_integration/` | 추정, 예측, 계획, 제어 통합 |
+| `08_carla/` | CARLA(Car Learning to Act, 자율주행 시뮬레이터)에서 다시 시험 |
 | `adlab/` | 공용 차량 모델, 시나리오, 평가 지표 |
 | `docs/` | 브라우저에서 조작하는 뷰어 |
 
@@ -77,6 +78,9 @@
   - [x] [IDM과 MOBIL](06_prediction/02_idm_mobil/README.md): Intelligent Driver Model, 지능형 운전자 모델 / Minimizing Overall Braking Induced by Lane changes, 차선 변경의 전체 제동을 최소로
 - **07 Integration**
   - [x] [전체 스택 통합 주행](07_integration/01_full_stack/README.md): 부품을 하나씩 빼 보고, 추정 오차가 어디로 가는지 잰다
+- **08 CARLA**
+  - [x] [차량 측정](08_carla/01_vehicle_measurement/README.md): 시뮬레이터의 차를 재서 작은 모델로 흉내 낸다
+  - [x] [제어기 비교](08_carla/02_controller_comparison/README.md): 02장의 제어기 5종을 게인 그대로 옮기고, 결과를 미리 예측한다
 
 ## 공통 차량 모델
 
