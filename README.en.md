@@ -17,7 +17,7 @@ A repository for implementing autonomous driving algorithms from scratch, runnin
 - **Animations & Viewer**: Animated examples for each topic, plus an interactive **[Viewer](https://j0hoon.github.io/autonomous-driving-lab/)** to tweak parameters
 - **Key Papers**: 3 representative papers per topic and why each was chosen
 
-> Foundations, Vehicle Models, Control, Planning, Estimation, Learning, and Prediction chapters are now available. If you are new here, start with the [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md), or jump straight to the conclusions in the [5-Controller Comparison](02_control/06_comparison/README.md) and [5-Planner Comparison](03_planning/06_comparison/README.md).
+> Foundations, Vehicle Models, Control, Planning, Estimation, Learning, Prediction, and Integration chapters are all available. If you are new here, start with the [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md), or jump straight to the conclusions in the [5-Controller Comparison](02_control/06_comparison/README.md), the [5-Planner Comparison](03_planning/06_comparison/README.md), and the [full stack](07_integration/01_full_stack/README.md).
 >
 > *Note: Chapter READMEs and documentation are currently written in Korean.*
 
@@ -78,7 +78,7 @@ Chapter directories are added as each topic begins. See [PLAN.md](PLAN.md) for t
   - [x] [IMM Tracking and Short-Term Prediction](06_prediction/01_imm/README.md): Interacting Multiple Model
   - [x] [IDM and MOBIL](06_prediction/02_idm_mobil/README.md): Intelligent Driver Model / Minimizing Overall Braking Induced by Lane changes
 - **07 Integration**
-  - [ ] Full-stack integrated driving
+  - [x] [Full-Stack Integrated Driving](07_integration/01_full_stack/README.md): remove one part at a time and measure where estimation error ends up
 
 ## Common Vehicle Model
 

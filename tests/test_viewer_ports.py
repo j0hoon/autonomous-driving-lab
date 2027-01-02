@@ -17,7 +17,8 @@ TOPICS = ["00_foundations/01_frenet", "00_foundations/02_least_squares_qp", "01_
           "03_planning/01_astar", "03_planning/02_hybrid_astar", "03_planning/03_rrt_star", "03_planning/04_frenet_lattice",
           "03_planning/05_path_optimization", "04_estimation/01_kalman_filter", "04_estimation/02_ekf_ukf",
           "04_estimation/03_particle_filter", "04_estimation/04_eskf",
-          "02_control/07_safety_filter", "03_planning/07_speed_planning", "06_prediction/01_imm", "06_prediction/02_idm_mobil"]
+          "02_control/07_safety_filter", "03_planning/07_speed_planning", "06_prediction/01_imm", "06_prediction/02_idm_mobil",
+          "07_integration/01_full_stack"]
 sys.path[:0] = [str(ROOT), *(str(ROOT / topic) for topic in TOPICS)]
 
 from adlab import path as roads
@@ -326,6 +327,19 @@ def lanes(case):
     return rows
 
 
+def full_stack(case):
+    import stack
+    from functools import partial
+    from world import busy_road, draw_noise
+    stack.smooth = partial(stack.smooth, eps=1e-9)  # The closed loop would carry solver tolerance along for the whole drive.
+    road, actors = busy_road(case["seed"])
+    noise = draw_noise(case["seed"], len(actors))
+    case.update({key: value.tolist() for key, value in noise.items()})
+    case.update(walker=[actors[0].profile[2, 1], actors[0].profile[1, 0]], other=[actors[1].trigger, actors[1].profile[2, 1], actors[1].profile[2, 0]])
+    rows = stack.drive(road, actors, stack.Settings(**case["settings"]), noise=noise, steps=case["steps"])
+    return [np.r_[r["truth"], r["estimate"], r["v"], r["steer"], r["accel"], r["gap"]] for r in rows]
+
+
 def traffic_cases(rng):
     cases = [("safety", dict(gap=g, v=v, headway=h, delay=d, alpha=a, cruise=v + 2.0, vLead=w, leadAccel=b), safety, 1e-7)
              for g, v, h, d, a, w, b in [(80.0, 20.0, 1.0, 0.0, 1.0, 0.0, 0.0), (80.0, 20.0, 0.0, 0.0, 1.0, 0.0, 0.0), (40.0, 25.0, 0.0, 0.5, 2.0, 25.0, -6.0), (30.0, 15.0, 1.5, 0.3, 0.5, 12.0, 0.0)]]
@@ -337,6 +351,8 @@ def traffic_cases(rng):
     z = np.column_stack([np.arange(1, 121), 0.05 * np.maximum(np.arange(1, 121) - 60, 0) ** 1.5]) + rng.normal(0.0, 0.4, (120, 2))
     cases += [("imm", dict(x=[0.0, 0.0, 10.0, 0.0], rates=r, change=c, z=z.tolist()), imm, 1e-7) for r, c in [([0.0], 0.0), ([0.0, 0.4, -0.4], 0.02)]]
     cases += [("ring", dict(accel=a), ring, 1e-5) for a in (0.6, 2.5)] + [("waves", dict(speeds=[5.0, 10.0, 20.0]), waves, 1e-9)]
+    cases += [("fullStack", dict(seed=s, settings=c, steps=700), full_stack, 1e-3) for s, c in
+              [(1, {}), (5003, {}), (4, dict(localise="gps", smooth_frame=False)), (5, dict(predict=False)), (6, dict(commit=False, gps_std=1.0)), (7, dict(guard=False, shared=True))]]
     x = np.arange(24) * 37.5
     return cases + [("lanes", dict(x=x.tolist(), lane=[i % 2 for i in range(24)], wanted=np.where(rng.permutation(24) < 6, 18.0, 30.0).tolist(), politeness=p), lanes, 1e-5) for p in (0.0, 1.0)]
 

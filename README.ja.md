@@ -17,7 +17,7 @@
 - **アニメーションとビューア**：各トピックの動くサンプルと、パラメータを変えて試せる **[ビューア](https://j0hoon.github.io/autonomous-driving-lab/)**
 - **代表論文**：トピックごとに 3 本とその選定理由
 
-> 基礎、車両モデル、制御、計画、状態推定、強化学習、追跡と予測の各章を公開しています。初めての方は [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md) から読むか、[制御器 5 種比較](02_control/06_comparison/README.md) や [プランナー 5 種比較](03_planning/06_comparison/README.md) で結論から確認できます。
+> 基礎、車両モデル、制御、計画、状態推定、強化学習、追跡と予測、統合の各章を公開しています。初めての方は [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md) から読むか、[制御器 5 種比較](02_control/06_comparison/README.md)、[プランナー 5 種比較](03_planning/06_comparison/README.md)、[統合走行](07_integration/01_full_stack/README.md) で結論から確認できます。
 >
 > *注：各章の本文ドキュメントは現在韓国語で書かれています。*
 
@@ -78,7 +78,7 @@
   - [x] [IMM 追跡と短期予測](06_prediction/01_imm/README.md)：Interacting Multiple Model、相互作用多重モデル
   - [x] [IDM と MOBIL](06_prediction/02_idm_mobil/README.md)：Intelligent Driver Model / Minimizing Overall Braking Induced by Lane changes
 - **07 Integration（統合）**
-  - [ ] フルスタック統合走行
+  - [x] [フルスタック統合走行](07_integration/01_full_stack/README.md)：部品を一つずつ外し、推定誤差がどこへ向かうかを測る
 
 ## 共通車両モデル
 

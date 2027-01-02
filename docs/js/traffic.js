@@ -65,10 +65,10 @@ const Traffic = ((LA) => {
   }) ? 1 : -1));
 
   /** Exact dynamic programming over time, distance and speed on a lattice that never rounds a state. */
-  function search(blocked, vStart, vWanted, weights = WEIGHTS) {
+  function search(blocked, vStart, vWanted, weights = WEIGHTS, vMax = V_MAX) {
     const stages = HORIZON;
     const first = -Math.floor(vStart);
-    const speeds = range(Math.floor(V_MAX - vStart) + 1 - first, (i) => vStart + first + i);
+    const speeds = range(Math.floor(vMax - vStart) + 1 - first, (i) => vStart + first + i);
     const zero = -2 * first * stages;
     const cells = zero + 2 * (speeds.length - 1 + first) * stages + 1;
     const n = speeds.length;
@@ -140,25 +140,74 @@ const Traffic = ((LA) => {
     const toDistance = LA.mul(toSpeed, toMiddle);
     const jumps = range(n, (i) => range(n, (j) => (i === j ? 1 : j === i - 1 ? -1 : 0) / KNOT));
     const rows = [...toDistance, ...toSpeed, ...LA.eye(n)];
-    const columns = LA.T(rows);
-    const gram = LA.mul(columns, rows);
-    return { n, toMiddle, jumps, rows, columns, gram };
+    const gram = LA.mul(LA.T(rows), rows);
+    /** rows * x and columns * y as running sums, which is far quicker than the matrices. */
+    const A = (x) => {
+      const out = new Array(3 * n);
+      let [speed, distance] = [0, 0];
+      for (let i = 0; i < n; i += 1) {
+        speed += KNOT * x[i];
+        distance += KNOT * (speed - (KNOT / 2) * x[i]);
+        [out[i], out[n + i], out[2 * n + i]] = [distance, speed, x[i]];
+      }
+      return out;
+    };
+    const At = (y) => {
+      const out = new Array(n);
+      let [later, speed] = [0, 0];
+      for (let i = n - 1; i >= 0; i -= 1) {
+        later += KNOT * y[i];
+        speed += KNOT * (later + y[n + i]);
+        out[i] = speed - (KNOT / 2) * later + y[2 * n + i];
+      }
+      return out;
+    };
+    return { n, toMiddle, jumps, gram, A, At, cache: new Map() };
   })();
 
+  const quick = (M) => {
+    const [n, flat] = [M.length, Float64Array.from(M.flat())];
+    return (x) => {
+      const out = new Array(n);
+      for (let i = 0, k = 0; i < n; i += 1) {
+        let sum = 0;
+        for (let j = 0; j < n; j += 1, k += 1) sum += flat[k] * x[j];
+        out[i] = sum;
+      }
+      return out;
+    };
+  };
+
+  /** Cost matrix for these weights, with a solver for every step size ADMM has asked for. */
+  function smoothingCost(weights) {
+    const { n, toMiddle, jumps, gram, cache } = smoother;
+    const key = `${weights.speed} ${weights.accel} ${weights.jerk}`;
+    if (!cache.has(key)) {
+      const H = LA.scale(LA.add(LA.add(LA.scale(LA.mul(LA.T(toMiddle), toMiddle), weights.speed), LA.eye(n), weights.accel), LA.mul(LA.T(jumps), jumps), weights.jerk), 2 * KNOT);
+      const solvers = new Map();
+      const factor = (rho) => {
+        if (!solvers.has(rho)) solvers.set(rho, quick(LA.inv(LA.add(LA.add(H, LA.eye(n, 1e-6)), gram, rho))));
+        return solvers.get(rho);
+      };
+      if (cache.size > 20) cache.clear();
+      cache.set(key, { H: quick(H), factor });
+    }
+    return cache.get(key);
+  }
+
   /** QP over piecewise constant accelerations inside the corridor. */
-  function smooth({ lower, upper }, vStart, vWanted, { weights = WEIGHTS, accelStart = 0, eps = 1e-7 } = {}) {
+  function smooth({ lower, upper }, vStart, vWanted, { weights = WEIGHTS, accelStart = 0, eps = 1e-7, vMax = V_MAX, limit = 6000 } = {}) {
     if (lower.some((v, i) => v > upper[i])) return null;
-    const { n, toMiddle, jumps, rows, columns, gram } = smoother;
-    const H = LA.scale(LA.add(LA.add(LA.scale(LA.mul(LA.T(toMiddle), toMiddle), weights.speed), LA.eye(n), weights.accel), LA.mul(LA.T(jumps), jumps), weights.jerk), 2 * KNOT);
+    const { n, toMiddle, A, At } = smoother;
+    const { H, factor } = smoothingCost(weights);
     const gapV = vStart - vWanted;
     const q = range(n, (j) => 2 * KNOT * (weights.speed * gapV * toMiddle.reduce((sum, row) => sum + row[j], 0) - (j ? 0 : (weights.jerk * accelStart) / KNOT ** 2)));
     const constant = KNOT * (weights.speed * n * gapV ** 2 + weights.jerk * (accelStart / KNOT) ** 2);
     const travelled = TIMES.slice(1).map((t) => vStart * t);
     const l = [...travelled.map((s, k) => lower[k + 1] - s), ...range(n, () => -vStart), ...range(n, () => ACCELS[0])];
-    const u = [...travelled.map((s, k) => upper[k + 1] - s), ...range(n, () => V_MAX - vStart), ...range(n, () => ACCELS[6])];
-    const result = LA.admm({ q, l, u, eps, limit: 6000, H: (x) => LA.mv(H, x), A: (x) => LA.mv(rows, x), At: (y) => LA.mv(columns, y),
-      factor: (rho) => { const inverse = LA.inv(LA.add(LA.add(H, LA.eye(n, 1e-6)), gram, rho)); return (b) => LA.mv(inverse, b); } });
-    return result.solved ? { accels: result.x, cost: LA.dot(result.x, LA.mv(H, result.x)) / 2 + LA.dot(q, result.x) + constant } : null;
+    const u = [...travelled.map((s, k) => upper[k + 1] - s), ...range(n, () => vMax - vStart), ...range(n, () => ACCELS[6])];
+    const result = LA.admm({ q, l, u, eps, limit, H, A, At, factor });
+    return result.solved ? { accels: result.x, cost: LA.dot(result.x, H(result.x)) / 2 + LA.dot(q, result.x) + constant } : null;
   }
 
   // ---- IMM ---------------------------------------------------------------------------

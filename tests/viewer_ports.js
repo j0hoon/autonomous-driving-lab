@@ -4,6 +4,7 @@
 const path = (name) => `${__dirname}/../docs/js/${name}.js`;
 const [LA, ADLab, Control, Planning, Estimation, Basics] = ["linalg", "adlab", "control", "planning", "estimation", "basics"].map((n) => require(path(n)));
 const Traffic = require(path("traffic"));
+const Stack = require(path("stack"));
 const POLICIES = require(path("policies"));
 
 /** Returns the numbers that NumPy drew, in order, so that random algorithms can be compared step by step. */
@@ -137,6 +138,14 @@ const tasks = {
       const [x, P] = filter.step(z);
       return [...x, ...P.flat(), ...filter.weights, ...filter.forecast(2)];
     });
+  },
+  fullStack: (c) => {
+    const names = { gps_std: "gpsStd", smooth_frame: "smoothFrame" };
+    const settings = Object.fromEntries(Object.entries(c.settings).map(([key, value]) => [names[key] || key, value]));
+    const road = Stack.sCurve();
+    const actors = [Stack.crossing(road, 60, ...c.walker), Stack.turningIn(road, 135, ...c.other)];
+    return Stack.drive(road, actors, { ...settings, eps: 1e-9, limit: 200000 }, c, { steps: c.steps })
+      .map((r) => [...r.truth, ...r.estimate, r.v, r.steer, r.accel, r.gap]);
   },
   ring: (c) => Traffic.ring(22, 260, 200, { ...Traffic.DRIVER, accel: c.accel }).rows.filter((_, k) => k % 200 === 0).flatMap((r) => [r.x, r.v]),
   waves: (c) => c.speeds.map((v) => [Traffic.waveGain(v, 0.15), Traffic.criticalAccel(v)]),

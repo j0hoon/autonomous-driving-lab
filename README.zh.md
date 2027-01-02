@@ -17,7 +17,7 @@
 - **动画与交互式可视化**：每个主题配有动态示例，以及可实时调参的 **[交互式视图](https://j0hoon.github.io/autonomous-driving-lab/)**
 - **代表论文**：每个主题精选 3 篇论文及推荐理由
 
-> 基础、车辆模型、控制、规划、状态估计、强化学习、跟踪与预测章节均已公开。初次阅读建议从 [Kinematic bicycle model（运动学自行车模型）](01_vehicle_models/01_kinematic_bicycle/README.md) 开始，也可以直接查看 [5 种控制器综合对比](02_control/06_comparison/README.md) 和 [5 种规划器综合对比](03_planning/06_comparison/README.md) 的结论。
+> 基础、车辆模型、控制、规划、状态估计、强化学习、跟踪与预测、系统集成章节均已公开。初次阅读建议从 [Kinematic bicycle model（运动学自行车模型）](01_vehicle_models/01_kinematic_bicycle/README.md) 开始，也可以直接查看 [5 种控制器综合对比](02_control/06_comparison/README.md)、[5 种规划器综合对比](03_planning/06_comparison/README.md) 和 [全栈集成](07_integration/01_full_stack/README.md) 的结论。
 >
 > *注：各章节详细文档目前为韩文编写。*
 
@@ -78,7 +78,7 @@
   - [x] [IMM 跟踪与短期预测](06_prediction/01_imm/README.md)：Interacting Multiple Model，交互多模型
   - [x] [IDM 与 MOBIL](06_prediction/02_idm_mobil/README.md)：Intelligent Driver Model（智能驾驶员模型）/ Minimizing Overall Braking Induced by Lane changes（最小化换道引起的整体制动）
 - **07 Integration（系统集成）**
-  - [ ] 全栈集成驾驶
+  - [x] [全栈集成驾驶](07_integration/01_full_stack/README.md)：逐个去掉模块，测量估计误差最终流向何处
 
 ## 公共车辆模型
 

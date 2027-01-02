@@ -166,7 +166,7 @@ def plan(blocked, v_start, v_wanted, **options):
 
 ## 7. 한계
 
-- **예측이 정확하다고 믿는다**: 막힌 구간까지의 여유가 0 m다. 실제로는 예측의 불확실한 정도만큼 도형을 부풀리고, 마지막에는 [안전 필터](../../02_control/07_safety_filter/README.md)를 둔다.
+- **예측이 정확하다고 믿는다**: 막힌 구간까지의 여유가 0 m다. 실제로는 예측의 불확실한 정도만큼 도형을 부풀리고, 마지막에는 [안전 필터](../../02_control/07_safety_filter/README.md)를 둔다. 이렇게 이어 붙인 결과는 [통합 주행](../../07_integration/01_full_stack/README.md)에 있다.
 - **상대는 반응하지 않는다**: 내가 먼저 들어가면 상대가 양보할 수도 있다. 그런 상대는 [IDM과 MOBIL](../../06_prediction/02_idm_mobil/README.md)이 다룬다.
 - **경로를 바꾸지 않는다**: 옆으로 비키면 쉬운 상황에서도 기다린다.
 

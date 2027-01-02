@@ -17,7 +17,7 @@
 - **애니메이션과 뷰어**: 주제마다 움직이는 예시, 그리고 값을 바꿔 보는 **[뷰어](https://j0hoon.github.io/autonomous-driving-lab/)**
 - **대표 논문**: 주제마다 3편과 고른 이유
 
-> 기초, 차량 모델, 제어, 계획, 추정, 학습, 추적과 예측 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md)에서 결론부터 볼 수 있습니다.
+> 기초, 차량 모델, 제어, 계획, 추정, 학습, 추적과 예측, 통합까지 모든 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md), 모든 부품을 이은 [통합 주행](07_integration/01_full_stack/README.md)에서 결론부터 볼 수 있습니다.
 
 ![학습 순서](assets/figures/learning_roadmap.svg)
 
@@ -36,7 +36,7 @@
 | `adlab/` | 공용 차량 모델, 시나리오, 평가 지표 |
 | `docs/` | 브라우저에서 조작하는 뷰어 |
 
-장 폴더는 해당 주제를 시작할 때 추가합니다. 진행 계획은 [PLAN.md](PLAN.md), 작성 규칙은 [docs/STYLE.md](docs/STYLE.md)에 있습니다.
+진행 계획은 [PLAN.md](PLAN.md), 작성 규칙은 [docs/STYLE.md](docs/STYLE.md)에 있습니다.
 
 ## 로드맵
 
@@ -76,7 +76,7 @@
   - [x] [IMM 추적과 단기 예측](06_prediction/01_imm/README.md): Interacting Multiple Model, 상호작용 다중 모델
   - [x] [IDM과 MOBIL](06_prediction/02_idm_mobil/README.md): Intelligent Driver Model, 지능형 운전자 모델 / Minimizing Overall Braking Induced by Lane changes, 차선 변경의 전체 제동을 최소로
 - **07 Integration**
-  - [ ] 전체 스택 통합 주행
+  - [x] [전체 스택 통합 주행](07_integration/01_full_stack/README.md): 부품을 하나씩 빼 보고, 추정 오차가 어디로 가는지 잰다
 
 ## 공통 차량 모델
 

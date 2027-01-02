@@ -223,7 +223,7 @@ const Estimation = ((LA) => {
     return { p, v, R, accel, gyro };
   }
 
-  return { wrap, quadratic, kalman, motion, measure, sigmaPoints, mean, ekf, ukf, ParticleFilter, ESKF, NOISE, exp, log, imuDrive };
+  return { wrap, quadratic, kalman, motion, measure, correct, sigmaPoints, mean, ekf, ukf, ParticleFilter, ESKF, NOISE, exp, log, imuDrive };
 })(typeof LA === "undefined" ? require("./linalg.js") : LA);
 
 if (typeof module !== "undefined") module.exports = Estimation;
