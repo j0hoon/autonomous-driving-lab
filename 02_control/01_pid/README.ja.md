@@ -13,11 +13,13 @@
 >
 > **名称の由来**：PID = Proportional-Integral-Derivative、比例・積分・微分
 >
-> **略称**：LQR（Linear Quadratic Regulator、線形二次レギュレータ）
+> **略称**：LQR（Linear Quadratic Regulator、線形二次レギュレータ） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 02_control/01_pid/run.py`
 >
 > **試してみる**：[ブラウザで値を変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/pid/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/01_pid/README.md)
 
 ![PID 横方向制御](../../assets/figures/pid_lateral.svg)
 

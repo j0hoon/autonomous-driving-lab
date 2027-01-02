@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: Pure Pursuit = 순수 추적. 앞의 목표점을 뒤쫓는다는 뜻
 >
-> **줄임말**: RMS(Root Mean Square, 제곱평균제곱근) · MPC(Model Predictive Control, 모델 예측 제어)
+> **줄임말**: RMS(Root Mean Square, 제곱평균제곱근) · MPC(Model Predictive Control, 모델 예측 제어) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/02_pure_pursuit/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/02_control/02_pure_pursuit/README.md)
 
 ![Pure Pursuit 기하](../../assets/figures/pure_pursuit_geometry.svg)
 

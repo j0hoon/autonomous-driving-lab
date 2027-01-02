@@ -13,11 +13,13 @@
 >
 > **Etymology**: Hybrid A\* = combining grid search (A\*) with continuous vehicle motion
 >
-> **Abbreviations**: RMS (Root Mean Square)
+> **Abbreviations**: RMS (Root Mean Square) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [A\*](../01_astar/README.en.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.en.md) · **Run**: After `pip install -e .` at the repository root, `python 03_planning/02_hybrid_astar/run.py` (~20 s)
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/02_hybrid_astar/README.md)
 
 ![A\* and Hybrid A\*](../../assets/figures/hybrid_astar.svg)
 

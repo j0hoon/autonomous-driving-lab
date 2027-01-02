@@ -13,11 +13,13 @@
 >
 > **Name Origin**: Pure Pursuit — literally "purely pursuing" a target point ahead on the path.
 >
-> **Abbreviations**: RMS (Root Mean Square) · MPC (Model Predictive Control)
+> **Abbreviations**: RMS (Root Mean Square) · MPC (Model Predictive Control) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.en.md) · **Run**: `pip install -e .` from the repo root, then `python 02_control/02_pure_pursuit/run.py`
 >
 > **Try It Yourself**: [Interactive Browser Viewer](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/02_pure_pursuit/README.md)
 
 ![Pure Pursuit Geometry](../../assets/figures/pure_pursuit_geometry.svg)
 

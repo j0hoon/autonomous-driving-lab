@@ -11,11 +11,13 @@
 
 > **一句话总结**：使用同一车辆模型和同一控制器实际跟踪 5 种规划器生成的路径，并进行对比。
 >
-> **缩写说明**：RRT（Rapidly-exploring Random Tree，快速扩展随机树）· QP（Quadratic Programming，二次规划）· LQR（Linear Quadratic Regulator，线性二次调节器）
+> **缩写说明**：RRT（Rapidly-exploring Random Tree，快速扩展随机树）· QP（Quadratic Programming，二次规划）· LQR（Linear Quadratic Regulator，线性二次调节器） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[A\*](../01_astar/README.zh.md)、[Hybrid A\*](../02_hybrid_astar/README.zh.md)、[RRT\*](../03_rrt_star/README.zh.md)、[Frenet Lattice](../04_frenet_lattice/README.zh.md)、[基于优化的路径规划](../05_path_optimization/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/06_comparison/run.py`
 >
 > **在线交互**：[在浏览器中调参体验的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/03_planning/06_comparison/README.md)
 
 ## 1. 对比内容
 

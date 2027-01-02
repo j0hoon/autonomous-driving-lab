@@ -13,11 +13,13 @@
 >
 > **名称の由来**：ST = Station-Time、経路に沿って測った距離 $s$ と時間 $t$
 >
-> **略語**：QP（Quadratic Programming、二次計画法） · RMS（Root Mean Square、二乗平均平方根） · IDM（Intelligent Driver Model、知的ドライバーモデル） · MOBIL（Minimizing Overall Braking Induced by Lane changes、車線変更に伴う全体の減速を最小化）
+> **略語**：QP（Quadratic Programming、二次計画法） · RMS（Root Mean Square、二乗平均平方根） · IDM（Intelligent Driver Model、知的ドライバーモデル） · MOBIL（Minimizing Overall Braking Induced by Lane changes、車線変更に伴う全体の減速を最小化） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[最適化に基づく経路計画](../05_path_optimization/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 03_planning/07_speed_planning/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/07_speed_planning/README.md)
 
 ![ST グラフにおける 2 つの選択](../../assets/figures/st_graph.svg)
 

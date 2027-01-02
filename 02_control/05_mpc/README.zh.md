@@ -13,11 +13,13 @@
 >
 > **名称解析**：MPC = Model Predictive Control，模型预测控制
 >
-> **缩写**：LQR（Linear Quadratic Regulator，线性二次调节器）· QP（Quadratic Programming，二次规划）· OSQP（Operator Splitting Quadratic Program，求解 QP 的开源库）· RMS（Root Mean Square，均方根）
+> **缩写**：LQR（Linear Quadratic Regulator，线性二次调节器）· QP（Quadratic Programming，二次规划）· OSQP（Operator Splitting Quadratic Program，求解 QP 的开源库）· RMS（Root Mean Square，均方根） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[LQR](../04_lqr/README.zh.md)、[最小二乘与 QP](../../00_foundations/02_least_squares_qp/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/05_mpc/run.py`
 >
 > **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/mpc/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/05_mpc/README.md)
 
 ![MPC 预测时域](../../assets/figures/mpc_horizon.svg)
 

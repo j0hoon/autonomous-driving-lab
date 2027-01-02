@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: MPC = Model Predictive Control, 모델 예측 제어
 >
-> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리) · RMS(Root Mean Square, 제곱평균제곱근)
+> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리) · RMS(Root Mean Square, 제곱평균제곱근) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [LQR](../04_lqr/README.md), [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/05_mpc/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/mpc/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/02_control/05_mpc/README.md)
 
 ![MPC 예측 구간](../../assets/figures/mpc_horizon.svg)
 

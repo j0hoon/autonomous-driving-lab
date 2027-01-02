@@ -13,11 +13,13 @@
 >
 > **Etymology**: Named after its creator, Rudolf E. Kálmán.
 >
-> **Abbreviations**: GPS (Global Positioning System) · NEES (Normalized Estimation Error Squared) · RMSE (Root Mean Square Error) · EKF (Extended Kalman Filter) · UKF (Unscented Kalman Filter) · NIS (Normalized Innovation Squared)
+> **Abbreviations**: GPS (Global Positioning System) · NEES (Normalized Estimation Error Squared) · RMSE (Root Mean Square Error) · EKF (Extended Kalman Filter) · UKF (Unscented Kalman Filter) · NIS (Normalized Innovation Squared) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [Least Squares and QP](../../00_foundations/02_least_squares_qp/README.en.md) · **Run**: From the repository root, run `pip install -e .` and then `python 04_estimation/01_kalman_filter/run.py`
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/04_estimation/01_kalman_filter/README.md)
 
 ![Combining Prediction and Measurement](../../assets/figures/kalman_update.svg)
 

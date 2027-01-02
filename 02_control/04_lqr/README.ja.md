@@ -13,11 +13,13 @@
 >
 > **名称の解説**: LQR = Linear Quadratic Regulator（線形二次レギュレータ）
 >
-> **略語**: PID（Proportional-Integral-Derivative、比例・積分・微分） · DARE（Discrete Algebraic Riccati Equation、離散代数リカッチ方程式） · MPC（Model Predictive Control、モデル予測制御）
+> **略語**: PID（Proportional-Integral-Derivative、比例・積分・微分） · DARE（Discrete Algebraic Riccati Equation、離散代数リカッチ方程式） · MPC（Model Predictive Control、モデル予測制御） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**: [PID](../01_pid/README.ja.md)、[Frenet 座標系](../../00_foundations/01_frenet/README.ja.md) · **実行**: リポジトリルートで `pip install -e .` を実行後、`python 02_control/04_lqr/run.py`
 >
 > **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/lqr/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/04_lqr/README.md)
 
 ![LQR 誤差状態](../../assets/figures/lqr_error_state.svg)
 

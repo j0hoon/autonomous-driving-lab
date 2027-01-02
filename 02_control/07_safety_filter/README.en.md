@@ -13,11 +13,13 @@
 >
 > **Name**: CBF = Control Barrier Function · RSS = Responsibility-Sensitive Safety, a set of rules defining accident responsibility mathematically
 >
-> **Abbreviations**: QP (Quadratic Programming) · MPC (Model Predictive Control)
+> **Abbreviations**: QP (Quadratic Programming) · MPC (Model Predictive Control) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [MPC](../05_mpc/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 02_control/07_safety_filter/run.py`
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/07_safety_filter/README.md)
 
 ![Safety filter structure and safe set](../../assets/figures/safety_filter.svg)
 

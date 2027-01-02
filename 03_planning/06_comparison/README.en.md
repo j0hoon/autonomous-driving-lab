@@ -11,11 +11,13 @@
 
 > **One-line summary**: Compare five planners by actually driving their paths with the same vehicle and the same controllers.
 >
-> **Abbreviations**: RRT (Rapidly-exploring Random Tree) · QP (Quadratic Programming) · LQR (Linear Quadratic Regulator)
+> **Abbreviations**: RRT (Rapidly-exploring Random Tree) · QP (Quadratic Programming) · LQR (Linear Quadratic Regulator) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [A\*](../01_astar/README.en.md), [Hybrid A\*](../02_hybrid_astar/README.en.md), [RRT\*](../03_rrt_star/README.en.md), [Frenet Lattice](../04_frenet_lattice/README.en.md), [Optimization-based Path](../05_path_optimization/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 03_planning/06_comparison/run.py`
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/06_comparison/README.md)
 
 ## 1. What We Compare
 

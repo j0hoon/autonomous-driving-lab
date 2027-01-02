@@ -4,7 +4,7 @@ import numpy as np
 from adlab.simulation import CONTROL_DT
 from twin import PedalMap
 
-# 05_speed_planning/run.py measures these: the seconds by which the acceleration trails the request, and the share of it that arrives.
+# 03_planning/07_speed_planning/run.py measures these: the seconds by which the acceleration trails the request, and the share of it that arrives.
 DELAY, DELAYS, BRAKE_SHARE, PUSH_SHARE = 0.12, ((10.0, 20.0), (0.107, 0.147)), ((10.0, 20.0), (0.985, 0.945)), 0.97
 FRONT, REAR, HALF_WIDTH = 3.811, 0.981, 0.95  # Bumpers from the rear axle, and half the body width.
 

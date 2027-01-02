@@ -13,9 +13,13 @@
 >
 > **名称の由来**：Frenet = 曲線に沿って動く座標系を考案した数学者 Jean Frédéric Frenet の名前 · Lattice = 格子。規則的に並べた軌道候補群を意味する
 >
+> **略語**：CARLA（Car Learning to Act、自動運転シミュレータ）
+>
 > **先に読む**：[Frenet 座標系](../../00_foundations/01_frenet/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 03_planning/04_frenet_lattice/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/04_frenet_lattice/README.md)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

@@ -13,11 +13,13 @@
 >
 > **Terminology**: Particle Filter — a *particle* represents a single candidate state.
 >
-> **Abbreviations**: NEES (Normalized Estimation Error Squared) · ESKF (Error-State Kalman Filter)
+> **Abbreviations**: NEES (Normalized Estimation Error Squared) · ESKF (Error-State Kalman Filter) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [EKF and UKF](../02_ekf_ukf/README.en.md) · **Run**: `pip install -e .` from the repo root, then `python 04_estimation/03_particle_filter/run.py` (~1 min)
 >
 > **Interactive demo**: [In-browser interactive viewer](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/04_estimation/03_particle_filter/README.md)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

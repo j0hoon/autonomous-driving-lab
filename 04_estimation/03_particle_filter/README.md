@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: Particle Filter = 입자 필터. 입자는 가능한 상태 하나를 뜻한다
 >
-> **줄임말**: NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · ESKF(Error-State Kalman Filter, 오차 상태 칼만 필터)
+> **줄임말**: NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · ESKF(Error-State Kalman Filter, 오차 상태 칼만 필터) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [EKF와 UKF](../02_ekf_ukf/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 04_estimation/03_particle_filter/run.py` (약 1분)
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/04_estimation/03_particle_filter/README.md)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

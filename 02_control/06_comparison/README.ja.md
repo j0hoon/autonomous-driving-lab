@@ -11,11 +11,13 @@
 
 > **一言まとめ**：5 種類の制御器を同じ車両、同じ道路、同じチューニング手順で比較する。
 >
-> **略称**：PID（Proportional-Integral-Derivative、比例・積分・微分）· LQR（Linear Quadratic Regulator、線形二次レギュレータ）· MPC（Model Predictive Control、モデル予測制御）· RMS（Root Mean Square、二乗平均平方根）
+> **略称**：PID（Proportional-Integral-Derivative、比例・積分・微分）· LQR（Linear Quadratic Regulator、線形二次レギュレータ）· MPC（Model Predictive Control、モデル予測制御）· RMS（Root Mean Square、二乗平均平方根） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[PID](../01_pid/README.ja.md)、[Pure Pursuit](../02_pure_pursuit/README.ja.md)、[Stanley](../03_stanley/README.ja.md)、[LQR](../04_lqr/README.ja.md)、[MPC](../05_mpc/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 02_control/06_comparison/run.py`（約 1〜2 分）
 >
 > **試してみる**：[ブラウザで値を変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/control_comparison/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/06_comparison/README.md)
 
 ## 1. 何を比較するか
 

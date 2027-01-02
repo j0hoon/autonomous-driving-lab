@@ -13,11 +13,13 @@
 >
 > **名称由来**：IMM = Interacting Multiple Model，交互多模型
 >
-> **缩写**：RMSE（Root Mean Square Error，均方根误差） · NEES（Normalized Estimation Error Squared，归一化估计误差平方） · IDM（Intelligent Driver Model，智能驾驶员模型） · MOBIL（Minimizing Overall Braking Induced by Lane changes，最小化换道引起的整体制动）
+> **缩写**：RMSE（Root Mean Square Error，均方根误差） · NEES（Normalized Estimation Error Squared，归一化估计误差平方） · IDM（Intelligent Driver Model，智能驾驶员模型） · MOBIL（Minimizing Overall Braking Induced by Lane changes，最小化换道引起的整体制动） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[Kalman Filter（卡尔曼滤波）](../../04_estimation/01_kalman_filter/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 06_prediction/01_imm/run.py`
 >
 > **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/imm/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/06_prediction/01_imm/README.md)
 
 ![IMM 的一步流程](../../assets/figures/imm_cycle.svg)
 

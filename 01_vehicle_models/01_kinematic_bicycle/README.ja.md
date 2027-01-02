@@ -11,11 +11,13 @@
 
 > **一行要約**：タイヤが横滑りしないと仮定し、車速と操舵角だけから車両の動きを計算する。
 >
-> **略語**：RK4（4次 Runge-Kutta 法、考案者 2 人の名前に由来する数値積分法）
+> **略語**：RK4（4次 Runge-Kutta 法、考案者 2 人の名前に由来する数値積分法） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：なし · **実行**：リポジトリルートで `pip install -e .` の後、`python 01_vehicle_models/01_kinematic_bicycle/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/01_vehicle_models/01_kinematic_bicycle/README.md)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 

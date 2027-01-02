@@ -13,11 +13,13 @@
 >
 > **Full name**: PPO = Proximal Policy Optimization
 >
-> **Abbreviations**: LQR (Linear Quadratic Regulator) · MPC (Model Predictive Control) · QP (Quadratic Programming)
+> **Abbreviations**: LQR (Linear Quadratic Regulator) · MPC (Model Predictive Control) · QP (Quadratic Programming) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [LQR](../../02_control/04_lqr/README.en.md), [MPC](../../02_control/05_mpc/README.en.md), [DQN](../01_dqn/README.en.md) · **Run**: `pip install -e ".[learning]"` at the repository root, then `python 05_learning/02_ppo/run.py` (about 1 min 30 s on 32 cores)
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=ppo&lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/05_learning/02_ppo/README.md)
 
 ![Probability ratio clipping](../../assets/figures/ppo_clip.svg)
 

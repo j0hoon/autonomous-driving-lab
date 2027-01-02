@@ -11,11 +11,13 @@
 
 > **한 줄 요약**: 경로를 점의 열로 두고, 지나갈 수 있는 범위 안에서 가장 부드러운 모양을 QP로 한 번에 구한다.
 >
-> **줄임말**: QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리) · ST(Station-Time, 경로를 따라 잰 거리와 시간)
+> **줄임말**: QP(Quadratic Programming, 이차 계획법) · OSQP(Operator Splitting Quadratic Program, QP를 푸는 공개 라이브러리) · ST(Station-Time, 경로를 따라 잰 거리와 시간) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [최소제곱과 QP](../../00_foundations/02_least_squares_qp/README.md), [Frenet Lattice Planner](../04_frenet_lattice/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/05_path_optimization/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/03_planning/05_path_optimization/README.md)
 
 ![통로와 경로](../../assets/figures/path_corridor.svg)
 

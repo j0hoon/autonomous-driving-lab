@@ -13,9 +13,13 @@
 >
 > **名称解析**：IDM = Intelligent Driver Model，智能驾驶员模型 · MOBIL = Minimizing Overall Braking Induced by Lane changes，最小化换道引起的总制动
 >
+> **缩写**：CARLA（Car Learning to Act，自动驾驶模拟器）
+>
 > **前置阅读**：[IMM 跟踪与短期预测](../01_imm/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 06_prediction/02_idm_mobil/run.py`
 >
 > **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/06_prediction/02_idm_mobil/README.md)
 
 ![IDM 与 MOBIL 关注的物理量](../../assets/figures/idm_mobil.svg)
 

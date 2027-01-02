@@ -13,11 +13,13 @@
 >
 > **名前の由来**：Hybrid A\* = 格子探索（A\*）と連続的な車両運動を組み合わせたもの
 >
-> **略語**：RMS（Root Mean Square、二乗平均平方根）
+> **略語**：RMS（Root Mean Square、二乗平均平方根） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[A\*](../01_astar/README.ja.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 03_planning/02_hybrid_astar/run.py`（約 20 秒）
 >
 > **試してみる**：[ブラウザでパラメータを変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/02_hybrid_astar/README.md)
 
 ![A\* と Hybrid A\*](../../assets/figures/hybrid_astar.svg)
 

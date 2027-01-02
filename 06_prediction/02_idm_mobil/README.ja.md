@@ -13,9 +13,13 @@
 >
 > **名称の解説**：IDM = Intelligent Driver Model、知的ドライバーモデル · MOBIL = Minimizing Overall Braking Induced by Lane changes、車線変更による全体減速の最小化
 >
+> **略語**：CARLA（Car Learning to Act、自動運転シミュレータ）
+>
 > **前提知識**：[IMM 追跡と短期予測](../01_imm/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 06_prediction/02_idm_mobil/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/06_prediction/02_idm_mobil/README.md)
 
 ![IDM と MOBIL が見ているもの](../../assets/figures/idm_mobil.svg)
 

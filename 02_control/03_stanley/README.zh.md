@@ -13,11 +13,13 @@
 >
 > **名称由来**：Stanley = 在 2005 年无人驾驶沙漠挑战赛（DARPA Grand Challenge）中夺冠的斯坦福大学车辆名称
 >
-> **缩写**：DARPA（Defense Advanced Research Projects Agency，美国国防高级研究计划局）
+> **缩写**：DARPA（Defense Advanced Research Projects Agency，美国国防高级研究计划局） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[Pure Pursuit](../02_pure_pursuit/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/03_stanley/run.py`
 >
 > **亲自体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/stanley/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/03_stanley/README.md)
 
 ![Stanley 几何示意图](../../assets/figures/stanley_geometry.svg)
 

@@ -13,11 +13,13 @@
 >
 > **Full name**: DQN = Deep Q-Network, a deep neural network that predicts the action value Q
 >
-> **Abbreviations**: LQR (Linear Quadratic Regulator) · PPO (Proximal Policy Optimization) · SAC (Soft Actor-Critic)
+> **Abbreviations**: LQR (Linear Quadratic Regulator) · PPO (Proximal Policy Optimization) · SAC (Soft Actor-Critic) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [LQR](../../02_control/04_lqr/README.en.md) · **Run**: `pip install -e ".[learning]"` at the repository root, then `python 05_learning/01_dqn/run.py` (~1 min on 32 cores)
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn&lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/05_learning/01_dqn/README.md)
 
 ![Small action gap and learning error](../../assets/figures/dqn_gap.svg)
 

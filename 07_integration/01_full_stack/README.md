@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: 이 저장소의 추정, 예측, 계획, 제어를 하나의 반복문으로 묶은 것이라 통합 주행이라 부른다
 >
-> **줄임말**: EKF(Extended Kalman Filter, 확장 칼만 필터) · IMM(Interacting Multiple Model, 상호작용 다중 모델) · ST(Station-Time, 경로를 따라 잰 거리와 시간) · LQR(Linear Quadratic Regulator, 선형 이차 조절기) · GPS(Global Positioning System, 위성 위치 측정) · RMS(Root Mean Square, 제곱평균제곱근) · RSS(Responsibility-Sensitive Safety, 책임에 민감한 안전) · IDM(Intelligent Driver Model, 지능형 운전자 모델) · MOBIL(Minimizing Overall Braking Induced by Lane changes, 차선 변경이 일으키는 전체 제동을 최소로)
+> **줄임말**: EKF(Extended Kalman Filter, 확장 칼만 필터) · IMM(Interacting Multiple Model, 상호작용 다중 모델) · ST(Station-Time, 경로를 따라 잰 거리와 시간) · LQR(Linear Quadratic Regulator, 선형 이차 조절기) · GPS(Global Positioning System, 위성 위치 측정) · RMS(Root Mean Square, 제곱평균제곱근) · RSS(Responsibility-Sensitive Safety, 책임에 민감한 안전) · IDM(Intelligent Driver Model, 지능형 운전자 모델) · MOBIL(Minimizing Overall Braking Induced by Lane changes, 차선 변경이 일으키는 전체 제동을 최소로) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [EKF와 UKF](../../04_estimation/02_ekf_ukf/README.md), [IMM](../../06_prediction/01_imm/README.md), [ST 그래프 속도 계획](../../03_planning/07_speed_planning/README.md), [LQR](../../02_control/04_lqr/README.md), [안전 필터](../../02_control/07_safety_filter/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 07_integration/01_full_stack/run.py` (32코어에서 약 4분)
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/full_stack/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/07_integration/01_full_stack/README.md)
 
 ![한 바퀴에 일어나는 일](../../assets/figures/full_stack.svg)
 

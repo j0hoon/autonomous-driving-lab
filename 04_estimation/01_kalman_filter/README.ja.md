@@ -13,11 +13,13 @@
 >
 > **名前の由来**: Kalman Filter = カルマンフィルタ。考案者である Rudolf E. Kálmán の名に由来
 >
-> **略語**: GPS（Global Positioning System、全地球測位システム）· NEES（Normalized Estimation Error Squared、正規化推定誤差二乗）· RMSE（Root Mean Square Error、二乗平均平方根誤差）· EKF（Extended Kalman Filter、拡張カルマンフィルタ）· UKF（Unscented Kalman Filter、アンセンテッドカルマンフィルタ）· NIS（Normalized Innovation Squared、正規化イノベーション二乗）
+> **略語**: GPS（Global Positioning System、全地球測位システム）· NEES（Normalized Estimation Error Squared、正規化推定誤差二乗）· RMSE（Root Mean Square Error、二乗平均平方根誤差）· EKF（Extended Kalman Filter、拡張カルマンフィルタ）· UKF（Unscented Kalman Filter、アンセンテッドカルマンフィルタ）· NIS（Normalized Innovation Squared、正規化イノベーション二乗） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **先に読む**: [最小二乗法と QP](../../00_foundations/02_least_squares_qp/README.ja.md) · **実行**: リポジトリのルートで `pip install -e .` の後、`python 04_estimation/01_kalman_filter/run.py`
 >
 > **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/04_estimation/01_kalman_filter/README.md)
 
 ![予測と観測の結合](../../assets/figures/kalman_update.svg)
 

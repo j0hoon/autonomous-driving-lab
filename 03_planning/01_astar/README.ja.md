@@ -13,11 +13,13 @@
 >
 > **名称の由来**: A\* = エースター。最適性を表すアスタリスクを付けた名前
 >
-> **略語**: RRT（Rapidly-exploring Random Tree、急速探索ランダムツリー）
+> **略語**: RRT（Rapidly-exploring Random Tree、急速探索ランダムツリー） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **先に読む**: なし · **実行**: リポジトリのルートで `pip install -e .` の後、`python 03_planning/01_astar/run.py`
 >
 > **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/astar/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/01_astar/README.md)
 
 ![A\* 探索](../../assets/figures/astar_search.svg)
 

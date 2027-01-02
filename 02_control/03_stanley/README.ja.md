@@ -13,11 +13,13 @@
 >
 > **名称の由来**：Stanley = 2005 年の砂漠無人車レース（DARPA Grand Challenge）で優勝したスタンフォード大学の車両名
 >
-> **略語**：DARPA（Defense Advanced Research Projects Agency、米国防高等研究計画局）
+> **略語**：DARPA（Defense Advanced Research Projects Agency、米国防高等研究計画局） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[Pure Pursuit](../02_pure_pursuit/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` のあと `python 02_control/03_stanley/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/stanley/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/03_stanley/README.md)
 
 ![Stanley の幾何学](../../assets/figures/stanley_geometry.svg)
 

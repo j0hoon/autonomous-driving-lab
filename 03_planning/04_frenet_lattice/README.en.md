@@ -13,9 +13,13 @@
 >
 > **Name breakdown**: Frenet = named after the mathematician Jean Frédéric Frenet, who formulated the coordinate system moving along a curve · Lattice = grid, referring to the regularly spaced set of trajectory candidates
 >
+> **Abbreviations**: CARLA (Car Learning to Act, a driving simulator)
+>
 > **Read first**: [Frenet Coordinates](../../00_foundations/01_frenet/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 03_planning/04_frenet_lattice/run.py`
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/04_frenet_lattice/README.md)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

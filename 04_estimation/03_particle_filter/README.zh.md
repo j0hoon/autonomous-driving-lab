@@ -13,11 +13,13 @@
 >
 > **名称解析**：Particle Filter = 粒子滤波器。粒子（Particle）指代一个可能的状态假设。
 >
-> **缩略语**：NEES（Normalized Estimation Error Squared，归一化估计误差平方）· ESKF（Error-State Kalman Filter，误差状态卡尔曼滤波器）
+> **缩略语**：NEES（Normalized Estimation Error Squared，归一化估计误差平方）· ESKF（Error-State Kalman Filter，误差状态卡尔曼滤波器） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[EKF 与 UKF](../02_ekf_ukf/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 04_estimation/03_particle_filter/run.py`（约 1 分钟）
 >
 > **动手试试**：[在浏览器中交互调参的查看器](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/04_estimation/03_particle_filter/README.md)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

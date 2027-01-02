@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: ST = Station-Time, 경로를 따라 잰 거리 $s$와 시간 $t$
 >
-> **줄임말**: QP(Quadratic Programming, 이차 계획법) · RMS(Root Mean Square, 제곱평균제곱근) · IDM(Intelligent Driver Model, 지능형 운전자 모델) · MOBIL(Minimizing Overall Braking Induced by Lane changes, 차선 변경이 일으키는 전체 제동을 최소로)
+> **줄임말**: QP(Quadratic Programming, 이차 계획법) · RMS(Root Mean Square, 제곱평균제곱근) · IDM(Intelligent Driver Model, 지능형 운전자 모델) · MOBIL(Minimizing Overall Braking Induced by Lane changes, 차선 변경이 일으키는 전체 제동을 최소로) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [최적화 기반 경로 계획](../05_path_optimization/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/07_speed_planning/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/03_planning/07_speed_planning/README.md)
 
 ![ST 그래프의 두 선택](../../assets/figures/st_graph.svg)
 

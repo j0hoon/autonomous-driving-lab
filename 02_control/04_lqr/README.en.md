@@ -13,11 +13,13 @@
 >
 > **Full name**: LQR = Linear Quadratic Regulator
 >
-> **Abbreviations**: PID (Proportional-Integral-Derivative) · DARE (Discrete Algebraic Riccati Equation) · MPC (Model Predictive Control)
+> **Abbreviations**: PID (Proportional-Integral-Derivative) · DARE (Discrete Algebraic Riccati Equation) · MPC (Model Predictive Control) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [PID](../01_pid/README.en.md), [Frenet Frame](../../00_foundations/01_frenet/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 02_control/04_lqr/run.py`
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/lqr/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/04_lqr/README.md)
 
 ![LQR error state](../../assets/figures/lqr_error_state.svg)
 

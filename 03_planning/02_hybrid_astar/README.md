@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: Hybrid A\* = 격자 탐색(A\*)과 연속적인 차량 움직임을 섞었다는 뜻
 >
-> **줄임말**: RMS(Root Mean Square, 제곱평균제곱근)
+> **줄임말**: RMS(Root Mean Square, 제곱평균제곱근) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [A\*](../01_astar/README.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/02_hybrid_astar/run.py` (약 20초)
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/03_planning/02_hybrid_astar/README.md)
 
 ![A\*와 Hybrid A\*](../../assets/figures/hybrid_astar.svg)
 

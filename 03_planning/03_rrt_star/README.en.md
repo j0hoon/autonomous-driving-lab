@@ -13,9 +13,13 @@
 >
 > **Name**: RRT = Rapidly-exploring Random Tree
 >
+> **Abbreviations**: CARLA (Car Learning to Act, a driving simulator)
+>
 > **Prerequisites**: [A\*](../01_astar/README.en.md) · **Run**: From the repository root, run `pip install -e .` then `python 03_planning/03_rrt_star/run.py` (approx. 1–3 min)
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/03_rrt_star/README.md)
 
 ![RRT\* rewiring](../../assets/figures/rrt_rewire.svg)
 

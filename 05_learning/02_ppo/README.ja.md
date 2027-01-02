@@ -13,11 +13,13 @@
 >
 > **名称の解説**: PPO = Proximal Policy Optimization（方策を少しずつ更新する近接方策最適化）
 >
-> **略語**: LQR（Linear Quadratic Regulator、線形二次レギュレータ） · MPC（Model Predictive Control、モデル予測制御） · QP（Quadratic Programming、二次計画法）
+> **略語**: LQR（Linear Quadratic Regulator、線形二次レギュレータ） · MPC（Model Predictive Control、モデル予測制御） · QP（Quadratic Programming、二次計画法） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**: [LQR](../../02_control/04_lqr/README.ja.md)、[MPC](../../02_control/05_mpc/README.ja.md)、[DQN](../01_dqn/README.ja.md) · **実行**: リポジトリルートで `pip install -e ".[learning]"` を実行後、`python 05_learning/02_ppo/run.py`（32 コアで約 1 分 30 秒）
 >
 > **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=ppo&lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/05_learning/02_ppo/README.md)
 
 ![確率比の制限](../../assets/figures/ppo_clip.svg)
 

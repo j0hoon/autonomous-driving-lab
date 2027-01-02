@@ -13,11 +13,13 @@
 >
 > **Name Origin**: ST = Station-Time, distance $s$ measured along the path and time $t$
 >
-> **Abbreviations**: QP (Quadratic Programming) · RMS (Root Mean Square) · IDM (Intelligent Driver Model) · MOBIL (Minimizing Overall Braking Induced by Lane changes)
+> **Abbreviations**: QP (Quadratic Programming) · RMS (Root Mean Square) · IDM (Intelligent Driver Model) · MOBIL (Minimizing Overall Braking Induced by Lane changes) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [Optimization-Based Path Planning](../05_path_optimization/README.en.md) · **Run**: From the repository root, run `pip install -e .` then `python 03_planning/07_speed_planning/run.py`
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/07_speed_planning/README.md)
 
 ![Two choices on the ST graph](../../assets/figures/st_graph.svg)
 

@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: Stanley = 2005년 사막 무인차 대회(DARPA Grand Challenge)에서 우승한 스탠퍼드 대학교 차량의 이름
 >
-> **줄임말**: DARPA(Defense Advanced Research Projects Agency, 미국 방위고등연구계획국)
+> **줄임말**: DARPA(Defense Advanced Research Projects Agency, 미국 방위고등연구계획국) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [Pure Pursuit](../02_pure_pursuit/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/03_stanley/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/stanley/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/02_control/03_stanley/README.md)
 
 ![Stanley 기하](../../assets/figures/stanley_geometry.svg)
 

@@ -13,11 +13,13 @@
 >
 > **Full Name**: IMM = Interacting Multiple Model
 >
-> **Abbreviations**: RMSE (Root Mean Square Error) · NEES (Normalized Estimation Error Squared) · IDM (Intelligent Driver Model) · MOBIL (Minimizing Overall Braking Induced by Lane changes)
+> **Abbreviations**: RMSE (Root Mean Square Error) · NEES (Normalized Estimation Error Squared) · IDM (Intelligent Driver Model) · MOBIL (Minimizing Overall Braking Induced by Lane changes) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [Kalman Filter](../../04_estimation/01_kalman_filter/README.en.md) · **Run**: From the repository root, run `pip install -e .` then `python 06_prediction/01_imm/run.py`
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/imm/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/06_prediction/01_imm/README.md)
 
 ![One step of IMM](../../assets/figures/imm_cycle.svg)
 

@@ -13,11 +13,13 @@
 >
 > **Name Origin**: A\* = A-star. The asterisk denotes optimality.
 >
-> **Abbreviations**: RRT (Rapidly-exploring Random Tree)
+> **Abbreviations**: RRT (Rapidly-exploring Random Tree) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: None · **Run**: `pip install -e .` at the repository root, then `python 03_planning/01_astar/run.py`
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/astar/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/01_astar/README.md)
 
 ![A\* Search](../../assets/figures/astar_search.svg)
 

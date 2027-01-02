@@ -9,6 +9,14 @@
 
 # Autonomous Driving Lab
 
+<!-- hero:start -->
+<p align="center">
+<img src="gallery/results/carla_drive.gif" width="720"><br>
+<sub>통합 주행 스택이 CARLA(Car Learning to Act, 자율주행 시뮬레이터)의 도심을 달리는 모습, 3배속. 8번 달려 충돌과 차선 이탈이 한 번도 없었습니다. <a href="08_carla/07_integration/01_full_stack/README.md">자세히</a></sub>
+</p>
+
+<!-- hero:end -->
+
 자율주행 기술을 직접 구현하고 실험하면서 수식과 결과를 정리하는 레포입니다.
 
 - **수식 정리**: 문제 정의부터 최종 식까지의 유도 과정
@@ -18,6 +26,112 @@
 - **대표 논문**: 주제마다 3편과 고른 이유
 
 > 기초, 차량 모델, 제어, 계획, 추정, 학습, 추적과 예측, 통합까지 모든 장을 공개했습니다. 처음이라면 [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)부터 읽거나, [제어기 5종 비교](02_control/06_comparison/README.md)와 [플래너 5종 비교](03_planning/06_comparison/README.md), 모든 부품을 이은 [통합 주행](07_integration/01_full_stack/README.md)에서 결론부터 볼 수 있습니다.
+
+<!-- gallery:start -->
+## 한눈에 보기
+
+한 묶음 안에서는 모든 기술이 **같은 상황**을 풉니다. 이름을 누르면 수식과 구현이 있는 문서로, CARLA를 누르면 같은 기술을 시뮬레이터의 도시에서 시험한 문서로 갑니다. 아래 네 묶음의 영상과 숫자는 [gallery/run.py](gallery/run.py)가 만듭니다.
+
+### 경로 찾기: 벽 두 개를 돌아 목표까지
+
+출발과 목표, 차가 모두 같습니다. 하늘색은 탐색한 곳, 점선은 계획한 경로, 파란 선은 차가 실제로 지나간 길입니다. 차가 벽에 닿으면 빨갛게 변합니다.
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/astar.gif" width="100%"><br><b><a href="03_planning/01_astar/README.md">A&#42;</a></b> · <a href="08_carla/03_planning/01_astar/README.md">CARLA</a><br>길이 87.9 m · 최대 횡오차 1.92 m · <b>벽에 부딪힘</b></td>
+<td width="50%" align="center"><img src="gallery/results/hybrid_astar.gif" width="100%"><br><b><a href="03_planning/02_hybrid_astar/README.md">Hybrid A&#42;</a></b> · <a href="08_carla/03_planning/02_hybrid_astar/README.md">CARLA</a><br>길이 85.4 m · 최대 횡오차 0.28 m · 여유 0.59 m</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/rrt.gif" width="100%"><br><b><a href="03_planning/03_rrt_star/README.md">RRT</a></b> · <a href="08_carla/03_planning/03_rrt_star/README.md">CARLA</a><br>길이 114.5 m · 최대 횡오차 4.72 m · <b>벽에 부딪힘</b></td>
+<td width="50%" align="center"><img src="gallery/results/rrt_star.gif" width="100%"><br><b><a href="03_planning/03_rrt_star/README.md">RRT&#42;</a></b> · <a href="08_carla/03_planning/03_rrt_star/README.md">CARLA</a><br>길이 84.5 m · 최대 횡오차 0.43 m · 여유 1.02 m</td>
+</tr>
+</table>
+
+### 도로에서 피하기: 장애물 3개, 10 m/s
+
+하늘색은 비교한 후보입니다. 두 방법 모두 부딪히지 않고 지나갑니다.
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/lattice.gif" width="100%"><br><b><a href="03_planning/04_frenet_lattice/README.md">Frenet Lattice</a></b> · <a href="08_carla/03_planning/04_frenet_lattice/README.md">CARLA</a><br>길이 180.7 m · 최대 횡오차 6 cm · 여유 0.28 m</td>
+<td width="50%" align="center"><img src="gallery/results/path_qp.gif" width="100%"><br><b><a href="03_planning/05_path_optimization/README.md">Path QP</a></b> · <a href="08_carla/03_planning/05_path_optimization/README.md">CARLA</a><br>길이 179.9 m · 최대 횡오차 12 cm · 여유 0.54 m</td>
+</tr>
+</table>
+
+### 경로 따라가기: 굽은 길, 10 m/s, 1 m 벗어난 출발
+
+제어기 5종과 학습한 정책 3종입니다. 정책은 직선에서만 배웠으므로 커브에 필요한 조향각은 바깥에서 더해 줍니다. 오차는 출발 3초 뒤부터 잰 횡오차의 RMS(Root Mean Square, 제곱평균제곱근)입니다. 3 m 벗어나 출발하면 PID만 길을 잃습니다.
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/pid.gif" width="100%"><br><b><a href="02_control/01_pid/README.md">PID</a></b> · <a href="08_carla/02_control/01_pid/README.md">CARLA</a><br>오차 5.4 cm · 조향 속도 12.8 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/pure_pursuit.gif" width="100%"><br><b><a href="02_control/02_pure_pursuit/README.md">Pure Pursuit</a></b> · <a href="08_carla/02_control/02_pure_pursuit/README.md">CARLA</a><br>오차 0.5 cm · 조향 속도 3.8 deg/s</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/stanley.gif" width="100%"><br><b><a href="02_control/03_stanley/README.md">Stanley</a></b> · <a href="08_carla/02_control/03_stanley/README.md">CARLA</a><br>오차 2.8 cm · 조향 속도 4.9 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/lqr.gif" width="100%"><br><b><a href="02_control/04_lqr/README.md">LQR</a></b> · <a href="08_carla/02_control/04_lqr/README.md">CARLA</a><br>오차 1.1 cm · 조향 속도 4.7 deg/s</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/mpc.gif" width="100%"><br><b><a href="02_control/05_mpc/README.md">MPC</a></b> · <a href="08_carla/02_control/05_mpc/README.md">CARLA</a><br>오차 0.2 cm · 조향 속도 4.5 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/dqn.gif" width="100%"><br><b><a href="05_learning/01_dqn/README.md">DQN</a></b> · <a href="08_carla/05_learning/01_dqn/README.md">CARLA</a><br>오차 22.6 cm · 조향 속도 47.0 deg/s</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/ppo.gif" width="100%"><br><b><a href="05_learning/02_ppo/README.md">PPO</a></b> · <a href="08_carla/05_learning/02_ppo/README.md">CARLA</a><br>오차 1.1 cm · 조향 속도 4.2 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/sac.gif" width="100%"><br><b><a href="05_learning/03_sac/README.md">SAC</a></b> · <a href="08_carla/05_learning/03_sac/README.md">CARLA</a><br>오차 7.9 cm · 조향 속도 2.7 deg/s</td>
+</tr>
+</table>
+
+### 내 위치 찾기: 같은 길을 30초 달리기
+
+초록 차가 실제 위치, 파란 선이 추정, 주황 원이 필터가 믿는 범위입니다. 센서가 다르므로 같은 센서끼리 비교하세요. 오차는 마지막 10초의 위치 오차이고, 잡음을 바꾼 20번의 중앙값입니다.
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/kalman.gif" width="100%"><br><b><a href="04_estimation/01_kalman_filter/README.md">Kalman Filter</a></b> · <a href="08_carla/04_estimation/01_kalman_filter/README.md">CARLA</a><br>1초에 한 번 GNSS(Global Navigation Satellite System, 위성 항법 시스템)<br>오차 1.42 m</td>
+<td width="50%" align="center"><img src="gallery/results/eskf.gif" width="100%"><br><b><a href="04_estimation/04_eskf/README.md">ESKF</a></b> · <a href="08_carla/04_estimation/04_eskf/README.md">CARLA</a><br>같은 GNSS + IMU(Inertial Measurement Unit, 관성 측정 장치)<br>오차 1.05 m</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/ekf.gif" width="100%"><br><b><a href="04_estimation/02_ekf_ukf/README.md">EKF</a></b> · <a href="08_carla/04_estimation/02_ekf_ukf/README.md">CARLA</a><br>표지의 거리와 방향, 약 5 m 틀린 출발<br>오차 0.11 m</td>
+<td width="50%" align="center"><img src="gallery/results/ukf.gif" width="100%"><br><b><a href="04_estimation/02_ekf_ukf/README.md">UKF</a></b> · <a href="08_carla/04_estimation/02_ekf_ukf/README.md">CARLA</a><br>표지의 거리와 방향, 약 5 m 틀린 출발<br>오차 0.11 m</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/particle.gif" width="100%"><br><b><a href="04_estimation/03_particle_filter/README.md">Particle Filter</a></b> · <a href="08_carla/04_estimation/03_particle_filter/README.md">CARLA</a><br>표지의 거리만, 출발 위치 모름<br>오차 0.56 m · 20번 중 13번 찾음</td>
+</tr>
+</table>
+
+### CARLA의 도시에서
+
+같은 기술을 물리 엔진의 차와 도시 도로에서 다시 시험했습니다. 전체 목록과 알게 된 것은 [08장](08_carla/README.md)에 있습니다.
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="08_carla/02_control/06_comparison/results/carla.gif" width="100%"><br><a href="08_carla/02_control/06_comparison/README.md">커브: 02장의 PID와 미끄럼각을 알려 준 PID</a></td>
+<td width="50%" align="center"><img src="08_carla/03_planning/02_hybrid_astar/results/carla.gif" width="100%"><br><a href="08_carla/03_planning/02_hybrid_astar/README.md">Hybrid A&#42;로 찾은 후진 주차</a></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="08_carla/02_control/07_safety_filter/results/carla.gif" width="100%"><br><a href="08_carla/02_control/07_safety_filter/README.md">안전 필터: 20 m/s에서 나타난 트럭 앞에 서기</a></td>
+<td width="50%" align="center"><img src="08_carla/04_estimation/03_particle_filter/results/carla.gif" width="100%"><br><a href="08_carla/04_estimation/03_particle_filter/README.md">Particle Filter: 도시 어디에 있는지 모르고 출발</a></td>
+</tr>
+</table>
+
+### 그 밖의 주제
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="01_vehicle_models/02_dynamic_bicycle/results/animation.gif" width="100%"><br><b><a href="01_vehicle_models/02_dynamic_bicycle/README.md">Dynamic Bicycle Model</a></b><br>타이어가 미끄러지면 운동학 모델보다 크게 돈다</td>
+<td width="50%" align="center"><img src="02_control/07_safety_filter/results/animation.gif" width="100%"><br><b><a href="02_control/07_safety_filter/README.md">CBF / RSS</a></b><br>제동거리를 아는 필터만 벽 앞에 선다</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="03_planning/07_speed_planning/results/animation.gif" width="100%"><br><b><a href="03_planning/07_speed_planning/README.md">ST Graph</a></b><br>보행자를 기다리고 끼어든 차의 뒤를 따른다</td>
+<td width="50%" align="center"><img src="06_prediction/01_imm/results/animation.gif" width="100%"><br><b><a href="06_prediction/01_imm/README.md">IMM</a></b><br>상대 차의 회전을 알아채고 2초 앞을 예측한다</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="06_prediction/02_idm_mobil/results/animation.gif" width="100%"><br><b><a href="06_prediction/02_idm_mobil/README.md">IDM / MOBIL</a></b><br>운전자의 민첩함이 정체를 만들고 없앤다</td>
+<td width="50%" align="center"><img src="07_integration/01_full_stack/results/animation.gif" width="100%"><br><b><a href="07_integration/01_full_stack/README.md">Full stack</a></b><br>추정부터 조향까지 한 번에</td>
+</tr>
+</table>
+
+<!-- gallery:end -->
 
 ![학습 순서](assets/figures/learning_roadmap.svg)
 
@@ -34,6 +148,7 @@
 | `06_prediction/` | 다른 차량의 추적과 예측 |
 | `07_integration/` | 추정, 예측, 계획, 제어 통합 |
 | `08_carla/` | CARLA(Car Learning to Act, 자율주행 시뮬레이터)에서 다시 시험 |
+| `gallery/` | 첫 화면의 영상과 숫자를 만드는 코드 |
 | `adlab/` | 공용 차량 모델, 시나리오, 평가 지표 |
 | `docs/` | 브라우저에서 조작하는 뷰어 |
 
@@ -78,14 +193,9 @@
   - [x] [IDM과 MOBIL](06_prediction/02_idm_mobil/README.md): Intelligent Driver Model, 지능형 운전자 모델 / Minimizing Overall Braking Induced by Lane changes, 차선 변경의 전체 제동을 최소로
 - **07 Integration**
   - [x] [전체 스택 통합 주행](07_integration/01_full_stack/README.md): 부품을 하나씩 빼 보고, 추정 오차가 어디로 가는지 잰다
-- **08 CARLA**
-  - [x] [차량 측정](08_carla/01_vehicle_measurement/README.md): 시험장에서 CARLA의 차를 재서 작은 모델로 흉내 낸다
-  - [x] [제어기 비교](08_carla/02_controller_comparison/README.md): 02장의 제어기 5종으로 CARLA의 도심과 고속도로를 달리고, 미끄럼각 보정 전과 후를 비교한다
-  - [x] [위치 추정](08_carla/03_estimation/README.md): 커브에서 방향각이 쏠리는 크기를 계산하고, 추정과 제어에서 함께 없앤다
-  - [x] [추적](08_carla/04_tracking/README.md): 교차로에서 좌회전하는 차의 중심과 방향을 라이다 점에서 찾아 IMM에 넣는다
-  - [x] [속도 계획](08_carla/05_speed_planning/README.md): 늦게 듣는 브레이크로 정지선에 서고, 횡단보도의 보행자에게 양보한다
-  - [x] [안전 필터](08_carla/06_safety_filter/README.md): 벽을 넘던 필터를 지연과 제동 여유로 고쳐 모든 속도에서 세운다
-  - [x] [통합 주행](08_carla/07_full_stack/README.md): 스택 전체로 CARLA의 도심을 달리고, 어느 보정이 정말 필요한지 하나씩 빼 본다
+- **08 CARLA**: [전체 목차와 알게 된 것](08_carla/README.md)
+  - [x] [차량 측정](08_carla/00_vehicle_measurement/README.md): 시험장에서 CARLA의 차를 재서 작은 모델로 흉내 낸다
+  - [x] 위의 26개 주제마다 같은 이름의 짝 문서가 있다. 원래 결론을 CARLA의 도시와 차로 다시 시험하고, 달라졌으면 이유를 찾는다
 
 ## 공통 차량 모델
 

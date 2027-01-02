@@ -13,11 +13,13 @@
 >
 > **Name**: Stanley = the Stanford University autonomous vehicle that won the 2005 DARPA Grand Challenge desert race
 >
-> **Abbreviation**: DARPA (Defense Advanced Research Projects Agency)
+> **Abbreviation**: DARPA (Defense Advanced Research Projects Agency) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [Pure Pursuit](../02_pure_pursuit/README.en.md) · **Run**: from the repo root, `pip install -e .` then `python 02_control/03_stanley/run.py`
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/stanley/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/03_stanley/README.md)
 
 ![Stanley geometry](../../assets/figures/stanley_geometry.svg)
 

@@ -13,11 +13,13 @@
 >
 > **Full Name**: ESKF = Error-State Kalman Filter
 >
-> **Abbreviations**: IMU (Inertial Measurement Unit) · GPS (Global Positioning System) · NEES (Normalized Estimation Error Squared) · RMSE (Root Mean Square Error) · LiDAR (Light Detection and Ranging)
+> **Abbreviations**: IMU (Inertial Measurement Unit) · GPS (Global Positioning System) · NEES (Normalized Estimation Error Squared) · RMSE (Root Mean Square Error) · LiDAR (Light Detection and Ranging) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [Kalman Filter](../01_kalman_filter/README.en.md), [EKF and UKF](../02_ekf_ukf/README.en.md) · **Run**: From the repository root, run `pip install -e .` then `python 04_estimation/04_eskf/run.py`
 >
 > **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/eskf/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/04_estimation/04_eskf/README.md)
 
 ![ESKF flow](../../assets/figures/eskf_loop.svg)
 

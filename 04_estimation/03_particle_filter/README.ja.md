@@ -13,11 +13,13 @@
 >
 > **名称解説**：Particle Filter = パーティクルフィルタ（粒子フィルタ）。パーティクル（粒子）はあり得る1つの状態を表す。
 >
-> **略語**：NEES（Normalized Estimation Error Squared、正規化推定誤差二乗）· ESKF（Error-State Kalman Filter、誤差状態カルマンフィルタ）
+> **略語**：NEES（Normalized Estimation Error Squared、正規化推定誤差二乗）· ESKF（Error-State Kalman Filter、誤差状態カルマンフィルタ） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[EKF と UKF](../02_ekf_ukf/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 04_estimation/03_particle_filter/run.py`（約 1 分）
 >
 > **試してみる**：[ブラウザでパラメータを変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/04_estimation/03_particle_filter/README.md)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

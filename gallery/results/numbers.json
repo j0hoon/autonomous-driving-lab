@@ -1,0 +1,119 @@
+{
+ "tracking": {
+  "pid": {
+   "rms": 0.1531,
+   "late_rms": 0.0544,
+   "steer_rate": 12.8211,
+   "rms_from_3m": 4.8414
+  },
+  "pure_pursuit": {
+   "rms": 0.1665,
+   "late_rms": 0.0048,
+   "steer_rate": 3.8214,
+   "rms_from_3m": 0.5282
+  },
+  "stanley": {
+   "rms": 0.1681,
+   "late_rms": 0.028,
+   "steer_rate": 4.8712,
+   "rms_from_3m": 0.5343
+  },
+  "lqr": {
+   "rms": 0.1602,
+   "late_rms": 0.0111,
+   "steer_rate": 4.7281,
+   "rms_from_3m": 0.5261
+  },
+  "mpc": {
+   "rms": 0.1609,
+   "late_rms": 0.0022,
+   "steer_rate": 4.5027,
+   "rms_from_3m": 0.5326
+  },
+  "dqn": {
+   "rms": 0.2588,
+   "late_rms": 0.2264,
+   "steer_rate": 46.9855,
+   "rms_from_3m": 0.5921
+  },
+  "ppo": {
+   "rms": 0.1646,
+   "late_rms": 0.0106,
+   "steer_rate": 4.1513,
+   "rms_from_3m": 0.5496
+  },
+  "sac": {
+   "rms": 0.1956,
+   "late_rms": 0.0788,
+   "steer_rate": 2.6838,
+   "rms_from_3m": 0.5716
+  }
+ },
+ "space": {
+  "astar": {
+   "length": 87.9,
+   "max_error": 1.9235,
+   "clearance": -0.0978,
+   "seen": 4464.0
+  },
+  "hybrid_astar": {
+   "length": 85.4,
+   "max_error": 0.2782,
+   "clearance": 0.5908,
+   "seen": 1581.0
+  },
+  "rrt": {
+   "length": 114.5,
+   "max_error": 4.7184,
+   "clearance": -0.2595,
+   "seen": 2367.0
+  },
+  "rrt_star": {
+   "length": 84.5,
+   "max_error": 0.4316,
+   "clearance": 1.0182,
+   "seen": 2367.0
+  }
+ },
+ "road": {
+  "lattice": {
+   "length": 180.7,
+   "max_error": 0.0569,
+   "max_curvature": 0.015,
+   "clearance": 0.2798
+  },
+  "path_qp": {
+   "length": 179.9,
+   "max_error": 0.1199,
+   "max_curvature": 0.0398,
+   "clearance": 0.543
+  }
+ },
+ "localisation": {
+  "kalman": {
+   "start": 0.3,
+   "last_10s": 1.4201,
+   "found": 1.0
+  },
+  "ekf": {
+   "start": 1.9332,
+   "last_10s": 0.1141,
+   "found": 1.0
+  },
+  "ukf": {
+   "start": 1.952,
+   "last_10s": 0.113,
+   "found": 1.0
+  },
+  "particle": {
+   "start": 33.8074,
+   "last_10s": 0.5552,
+   "found": 0.65
+  },
+  "eskf": {
+   "start": 1.0633,
+   "last_10s": 1.0453,
+   "found": 1.0
+  }
+ }
+}

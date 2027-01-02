@@ -13,11 +13,13 @@
 >
 > **名称由来**：将本仓库的估计、预测、规划与控制串联成一个闭环，因此称为全栈集成驾驶。
 >
-> **缩写**：EKF（Extended Kalman Filter，扩展卡尔曼滤波）· IMM（Interacting Multiple Model，交互多模型）· ST（Station-Time，沿路径里程与时间）· LQR（Linear Quadratic Regulator，线性二次调节器）· GPS（Global Positioning System，全球定位系统）· RMS（Root Mean Square，均方根）· RSS（Responsibility-Sensitive Safety，责任敏感安全）· IDM（Intelligent Driver Model，智能驾驶员模型）· MOBIL（Minimizing Overall Braking Induced by Lane changes，最小化换道引起的整体制动）
+> **缩写**：EKF（Extended Kalman Filter，扩展卡尔曼滤波）· IMM（Interacting Multiple Model，交互多模型）· ST（Station-Time，沿路径里程与时间）· LQR（Linear Quadratic Regulator，线性二次调节器）· GPS（Global Positioning System，全球定位系统）· RMS（Root Mean Square，均方根）· RSS（Responsibility-Sensitive Safety，责任敏感安全）· IDM（Intelligent Driver Model，智能驾驶员模型）· MOBIL（Minimizing Overall Braking Induced by Lane changes，最小化换道引起的整体制动） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[EKF 与 UKF](../../04_estimation/02_ekf_ukf/README.zh.md)、[IMM](../../06_prediction/01_imm/README.zh.md)、[ST 图速度规划](../../03_planning/07_speed_planning/README.zh.md)、[LQR](../../02_control/04_lqr/README.zh.md)、[安全滤波器](../../02_control/07_safety_filter/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 07_integration/01_full_stack/run.py`（32 核约 4 分钟）
 >
 > **交互体验**：[浏览器端实时调参视图](https://j0hoon.github.io/autonomous-driving-lab/full_stack/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/07_integration/01_full_stack/README.md)
 
 ![一个控制周期内发生的事情](../../assets/figures/full_stack.svg)
 

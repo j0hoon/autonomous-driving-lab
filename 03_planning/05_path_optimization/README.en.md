@@ -11,11 +11,13 @@
 
 > **Summary**: Represent the path as a sequence of points and solve for the smoothest shape within the drivable corridor in one shot using QP.
 >
-> **Abbreviations**: QP (Quadratic Programming) · OSQP (Operator Splitting Quadratic Program, an open-source QP solver) · ST (Station-Time, distance along the path and time)
+> **Abbreviations**: QP (Quadratic Programming) · OSQP (Operator Splitting Quadratic Program, an open-source QP solver) · ST (Station-Time, distance along the path and time) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [Least Squares and QP](../../00_foundations/02_least_squares_qp/README.en.md), [Frenet Lattice Planner](../04_frenet_lattice/README.en.md) · **Run**: Run `pip install -e .` from the repository root, then `python 03_planning/05_path_optimization/run.py`
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/03_planning/05_path_optimization/README.md)
 
 ![Corridor and path](../../assets/figures/path_corridor.svg)
 

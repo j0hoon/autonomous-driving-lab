@@ -11,11 +11,13 @@
 
 > **一言まとめ**：5 種類のプランナが生成した経路を、同じ車両と同じ制御器で実際に走行させて比較する。
 >
-> **略語**：RRT（Rapidly-exploring Random Tree、高速探索ランダム木）· QP（Quadratic Programming、二次計画法）· LQR（Linear Quadratic Regulator、線形二次レギュレータ）
+> **略語**：RRT（Rapidly-exploring Random Tree、高速探索ランダム木）· QP（Quadratic Programming、二次計画法）· LQR（Linear Quadratic Regulator、線形二次レギュレータ） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[A\*](../01_astar/README.ja.md)、[Hybrid A\*](../02_hybrid_astar/README.ja.md)、[RRT\*](../03_rrt_star/README.ja.md)、[Frenet Lattice](../04_frenet_lattice/README.ja.md)、[最適化に基づく経路生成](../05_path_optimization/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 03_planning/06_comparison/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/06_comparison/README.md)
 
 ## 1. 何を比較するか
 

@@ -13,11 +13,13 @@
 >
 > **Full name**: EKF = Extended Kalman Filter · UKF = Unscented Kalman Filter
 >
-> **Abbreviations**: NEES (Normalized Estimation Error Squared) · ESKF (Error-State Kalman Filter)
+> **Abbreviations**: NEES (Normalized Estimation Error Squared) · ESKF (Error-State Kalman Filter) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [Kalman Filter](../01_kalman_filter/README.en.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.en.md) · **Run**: from the repo root, `pip install -e .` then `python 04_estimation/02_ekf_ukf/run.py`
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/ekf_ukf/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/04_estimation/02_ekf_ukf/README.md)
 
 ![Nonlinear transformation](../../assets/figures/unscented_transform.svg)
 

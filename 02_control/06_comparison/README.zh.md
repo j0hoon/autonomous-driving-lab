@@ -11,11 +11,13 @@
 
 > **一句话总结**：在相同的车辆、相同的道路和相同的调参流程下对比 5 种控制器。
 >
-> **缩写**：PID（Proportional-Integral-Derivative，比例-积分-微分）· LQR（Linear Quadratic Regulator，线性二次调节器）· MPC（Model Predictive Control，模型预测控制）· RMS（Root Mean Square，均方根）
+> **缩写**：PID（Proportional-Integral-Derivative，比例-积分-微分）· LQR（Linear Quadratic Regulator，线性二次调节器）· MPC（Model Predictive Control，模型预测控制）· RMS（Root Mean Square，均方根） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **先修阅读**：[PID](../01_pid/README.zh.md)、[Pure Pursuit](../02_pure_pursuit/README.zh.md)、[Stanley](../03_stanley/README.zh.md)、[LQR](../04_lqr/README.zh.md)、[MPC](../05_mpc/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/06_comparison/run.py`（约 1~2 分钟）
 >
 > **在线试玩**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/control_comparison/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/06_comparison/README.md)
 
 ## 1. 对比内容
 

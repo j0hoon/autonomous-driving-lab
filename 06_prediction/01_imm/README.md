@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: IMM = Interacting Multiple Model, 상호작용 다중 모델
 >
-> **줄임말**: RMSE(Root Mean Square Error, 오차의 제곱평균제곱근) · NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · IDM(Intelligent Driver Model, 지능형 운전자 모델) · MOBIL(Minimizing Overall Braking Induced by Lane changes, 차선 변경이 일으키는 전체 제동을 최소로)
+> **줄임말**: RMSE(Root Mean Square Error, 오차의 제곱평균제곱근) · NEES(Normalized Estimation Error Squared, 정규화 추정 오차 제곱) · IDM(Intelligent Driver Model, 지능형 운전자 모델) · MOBIL(Minimizing Overall Braking Induced by Lane changes, 차선 변경이 일으키는 전체 제동을 최소로) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [Kalman Filter](../../04_estimation/01_kalman_filter/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 06_prediction/01_imm/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/imm/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/06_prediction/01_imm/README.md)
 
 ![IMM의 한 걸음](../../assets/figures/imm_cycle.svg)
 

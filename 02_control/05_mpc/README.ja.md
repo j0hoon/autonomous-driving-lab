@@ -13,11 +13,13 @@
 >
 > **名称の解説**：MPC = Model Predictive Control、モデル予測制御
 >
-> **略語**：LQR（Linear Quadratic Regulator、線形二次レギュレータ）· QP（Quadratic Programming、二次計画法）· OSQP（Operator Splitting Quadratic Program、QP を解く公開ライブラリ）· RMS（Root Mean Square、二乗平均平方根）
+> **略語**：LQR（Linear Quadratic Regulator、線形二次レギュレータ）· QP（Quadratic Programming、二次計画法）· OSQP（Operator Splitting Quadratic Program、QP を解く公開ライブラリ）· RMS（Root Mean Square、二乗平均平方根） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[LQR](../04_lqr/README.ja.md)、[最小二乗法と QP](../../00_foundations/02_least_squares_qp/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 02_control/05_mpc/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/mpc/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/05_mpc/README.md)
 
 ![MPC 予測ホライゾン](../../assets/figures/mpc_horizon.svg)
 

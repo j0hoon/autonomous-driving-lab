@@ -13,11 +13,13 @@
 >
 > **正式名称**：EKF = Extended Kalman Filter（拡張カルマンフィルタ） · UKF = Unscented Kalman Filter（アンセンテッドカルマンフィルタ）
 >
-> **略語**：NEES（Normalized Estimation Error Squared、正規化推定誤差二乗） · ESKF（Error-State Kalman Filter、誤差状態カルマンフィルタ）
+> **略語**：NEES（Normalized Estimation Error Squared、正規化推定誤差二乗） · ESKF（Error-State Kalman Filter、誤差状態カルマンフィルタ） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[Kalman Filter](../01_kalman_filter/README.ja.md)、[Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 04_estimation/02_ekf_ukf/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/ekf_ukf/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/04_estimation/02_ekf_ukf/README.md)
 
 ![非線形変換](../../assets/figures/unscented_transform.svg)
 

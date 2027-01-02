@@ -13,11 +13,13 @@
 >
 > **名称由来**：Kalman Filter = 卡尔曼滤波器。以其提出者 Rudolf E. Kálmán 的名字命名
 >
-> **缩略词**：GPS（Global Positioning System，全球定位系统）· NEES（Normalized Estimation Error Squared，归一化估计误差平方）· RMSE（Root Mean Square Error，均方根误差）· EKF（Extended Kalman Filter，扩展卡尔曼滤波器）· UKF（Unscented Kalman Filter，无迹卡尔曼滤波器）· NIS（Normalized Innovation Squared，归一化新息平方）
+> **缩略词**：GPS（Global Positioning System，全球定位系统）· NEES（Normalized Estimation Error Squared，归一化估计误差平方）· RMSE（Root Mean Square Error，均方根误差）· EKF（Extended Kalman Filter，扩展卡尔曼滤波器）· UKF（Unscented Kalman Filter，无迹卡尔曼滤波器）· NIS（Normalized Innovation Squared，归一化新息平方） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[最小二乘与 QP](../../00_foundations/02_least_squares_qp/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 04_estimation/01_kalman_filter/run.py`
 >
 > **在线体验**：[可在浏览器中调参的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/04_estimation/01_kalman_filter/README.md)
 
 ![预测与测量的结合](../../assets/figures/kalman_update.svg)
 

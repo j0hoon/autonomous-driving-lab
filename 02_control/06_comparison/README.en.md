@@ -11,11 +11,13 @@
 
 > **One-line summary**: Compare five controllers using the same vehicle, the same road, and the same tuning procedure.
 >
-> **Abbreviations**: PID (Proportional-Integral-Derivative) · LQR (Linear Quadratic Regulator) · MPC (Model Predictive Control) · RMS (Root Mean Square)
+> **Abbreviations**: PID (Proportional-Integral-Derivative) · LQR (Linear Quadratic Regulator) · MPC (Model Predictive Control) · RMS (Root Mean Square) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [PID](../01_pid/README.en.md), [Pure Pursuit](../02_pure_pursuit/README.en.md), [Stanley](../03_stanley/README.en.md), [LQR](../04_lqr/README.en.md), [MPC](../05_mpc/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 02_control/06_comparison/run.py` (approx. 1–2 min)
 >
 > **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/control_comparison/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/06_comparison/README.md)
 
 ## 1. What Is Being Compared
 

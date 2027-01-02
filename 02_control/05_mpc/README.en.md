@@ -13,11 +13,13 @@
 >
 > **Name**: MPC = Model Predictive Control
 >
-> **Abbreviations**: LQR (Linear Quadratic Regulator) · QP (Quadratic Programming) · OSQP (Operator Splitting Quadratic Program, an open-source QP solver) · RMS (Root Mean Square)
+> **Abbreviations**: LQR (Linear Quadratic Regulator) · QP (Quadratic Programming) · OSQP (Operator Splitting Quadratic Program, an open-source QP solver) · RMS (Root Mean Square) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: [LQR](../04_lqr/README.en.md), [Least Squares and QP](../../00_foundations/02_least_squares_qp/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 02_control/05_mpc/run.py`
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/mpc/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/02_control/05_mpc/README.md)
 
 ![MPC prediction horizon](../../assets/figures/mpc_horizon.svg)
 

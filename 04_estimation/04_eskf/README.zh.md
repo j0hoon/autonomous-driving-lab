@@ -13,11 +13,13 @@
 >
 > **名称含义**：ESKF = Error-State Kalman Filter，误差状态卡尔曼滤波器
 >
-> **缩写**：IMU（Inertial Measurement Unit，惯性测量单元） · GPS（Global Positioning System，全球定位系统） · NEES（Normalized Estimation Error Squared，归一化估计误差平方） · RMSE（Root Mean Square Error，均方根误差） · LiDAR（Light Detection and Ranging，激光雷达）
+> **缩写**：IMU（Inertial Measurement Unit，惯性测量单元） · GPS（Global Positioning System，全球定位系统） · NEES（Normalized Estimation Error Squared，归一化估计误差平方） · RMSE（Root Mean Square Error，均方根误差） · LiDAR（Light Detection and Ranging，激光雷达） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[Kalman Filter](../01_kalman_filter/README.zh.md)、[EKF 与 UKF](../02_ekf_ukf/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 04_estimation/04_eskf/run.py`
 >
 > **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/eskf/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/04_estimation/04_eskf/README.md)
 
 ![ESKF 流程](../../assets/figures/eskf_loop.svg)
 

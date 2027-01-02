@@ -13,9 +13,13 @@
 >
 > **名称解析**：Frenet = 提出沿曲线运动坐标系的数学家 Jean Frédéric Frenet 的名字 · Lattice = 格栅、晶格，指规则排列的候选轨迹集合
 >
+> **缩写**：CARLA（Car Learning to Act，自动驾驶模拟器）
+>
 > **前置阅读**：[Frenet 坐标系](../../00_foundations/01_frenet/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/04_frenet_lattice/run.py`
 >
 > **动手体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/03_planning/04_frenet_lattice/README.md)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

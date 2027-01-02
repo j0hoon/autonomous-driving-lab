@@ -11,11 +11,13 @@
 
 > **一句话总结**：假设车轮不发生侧滑，仅根据车速与转向角计算车辆的运动。
 >
-> **缩写说明**：RK4（4 阶 Runge-Kutta 法，以两位提出者命名的数值积分方法）
+> **缩写说明**：RK4（4 阶 Runge-Kutta 法，以两位提出者命名的数值积分方法） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：无 · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 01_vehicle_models/01_kinematic_bicycle/run.py`
 >
 > **在线交互**：[在浏览器中调参体验的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/01_vehicle_models/01_kinematic_bicycle/README.md)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 

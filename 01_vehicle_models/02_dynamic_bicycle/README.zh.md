@@ -11,9 +11,13 @@
 
 > **一句话总结**：引入轮胎通过滑移产生侧向力的物理特性，计算高速行驶时的车辆运动。
 >
+> **缩写**：CARLA（Car Learning to Act，自动驾驶模拟器）
+>
 > **前置阅读**：[Kinematic Bicycle Model](../01_kinematic_bicycle/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 01_vehicle_models/02_dynamic_bicycle/run.py`
 >
 > **在线体验**：[在浏览器中调参的可视化工具](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/01_vehicle_models/02_dynamic_bicycle/README.md)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

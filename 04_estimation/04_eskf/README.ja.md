@@ -13,11 +13,13 @@
 >
 > **名称の由来**：ESKF = Error-State Kalman Filter、誤差状態カルマンフィルタ
 >
-> **略語**：IMU（Inertial Measurement Unit、慣性計測装置） · GPS（Global Positioning System、全地球測位システム） · NEES（Normalized Estimation Error Squared、正規化推定誤差二乗） · RMSE（Root Mean Square Error、二乗平均平方根誤差） · LiDAR（Light Detection and Ranging、レーザー距離センサ）
+> **略語**：IMU（Inertial Measurement Unit、慣性計測装置） · GPS（Global Positioning System、全地球測位システム） · NEES（Normalized Estimation Error Squared、正規化推定誤差二乗） · RMSE（Root Mean Square Error、二乗平均平方根誤差） · LiDAR（Light Detection and Ranging、レーザー距離センサ） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[Kalman Filter](../01_kalman_filter/README.ja.md)、[EKF と UKF](../02_ekf_ukf/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 04_estimation/04_eskf/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/eskf/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/04_estimation/04_eskf/README.md)
 
 ![ESKF の流れ](../../assets/figures/eskf_loop.svg)
 

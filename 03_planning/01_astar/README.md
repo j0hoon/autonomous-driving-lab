@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: A\* = 에이 스타. 최적임을 뜻하는 별표를 붙인 이름
 >
-> **줄임말**: RRT(Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무)
+> **줄임말**: RRT(Rapidly-exploring Random Tree, 빠르게 퍼지는 무작위 나무) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/01_astar/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/astar/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/03_planning/01_astar/README.md)
 
 ![A\* 탐색](../../assets/figures/astar_search.svg)
 

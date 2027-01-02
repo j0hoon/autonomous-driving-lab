@@ -13,11 +13,13 @@
 >
 > **名称由来**：SAC = Soft Actor-Critic，同时奖励随机性的演员-评论家（Actor-Critic）算法
 >
-> **缩写**：PPO（Proximal Policy Optimization，近端策略优化） · DQN（Deep Q-Network，深度 Q 网络） · LQR（Linear Quadratic Regulator，线性二次调节器）
+> **缩写**：PPO（Proximal Policy Optimization，近端策略优化） · DQN（Deep Q-Network，深度 Q 网络） · LQR（Linear Quadratic Regulator，线性二次调节器） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[DQN](../01_dqn/README.zh.md)、[PPO](../02_ppo/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e ".[learning]"` 后运行 `python 05_learning/03_sac/run.py`（32 核下约 1 分 30 秒）
 >
 > **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=sac&lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/05_learning/03_sac/README.md)
 
 ![经验复用](../../assets/figures/sac_replay.svg)
 

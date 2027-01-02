@@ -13,11 +13,13 @@
 >
 > **名称解析**：Pure Pursuit = 纯追踪，意为单纯追随前方的目标点。
 >
-> **缩写说明**：RMS（Root Mean Square，均方根）· MPC（Model Predictive Control，模型预测控制）
+> **缩写说明**：RMS（Root Mean Square，均方根）· MPC（Model Predictive Control，模型预测控制） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：[运动学自行车模型](../../01_vehicle_models/01_kinematic_bicycle/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/02_pure_pursuit/run.py`
 >
 > **亲自体验**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/02_pure_pursuit/README.md)
 
 ![Pure Pursuit 几何示意](../../assets/figures/pure_pursuit_geometry.svg)
 

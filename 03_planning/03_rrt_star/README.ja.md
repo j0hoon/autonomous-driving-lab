@@ -13,9 +13,13 @@
 >
 > **名称の由来**：RRT = Rapidly-exploring Random Tree（急速に広がるランダム木）
 >
+> **略語**：CARLA（Car Learning to Act、自動運転シミュレータ）
+>
 > **前提知識**：[A\*](../01_astar/README.ja.md) · **実行**：リポジトリのルートで `pip install -e .` を実行後、`python 03_planning/03_rrt_star/run.py`（約 1〜3 分）
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/03_planning/03_rrt_star/README.md)
 
 ![RRT\* のつなぎ替え](../../assets/figures/rrt_rewire.svg)
 

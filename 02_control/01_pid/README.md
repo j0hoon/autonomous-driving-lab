@@ -13,11 +13,13 @@
 >
 > **이름 풀이**: PID = Proportional-Integral-Derivative, 비례-적분-미분
 >
-> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기)
+> **줄임말**: LQR(Linear Quadratic Regulator, 선형 이차 조절기) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 02_control/01_pid/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/pid/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/02_control/01_pid/README.md)
 
 ![PID 횡방향 제어](../../assets/figures/pid_lateral.svg)
 

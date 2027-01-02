@@ -13,11 +13,13 @@
 >
 > **名称の意味**：本リポジトリの推定・予測・計画・制御を 1 つのループに統合しているため「統合走行」と呼ぶ。
 >
-> **略語**：EKF（Extended Kalman Filter、拡張カルマンフィルタ）· IMM（Interacting Multiple Model、相互作用多重モデル）· ST（Station-Time、経路に沿った距離と時間）· LQR（Linear Quadratic Regulator、線形二次レギュレータ）· GPS（Global Positioning System、衛星測位システム）· RMS（Root Mean Square、二乗平均平方根）· RSS（Responsibility-Sensitive Safety）· IDM（Intelligent Driver Model）· MOBIL（Minimizing Overall Braking Induced by Lane changes）
+> **略語**：EKF（Extended Kalman Filter、拡張カルマンフィルタ）· IMM（Interacting Multiple Model、相互作用多重モデル）· ST（Station-Time、経路に沿った距離と時間）· LQR（Linear Quadratic Regulator、線形二次レギュレータ）· GPS（Global Positioning System、衛星測位システム）· RMS（Root Mean Square、二乗平均平方根）· RSS（Responsibility-Sensitive Safety）· IDM（Intelligent Driver Model）· MOBIL（Minimizing Overall Braking Induced by Lane changes） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **先に読む**：[EKF と UKF](../../04_estimation/02_ekf_ukf/README.ja.md)、[IMM](../../06_prediction/01_imm/README.ja.md)、[ST グラフ速度計画](../../03_planning/07_speed_planning/README.ja.md)、[LQR](../../02_control/04_lqr/README.ja.md)、[セーフティフィルタ](../../02_control/07_safety_filter/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 07_integration/01_full_stack/run.py`（32 コアで約 4 分）
 >
 > **自分で試す**：[ブラウザでパラメータを変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/full_stack/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/07_integration/01_full_stack/README.md)
 
 ![1 サイクルで起きること](../../assets/figures/full_stack.svg)
 

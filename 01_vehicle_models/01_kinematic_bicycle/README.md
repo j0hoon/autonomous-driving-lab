@@ -11,11 +11,13 @@
 
 > **한 줄 요약**: 바퀴가 미끄러지지 않는다고 가정하고, 속도와 조향각만으로 차량의 움직임을 계산한다.
 >
-> **줄임말**: RK4(4차 Runge-Kutta, 만든 두 사람의 이름을 딴 적분법)
+> **줄임말**: RK4(4차 Runge-Kutta, 만든 두 사람의 이름을 딴 적분법) · CARLA(Car Learning to Act, 자율주행 시뮬레이터)
 >
 > **먼저 읽기**: 없음 · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 01_vehicle_models/01_kinematic_bicycle/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/01_vehicle_models/01_kinematic_bicycle/README.md)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 

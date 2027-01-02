@@ -11,11 +11,13 @@
 
 > **One-line summary**: Assuming no wheel slip, compute vehicle motion solely from speed and steering angle.
 >
-> **Abbreviations**: RK4 (4th-order Runge-Kutta, an integration method named after its two creators)
+> **Abbreviations**: RK4 (4th-order Runge-Kutta, an integration method named after its two creators) · CARLA (Car Learning to Act, a driving simulator)
 >
 > **Prerequisites**: None · **Run**: `pip install -e .` at the repository root, then `python 01_vehicle_models/01_kinematic_bicycle/run.py`
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/01_vehicle_models/01_kinematic_bicycle/README.md)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 

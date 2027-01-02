@@ -10,6 +10,7 @@ const NAMES = {
   "EKF": "Extended Kalman Filter, 확장 칼만 필터",
   "ESKF": "Error-State Kalman Filter, 오차 상태 칼만 필터",
   "Frenet": "곡선을 따라 움직이는 좌표계를 만든 수학자 Jean Frédéric Frenet의 이름",
+  "GNSS": "Global Navigation Satellite System, 위성 항법 시스템",
   "GPS": "Global Positioning System, 위성 측위 시스템",
   "IDM": "Intelligent Driver Model, 지능형 운전자 모델",
   "IMM": "Interacting Multiple Model, 상호작용 다중 모델",

@@ -13,9 +13,13 @@
 >
 > **Name**: IDM = Intelligent Driver Model · MOBIL = Minimizing Overall Braking Induced by Lane changes
 >
+> **Abbreviations**: CARLA (Car Learning to Act, a driving simulator)
+>
 > **Prerequisites**: [IMM Tracking and Short-Term Prediction](../01_imm/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 06_prediction/02_idm_mobil/run.py`
 >
 > **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=en)
+>
+> **CARLA experiment**: [The same experiments with a CARLA car on CARLA roads (Korean)](../../08_carla/06_prediction/02_idm_mobil/README.md)
 
 ![What IDM and MOBIL observe](../../assets/figures/idm_mobil.svg)
 

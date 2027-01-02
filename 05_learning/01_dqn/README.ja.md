@@ -13,11 +13,13 @@
 >
 > **名称の解説**: DQN = Deep Q-Network（行動の価値 Q を予測する深層ニューラルネットワーク）
 >
-> **略語**: LQR（Linear Quadratic Regulator、線形二次レギュレータ） · PPO（Proximal Policy Optimization、近接方策最適化） · SAC（Soft Actor-Critic、ソフトアクタークリティック）
+> **略語**: LQR（Linear Quadratic Regulator、線形二次レギュレータ） · PPO（Proximal Policy Optimization、近接方策最適化） · SAC（Soft Actor-Critic、ソフトアクタークリティック） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**: [LQR](../../02_control/04_lqr/README.ja.md) · **実行**: リポジトリルートで `pip install -e ".[learning]"` を実行後、`python 05_learning/01_dqn/run.py`（32 コアで約 1 分）
 >
 > **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn&lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/05_learning/01_dqn/README.md)
 
 ![小さな差と学習誤差](../../assets/figures/dqn_gap.svg)
 

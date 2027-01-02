@@ -13,11 +13,13 @@
 >
 > **名称の解説**：CBF = Control Barrier Function、制御バリア関数 · RSS = Responsibility-Sensitive Safety、責任感応型安全モデル。事故の責任を数式で定めた規則
 >
-> **略語**：QP（Quadratic Programming、二次計画法）· MPC（Model Predictive Control、モデル予測制御）
+> **略語**：QP（Quadratic Programming、二次計画法）· MPC（Model Predictive Control、モデル予測制御） · CARLA（Car Learning to Act、自動運転シミュレータ）
 >
 > **前提知識**：[MPC](../05_mpc/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 02_control/07_safety_filter/run.py`
 >
 > **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/02_control/07_safety_filter/README.md)
 
 ![セーフティフィルタの構造と安全領域](../../assets/figures/safety_filter.svg)
 

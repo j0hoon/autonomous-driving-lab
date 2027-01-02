@@ -11,9 +11,13 @@
 
 > **一行要約**: タイヤが横滑りを伴って力を発生させるという事実を取り入れ、高速走行時の動きを計算する。
 >
+> **略語**：CARLA（Car Learning to Act、自動運転シミュレータ）
+>
 > **先に読む**: [Kinematic Bicycle Model](../01_kinematic_bicycle/README.ja.md) · **実行**: リポジトリルートで `pip install -e .` を実行後、`python 01_vehicle_models/02_dynamic_bicycle/run.py`
 >
 > **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/?lang=ja)
+>
+> **CARLA 実験**：[同じ実験を CARLA の街と車で（韓国語）](../../08_carla/01_vehicle_models/02_dynamic_bicycle/README.md)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

@@ -9,6 +9,14 @@
 
 # Autonomous Driving Lab
 
+<!-- hero:start -->
+<p align="center">
+<img src="gallery/results/carla_drive.gif" width="720"><br>
+<sub>全栈系统在 CARLA（Car Learning to Act，自动驾驶模拟器）市区行驶，3 倍速。8 次行驶中没有碰撞，也没有偏离车道。<a href="08_carla/07_integration/01_full_stack/README.md">详情（韩文）</a></sub>
+</p>
+
+<!-- hero:end -->
+
 本仓库用于亲手实现自动驾驶算法、开展实验，并系统整理数学推导与实验结果。
 
 - **公式推导**：从问题定义到最终公式的完整推导过程
@@ -18,6 +26,112 @@
 - **代表论文**：每个主题精选 3 篇论文及推荐理由
 
 > 基础、车辆模型、控制、规划、状态估计、强化学习、跟踪与预测、系统集成章节均已公开。初次阅读建议从 [Kinematic bicycle model（运动学自行车模型）](01_vehicle_models/01_kinematic_bicycle/README.zh.md) 开始，也可以直接查看 [5 种控制器综合对比](02_control/06_comparison/README.zh.md)、[5 种规划器综合对比](03_planning/06_comparison/README.zh.md) 和 [全栈集成](07_integration/01_full_stack/README.zh.md) 的结论。
+
+<!-- gallery:start -->
+## 一览
+
+同一组中的所有方法都求解**同样的情形**。点击名称可查看公式推导与实现，点击 CARLA 可查看同一方法在模拟器城市中的实验（韩文）。前四组的动画和数字由 [gallery/run.py](gallery/run.py) 生成。
+
+### 路径搜索：绕过两堵墙到达目标
+
+起点、目标和车辆都相同。浅蓝色是搜索过的地方，虚线是规划的路径，蓝线是车辆实际走过的轨迹。车辆碰到墙时会变红。
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/astar.gif" width="100%"><br><b><a href="03_planning/01_astar/README.zh.md">A&#42;</a></b> · <a href="08_carla/03_planning/01_astar/README.md">CARLA</a><br>长度 87.9 m · 最大横向误差 1.92 m · <b>撞墙</b></td>
+<td width="50%" align="center"><img src="gallery/results/hybrid_astar.gif" width="100%"><br><b><a href="03_planning/02_hybrid_astar/README.zh.md">Hybrid A&#42;</a></b> · <a href="08_carla/03_planning/02_hybrid_astar/README.md">CARLA</a><br>长度 85.4 m · 最大横向误差 0.28 m · 余量 0.59 m</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/rrt.gif" width="100%"><br><b><a href="03_planning/03_rrt_star/README.zh.md">RRT</a></b> · <a href="08_carla/03_planning/03_rrt_star/README.md">CARLA</a><br>长度 114.5 m · 最大横向误差 4.72 m · <b>撞墙</b></td>
+<td width="50%" align="center"><img src="gallery/results/rrt_star.gif" width="100%"><br><b><a href="03_planning/03_rrt_star/README.zh.md">RRT&#42;</a></b> · <a href="08_carla/03_planning/03_rrt_star/README.md">CARLA</a><br>长度 84.5 m · 最大横向误差 0.43 m · 余量 1.02 m</td>
+</tr>
+</table>
+
+### 道路避障：3 个障碍物，10 m/s
+
+浅蓝色是参与比较的候选轨迹。两种方法都无碰撞通过。
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/lattice.gif" width="100%"><br><b><a href="03_planning/04_frenet_lattice/README.zh.md">Frenet Lattice</a></b> · <a href="08_carla/03_planning/04_frenet_lattice/README.md">CARLA</a><br>长度 180.7 m · 最大横向误差 6 cm · 余量 0.28 m</td>
+<td width="50%" align="center"><img src="gallery/results/path_qp.gif" width="100%"><br><b><a href="03_planning/05_path_optimization/README.zh.md">Path QP</a></b> · <a href="08_carla/03_planning/05_path_optimization/README.md">CARLA</a><br>长度 179.9 m · 最大横向误差 12 cm · 余量 0.54 m</td>
+</tr>
+</table>
+
+### 路径跟踪：弯曲道路，10 m/s，出发时偏离 1 m
+
+5 种控制器和 3 种学习得到的策略。策略只在直道上学习，因此弯道所需的转向角由外部加入。误差是出发 3 秒之后横向误差的 RMS（Root Mean Square，均方根）。若偏离 3 m 出发，只有 PID 会偏离道路。
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/pid.gif" width="100%"><br><b><a href="02_control/01_pid/README.zh.md">PID</a></b> · <a href="08_carla/02_control/01_pid/README.md">CARLA</a><br>误差 5.4 cm · 转向速度 12.8 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/pure_pursuit.gif" width="100%"><br><b><a href="02_control/02_pure_pursuit/README.zh.md">Pure Pursuit</a></b> · <a href="08_carla/02_control/02_pure_pursuit/README.md">CARLA</a><br>误差 0.5 cm · 转向速度 3.8 deg/s</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/stanley.gif" width="100%"><br><b><a href="02_control/03_stanley/README.zh.md">Stanley</a></b> · <a href="08_carla/02_control/03_stanley/README.md">CARLA</a><br>误差 2.8 cm · 转向速度 4.9 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/lqr.gif" width="100%"><br><b><a href="02_control/04_lqr/README.zh.md">LQR</a></b> · <a href="08_carla/02_control/04_lqr/README.md">CARLA</a><br>误差 1.1 cm · 转向速度 4.7 deg/s</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/mpc.gif" width="100%"><br><b><a href="02_control/05_mpc/README.zh.md">MPC</a></b> · <a href="08_carla/02_control/05_mpc/README.md">CARLA</a><br>误差 0.2 cm · 转向速度 4.5 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/dqn.gif" width="100%"><br><b><a href="05_learning/01_dqn/README.zh.md">DQN</a></b> · <a href="08_carla/05_learning/01_dqn/README.md">CARLA</a><br>误差 22.6 cm · 转向速度 47.0 deg/s</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/ppo.gif" width="100%"><br><b><a href="05_learning/02_ppo/README.zh.md">PPO</a></b> · <a href="08_carla/05_learning/02_ppo/README.md">CARLA</a><br>误差 1.1 cm · 转向速度 4.2 deg/s</td>
+<td width="50%" align="center"><img src="gallery/results/sac.gif" width="100%"><br><b><a href="05_learning/03_sac/README.zh.md">SAC</a></b> · <a href="08_carla/05_learning/03_sac/README.md">CARLA</a><br>误差 7.9 cm · 转向速度 2.7 deg/s</td>
+</tr>
+</table>
+
+### 定位：同一条路行驶 30 秒
+
+绿色车辆是真实位置，蓝线是估计，橙色圆是滤波器相信的范围。传感器不同，请在相同传感器之间比较。误差是最后 10 秒的位置误差，取 20 次不同噪声的中位数。
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/kalman.gif" width="100%"><br><b><a href="04_estimation/01_kalman_filter/README.zh.md">Kalman Filter</a></b> · <a href="08_carla/04_estimation/01_kalman_filter/README.md">CARLA</a><br>每秒一次的 GNSS（Global Navigation Satellite System，全球导航卫星系统）<br>误差 1.42 m</td>
+<td width="50%" align="center"><img src="gallery/results/eskf.gif" width="100%"><br><b><a href="04_estimation/04_eskf/README.zh.md">ESKF</a></b> · <a href="08_carla/04_estimation/04_eskf/README.md">CARLA</a><br>相同的 GNSS + IMU（Inertial Measurement Unit，惯性测量单元）<br>误差 1.05 m</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/ekf.gif" width="100%"><br><b><a href="04_estimation/02_ekf_ukf/README.zh.md">EKF</a></b> · <a href="08_carla/04_estimation/02_ekf_ukf/README.md">CARLA</a><br>到路标的距离和方位，起点约有 5 m 误差<br>误差 0.11 m</td>
+<td width="50%" align="center"><img src="gallery/results/ukf.gif" width="100%"><br><b><a href="04_estimation/02_ekf_ukf/README.zh.md">UKF</a></b> · <a href="08_carla/04_estimation/02_ekf_ukf/README.md">CARLA</a><br>到路标的距离和方位，起点约有 5 m 误差<br>误差 0.11 m</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="gallery/results/particle.gif" width="100%"><br><b><a href="04_estimation/03_particle_filter/README.zh.md">Particle Filter</a></b> · <a href="08_carla/04_estimation/03_particle_filter/README.md">CARLA</a><br>只有到路标的距离，起点未知<br>误差 0.56 m · 20 次中找到 13 次</td>
+</tr>
+</table>
+
+### 在 CARLA 的城市中
+
+用物理引擎中的车辆和城市道路重新检验同样的方法。完整列表和发现见[第 08 章](08_carla/README.md)（韩文）。
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="08_carla/02_control/06_comparison/results/carla.gif" width="100%"><br><a href="08_carla/02_control/06_comparison/README.md">弯道：第 02 章的 PID 与告知侧偏角后的 PID</a></td>
+<td width="50%" align="center"><img src="08_carla/03_planning/02_hybrid_astar/results/carla.gif" width="100%"><br><a href="08_carla/03_planning/02_hybrid_astar/README.md">用 Hybrid A&#42; 规划的倒车入库</a></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="08_carla/02_control/07_safety_filter/results/carla.gif" width="100%"><br><a href="08_carla/02_control/07_safety_filter/README.md">安全滤波器：以 20 m/s 行驶时在卡车前停下</a></td>
+<td width="50%" align="center"><img src="08_carla/04_estimation/03_particle_filter/results/carla.gif" width="100%"><br><a href="08_carla/04_estimation/03_particle_filter/README.md">Particle Filter：不知道自己在城市的哪里就出发</a></td>
+</tr>
+</table>
+
+### 其他主题
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="01_vehicle_models/02_dynamic_bicycle/results/animation.gif" width="100%"><br><b><a href="01_vehicle_models/02_dynamic_bicycle/README.zh.md">Dynamic Bicycle Model</a></b><br>轮胎打滑时，车辆的转弯半径大于运动学模型</td>
+<td width="50%" align="center"><img src="02_control/07_safety_filter/results/animation.gif" width="100%"><br><b><a href="02_control/07_safety_filter/README.zh.md">CBF / RSS</a></b><br>只有知道制动距离的滤波器能在墙前停下</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="03_planning/07_speed_planning/results/animation.gif" width="100%"><br><b><a href="03_planning/07_speed_planning/README.zh.md">ST Graph</a></b><br>等待行人，然后跟在插入车辆后面</td>
+<td width="50%" align="center"><img src="06_prediction/01_imm/results/animation.gif" width="100%"><br><b><a href="06_prediction/01_imm/README.zh.md">IMM</a></b><br>察觉对方车辆转弯并预测 2 秒之后</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="06_prediction/02_idm_mobil/results/animation.gif" width="100%"><br><b><a href="06_prediction/02_idm_mobil/README.zh.md">IDM / MOBIL</a></b><br>驾驶员的灵敏程度会制造或消除拥堵</td>
+<td width="50%" align="center"><img src="07_integration/01_full_stack/results/animation.gif" width="100%"><br><b><a href="07_integration/01_full_stack/README.zh.md">Full stack</a></b><br>从估计到转向的完整闭环</td>
+</tr>
+</table>
+
+<!-- gallery:end -->
 
 ![学习路线](assets/figures/learning_roadmap.svg)
 
@@ -33,6 +147,8 @@
 | `05_learning/` | 基于强化学习的驾驶控制 |
 | `06_prediction/` | 周围车辆的跟踪与预测 |
 | `07_integration/` | 估计、预测、规划与控制的全栈集成 |
+| `08_carla/` | 在 CARLA（Car Learning to Act，自动驾驶模拟器）中重新检验同样的问题 |
+| `gallery/` | 生成本页动画和数字的代码 |
 | `adlab/` | 公共车辆模型、测试场景与评估指标 |
 | `docs/` | 浏览器端交互式可视化工具 |
 
@@ -77,6 +193,8 @@
   - [x] [IDM 与 MOBIL](06_prediction/02_idm_mobil/README.zh.md)：Intelligent Driver Model（智能驾驶员模型）/ Minimizing Overall Braking Induced by Lane changes（最小化换道引起的整体制动）
 - **07 Integration（系统集成）**
   - [x] [全栈集成驾驶](07_integration/01_full_stack/README.zh.md)：逐个去掉模块，测量估计误差最终流向何处
+- **08 CARLA**
+  - [x] [在 CARLA 中重新检验全部 26 个主题](08_carla/README.md)：换成物理引擎中的车辆和城市道路后，哪些结论不变，哪些改变以及原因（韩文）
 
 ## 公共车辆模型
 

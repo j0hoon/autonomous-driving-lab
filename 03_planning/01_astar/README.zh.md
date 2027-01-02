@@ -13,11 +13,13 @@
 >
 > **名称由来**：A\* = A-star。星号表示最优性
 >
-> **缩写**：RRT（Rapidly-exploring Random Tree，快速扩展随机树）
+> **缩写**：RRT（Rapidly-exploring Random Tree，快速扩展随机树） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **前置阅读**：无 · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/01_astar/run.py`
 >
 > **在线体验**：[在浏览器中调参的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/astar/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/03_planning/01_astar/README.md)
 
 ![A\* 搜索](../../assets/figures/astar_search.svg)
 

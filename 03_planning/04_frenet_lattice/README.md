@@ -13,9 +13,13 @@
 >
 > **이름 풀이**: Frenet = 곡선을 따라 움직이는 좌표계를 만든 수학자 Jean Frédéric Frenet의 이름 · Lattice = 격자. 규칙적으로 늘어놓은 궤적 후보를 뜻한다
 >
+> **줄임말**: CARLA(Car Learning to Act, 자율주행 시뮬레이터)
+>
 > **먼저 읽기**: [Frenet 좌표계](../../00_foundations/01_frenet/README.md) · **실행**: 저장소 루트에서 `pip install -e .` 후 `python 03_planning/04_frenet_lattice/run.py`
 >
 > **직접 해 보기**: [브라우저에서 값을 바꿔 보는 뷰어](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/)
+>
+> **CARLA 실험**: [같은 실험을 CARLA의 도시와 차로](../../08_carla/03_planning/04_frenet_lattice/README.md)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

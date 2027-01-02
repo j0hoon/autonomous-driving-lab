@@ -13,11 +13,13 @@
 >
 > **全称**：PID = Proportional-Integral-Derivative，比例-积分-微分
 >
-> **缩写**：LQR（Linear Quadratic Regulator，线性二次调节器）
+> **缩写**：LQR（Linear Quadratic Regulator，线性二次调节器） · CARLA（Car Learning to Act，自动驾驶模拟器）
 >
 > **先修阅读**：[Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/01_pid/run.py`
 >
 > **在线试玩**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/pid/?lang=zh)
+>
+> **CARLA 实验**：[在 CARLA 的城市和车辆上重做同样的实验（韩语）](../../08_carla/02_control/01_pid/README.md)
 
 ![PID 横向控制](../../assets/figures/pid_lateral.svg)
 

@@ -9,12 +9,12 @@ from adlab.simulation import CONTROL_DT, PHYSICS_DT, Log
 from adlab.vehicle import State, VehicleParams, wrap_angle
 
 GRAVITY = 9.81
-PEDAL_MAP = pathlib.Path(__file__).parent / "01_vehicle_measurement" / "results" / "pedal_map.csv"
+PEDAL_MAP = pathlib.Path(__file__).parent / "00_vehicle_measurement" / "results" / "pedal_map.csv"
 
 
 @dataclass(frozen=True)
 class TwinParams:
-    """Tesla Model 3 of CARLA 0.9.16; 01_vehicle_measurement/run.py measures every value."""
+    """Tesla Model 3 of CARLA 0.9.16; 00_vehicle_measurement/run.py measures every value."""
 
     wheelbase: float = 3.005
     rear: float = 1.69           # rear axle to centre of mass
@@ -55,7 +55,8 @@ class Twin:
     def tick(self, accel, steer_cmd):
         p, dt = self.params, PHYSICS_DT
         steer_cmd = np.clip(steer_cmd, -p.max_steer, p.max_steer)
-        # CARLA moves the wheels once per control period and holds them.
+        # A simplification: CARLA turns the wheels gradually within the period. It matters only for large, fast
+        # steering; 01_vehicle_models/01_kinematic_bicycle/ramped.py has the version that does the same.
         change, returning = steer_cmd - self.wheel, (steer_cmd - self.wheel) * self.wheel < 0.0
         limit = p.max_steer_rate * CONTROL_DT * (2.0 if returning else 1.0)
         self.wheel += np.clip(change, -limit, limit)

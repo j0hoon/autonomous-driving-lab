@@ -17,7 +17,7 @@ def prose(text):
     text = text.split("\n## 참고")[0].replace("\\*", "*")
     for pattern in (r"```.*?```", r"`[^`\n]*`", r"\$\$.*?\$\$", r"\$[^$\n]*\$", r"(?<=\])\([^)]*\)", r"\*\*먼저 읽기\*\*.*"):
         text = re.sub(pattern, " ", text, flags=re.S if "`" in pattern[:3] or "$$" in pattern.replace("\\", "") else 0)
-    return text
+    return re.sub(r"</?[a-z][^>]*>", " ", text)  # HTML tags, with the file names inside them
 
 
 def used(text):
@@ -27,7 +27,7 @@ def used(text):
 
 def main():
     bad = []
-    for path in sorted(ROOT.glob("0*/*/README.md")) + [ROOT / "README.md"]:
+    for path in sorted(ROOT.glob("0[0-7]*/*/README.md")) + sorted(ROOT.glob("08_carla/**/README.md")) + [ROOT / "README.md"]:
         text = prose(path.read_text(encoding="utf-8"))
         for word in used(text):
             if word not in NAMES:
