@@ -1,5 +1,7 @@
 "use strict";
 
+const _ = I18N.t;
+
 const { COLOR, deg } = UI;
 const P = ADLab.PARAMS;
 const COLORS = { PID: COLOR.purple, "Pure Pursuit": COLOR.blue, Stanley: COLOR.orange, LQR: COLOR.green, MPC: COLOR.red };
@@ -17,17 +19,17 @@ const shown = (v) => METHODS.filter((name) => v.s.only === "all" || v.s.only ===
 const each = (key, name, f = (x) => x) => (v) => shown(v).map((n) => ({ x: v.d.logs[n].map((r) => r.t), y: v.d.logs[n].map((r) => f(r[key])), color: COLORS[n], name: n }));
 
 UI.page({
-  title: "제어기 비교: 좋은 제어기는 튜닝이 정하는가?",
+  title: _("제어기 비교: 좋은 제어기는 튜닝이 정하는가?"),
   doc: "02_control/06_comparison",
-  lead: "다섯 제어기를 같은 차, 같은 도로, 같은 방법으로 튜닝해 달리게 한다. 처음 횡오차를 키우면 순위가 뒤집힌다.",
+  lead: _("다섯 제어기를 같은 차, 같은 도로, 같은 방법으로 튜닝해 달리게 한다. 처음 횡오차를 키우면 순위가 뒤집힌다."),
   state: { path: "s_curve", tuning: "nominal", only: "all", speed: 10, offset: 0 },
   slow: true,
   time: { step: Tracking.DT },
   onChoice: (s, key) => { if (key === "path" && s.path === "straight" && !s.offset) s.offset = 1; },
   choices: [
     Tracking.roadChoice,
-    { key: "tuning", label: "튜닝", options: [["nominal", "오차 없이 출발할 때의 최적"], ["robust", "1 m 벗어난 출발도 함께 고려"]] },
-    { key: "only", label: "보기", keep: true, options: [["all", "모두"], ...METHODS.map((n) => [n, n])] },
+    { key: "tuning", label: _("튜닝"), options: [["nominal", _("오차 없이 출발할 때의 최적")], ["robust", _("1 m 벗어난 출발도 함께 고려")]] },
+    { key: "only", label: _("보기"), keep: true, options: [["all", _("모두")], ...METHODS.map((n) => [n, n])] },
   ],
   sliders: [Tracking.sliders.offset, { ...Tracking.sliders.speed, min: 5, max: 20 }],
   compute(s) {
@@ -36,7 +38,7 @@ UI.page({
     return { road, logs, end: Math.max(...METHODS.map((n) => logs[n][logs[n].length - 1].t)), metrics: Object.fromEntries(METHODS.map((n) => [n, ADLab.metrics(logs[n])])) };
   },
   scene: {
-    height: 320, aria: "같은 도로를 달리는 다섯 대의 차", keys: [["dash", "gray", "기준 경로"], ...METHODS.map((n) => ["line", COLORS[n], n])],
+    height: 320, aria: _("같은 도로를 달리는 다섯 대의 차"), keys: [["dash", "gray", _("기준 경로")], ...METHODS.map((n) => ["line", COLORS[n], n])],
     draw(c, v) {
       const cars = Object.fromEntries(METHODS.map((n) => [n, Tracking.poseAt(v.d.logs[n], v.t)]));
       const names = shown(v);
@@ -54,16 +56,16 @@ UI.page({
   stats: METHODS.map((n) => ({ label: n, value: (v) => {
     const r = v.d.metrics[n];
     const lost = v.d.logs[n].slice(-20).some((row) => Math.abs(row.lateral) > 1);
-    return [lost ? "✕ 이탈" : `${r.lateralRms.toFixed(4)} m`, `횡오차 RMS${lost ? ` ${r.lateralRms.toFixed(1)} m` : ""}, 조향 속도 ${deg(r.steerRateRms).toFixed(1)} °/s`, lost ? "red" : undefined];
+    return [lost ? _("✕ 이탈") : `${r.lateralRms.toFixed(4)} m`, _("횡오차 RMS{0}, 조향 속도 {1} °/s", lost ? ` ${r.lateralRms.toFixed(1)} m` : "", deg(r.steerRateRms).toFixed(1)), lost ? "red" : undefined];
   } })),
   plots: [
-    UI.timePlot({ title: "횡오차", yLabel: "횡오차 [m]", keys: METHODS.map((n) => ["line", COLORS[n], n]), series: each("lateral"),
+    UI.timePlot({ title: _("횡오차"), yLabel: _("횡오차 [m]"), keys: METHODS.map((n) => ["line", COLORS[n], n]), series: each("lateral"),
       range: (v) => { const top = UI.clip(Math.max(...shown(v).map((n) => v.d.metrics[n].lateralMax)) * 1.1, 0.01, 6); return [-top, top]; } }),
-    UI.timePlot({ title: "조향각", yLabel: "조향각 [°]", digits: 1, keys: METHODS.map((n) => ["line", COLORS[n], n]), series: each("steer", "", deg) }),
+    UI.timePlot({ title: _("조향각"), yLabel: _("조향각 [°]"), digits: 1, keys: METHODS.map((n) => ["line", COLORS[n], n]), series: each("steer", "", deg) }),
   ],
   tries: [
-    { text: "오차 없이 출발하면 누가 이기는가?", set: {}, answer: "LQR과 MPC의 횡오차가 나머지의 수십 분의 1이다. 곡률을 미리 반영하기 때문이다. 이 결과만 보면 LQR을 고르게 된다." },
-    { text: "1 m만 벗어나서 출발하면?", set: { offset: 1 }, answer: "방금 1등이던 LQR과 PID가 도로를 벗어난다. 작은 오차에 맞춰 이득을 크게 잡아 조향 속도 제한에 걸린 것이다. 제한을 아는 MPC와, 이득이 낮은 Stanley와 Pure Pursuit는 살아남는다." },
-    { text: "튜닝할 때 1 m 오차를 함께 고려하면?", set: { offset: 1, tuning: "robust" }, answer: "다섯 제어기가 모두 돌아온다. 알고리즘보다 '무엇을 가정하고 튜닝했는가'가 결과를 더 크게 바꾼다는 뜻이다." },
+    { text: _("오차 없이 출발하면 누가 이기는가?"), set: {}, answer: _("LQR과 MPC의 횡오차가 나머지의 수십 분의 1이다. 곡률을 미리 반영하기 때문이다. 이 결과만 보면 LQR을 고르게 된다.") },
+    { text: _("1 m만 벗어나서 출발하면?"), set: { offset: 1 }, answer: _("방금 1등이던 LQR과 PID가 도로를 벗어난다. 작은 오차에 맞춰 이득을 크게 잡아 조향 속도 제한에 걸린 것이다. 제한을 아는 MPC와, 이득이 낮은 Stanley와 Pure Pursuit는 살아남는다.") },
+    { text: _("튜닝할 때 1 m 오차를 함께 고려하면?"), set: { offset: 1, tuning: "robust" }, answer: _("다섯 제어기가 모두 돌아온다. 알고리즘보다 '무엇을 가정하고 튜닝했는가'가 결과를 더 크게 바꾼다는 뜻이다.") },
   ],
 });

@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[Kalman Filter（卡尔曼滤波）](../../04_estimation/01_kalman_filter/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 06_prediction/01_imm/run.py`
 >
-> **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/imm/)
+> **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/imm/?lang=zh)
 
 ![IMM 的一步流程](../../assets/figures/imm_cycle.svg)
 

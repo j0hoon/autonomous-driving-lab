@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[EKF 与 UKF](../02_ekf_ukf/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 04_estimation/03_particle_filter/run.py`（约 1 分钟）
 >
-> **动手试试**：[在浏览器中交互调参的查看器](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/)
+> **动手试试**：[在浏览器中交互调参的查看器](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/?lang=zh)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

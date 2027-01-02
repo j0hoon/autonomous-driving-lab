@@ -15,7 +15,7 @@
 >
 > **前提知識**: [最小二乗法と QP](../../00_foundations/02_least_squares_qp/README.ja.md)、[Frenet Lattice プランナー](../04_frenet_lattice/README.ja.md) · **実行**: リポジトリルートで `pip install -e .` の後、`python 03_planning/05_path_optimization/run.py`
 >
-> **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/)
+> **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/?lang=ja)
 
 ![コリドーと経路](../../assets/figures/path_corridor.svg)
 

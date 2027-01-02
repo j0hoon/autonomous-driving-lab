@@ -17,7 +17,7 @@
 >
 > **前提知識**：[Pure Pursuit](../02_pure_pursuit/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` のあと `python 02_control/03_stanley/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/stanley/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/stanley/?lang=ja)
 
 ![Stanley の幾何学](../../assets/figures/stanley_geometry.svg)
 

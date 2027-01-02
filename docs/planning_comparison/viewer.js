@@ -1,5 +1,7 @@
 "use strict";
 
+const _ = I18N.t;
+
 const { COLOR } = UI;
 const P = ADLab.PARAMS;
 const MAX_CURVATURE = 1 / Planning.RADIUS;
@@ -46,20 +48,20 @@ function planned(place) {
 }
 
 UI.page({
-  title: "플래너 비교: 짧은 길이 좋은 길인가?",
+  title: _("플래너 비교: 짧은 길이 좋은 길인가?"),
   doc: "03_planning/06_comparison",
-  lead: "플래너가 그린 선(점선)을 실제 차가 따라가면(실선) 어떻게 되는가? 짧아도 꺾인 길은 차가 따라가지 못하고, 벗어난 만큼 벽에 가까워진다.",
+  lead: _("플래너가 그린 선(점선)을 실제 차가 따라가면(실선) 어떻게 되는가? 짧아도 꺾인 길은 차가 따라가지 못하고, 벗어난 만큼 벽에 가까워진다."),
   state: { place: "space", controller: "pp", lookahead: 3, speed: 3 },
   slow: true,
   time: { step: Tracking.DT, speed: (v) => (v.s.place === "space" ? 3 : 1) },
   choices: [
-    { key: "place", label: "장소", options: [["space", "두 벽이 있는 공간"], ["road", "장애물이 있는 도로"]] },
-    { key: "controller", label: "따라가는 제어기", options: [["pp", "Pure Pursuit"], ["lqr", "LQR"]] },
+    { key: "place", label: _("장소"), options: [["space", _("두 벽이 있는 공간")], ["road", _("장애물이 있는 도로")]] },
+    { key: "controller", label: _("따라가는 제어기"), options: [["pp", "Pure Pursuit"], ["lqr", "LQR"]] },
   ],
   onChoice: (s, key) => { if (key === "place") Object.assign(s, s.place === "space" ? { speed: 3, lookahead: 3 } : { speed: 10, lookahead: 6 }); },
   sliders: [
-    { key: "speed", label: "속도", min: 2, max: 12, step: 0.5, unit: "m/s", reset: true },
-    { key: "lookahead", label: "전방 주시 거리", min: 1, max: 12, step: 0.5, unit: "m", hidden: (s) => s.controller !== "pp", reset: true },
+    { key: "speed", label: _("속도"), min: 2, max: 12, step: 0.5, unit: "m/s", reset: true },
+    { key: "lookahead", label: _("전방 주시 거리"), min: 1, max: 12, step: 0.5, unit: "m", hidden: (s) => s.controller !== "pp", reset: true },
   ],
   compute(s) {
     const clearance = s.place === "space" ? (r) => Planning.carClearance(world, r.x, r.y, r.yaw) : (r) => Planning.roadClearance(road, r.x, r.y, r.yaw);
@@ -72,8 +74,8 @@ UI.page({
     return { runs, end: Math.max(...runs.map((r) => r.log[r.log.length - 1].t)) };
   },
   scene: {
-    height: 420, ratio: 0.7, aria: "플래너마다 다른 경로와 그 경로를 따라간 차",
-    keys: [["line", "red", "A*"], ["line", "orange", "RRT* / Lattice"], ["line", "blue", "Hybrid A* / QP"], ["dash", "gray", "점선은 계획, 실선은 실제로 달린 길"]],
+    height: 420, ratio: 0.7, aria: _("플래너마다 다른 경로와 그 경로를 따라간 차"),
+    keys: [["line", "red", "A*"], ["line", "orange", "RRT* / Lattice"], ["line", "blue", "Hybrid A* / QP"], ["dash", "gray", _("점선은 계획, 실선은 실제로 달린 길")]],
     draw(c, v) {
       let m;
       if (v.s.place === "space") {
@@ -100,16 +102,16 @@ UI.page({
   stats: UI.range(3, (i) => ({ label: (v) => v.d.runs[i]?.name ?? "-", value: (v) => {
     const run = v.d.runs[i];
     if (!run) return ["-", ""];
-    return [run.clearance < 0 ? "✕ 충돌" : "✓ 통과", `길이 ${run.length.toFixed(1)} m, 최대 횡오차 ${run.worst.toFixed(2)} m, 최소 여유 ${run.clearance.toFixed(2)} m`, run.clearance < 0 ? "red" : undefined];
+    return [run.clearance < 0 ? _("✕ 충돌") : _("✓ 통과"), _("길이 {0} m, 최대 횡오차 {1} m, 최소 여유 {2} m", run.length.toFixed(1), run.worst.toFixed(2), run.clearance.toFixed(2)), run.clearance < 0 ? "red" : undefined];
   } })),
   plots: [
-    UI.timePlot({ title: "횡오차", yLabel: "계획에서 벗어난 거리 [m]", digits: 2, keys: [], series: (v) => v.d.runs.map((r) => ({ x: r.log.map((q) => q.t), y: r.log.map((q) => q.lateral), color: r.color, name: r.name })) }),
+    UI.timePlot({ title: _("횡오차"), yLabel: _("계획에서 벗어난 거리 [m]"), digits: 2, keys: [], series: (v) => v.d.runs.map((r) => ({ x: r.log.map((q) => q.t), y: r.log.map((q) => q.lateral), color: r.color, name: r.name })) }),
     {
-      title: "계획한 경로의 곡률", keys: [["dash", "gray", "차가 돌 수 있는 한계 (±0.214)"]], note: "한계를 넘는 뾰족한 봉우리에서는 어떤 제어기도 경로를 그대로 따라갈 수 없다.",
+      title: _("계획한 경로의 곡률"), keys: [["dash", "gray", _("차가 돌 수 있는 한계 (±0.214)")]], note: _("한계를 넘는 뾰족한 봉우리에서는 어떤 제어기도 경로를 그대로 따라갈 수 없다."),
       draw(c, v) {
         const end = Math.max(...v.d.runs.map((r) => r.path.s[r.path.s.length - 1]));
         const size = v.s.place === "space" ? 1 : 0.25;
-        const m = c.axes({ x: [0, end], y: [-size, size], xLabel: "경로를 따라 잰 거리 [m]", yLabel: "곡률 [1/m]" });
+        const m = c.axes({ x: [0, end], y: [-size, size], xLabel: _("경로를 따라 잰 거리 [m]"), yLabel: _("곡률 [1/m]") });
         m.inside(() => {
           for (const y of [-MAX_CURVATURE, MAX_CURVATURE]) m.line([[0, y], [end, y]], COLOR.gray, 1.5, [6, 5]);
           for (const r of v.d.runs) m.line(r.curvature.map((k, i) => [r.path.s[i], k]), r.color, 1.5);
@@ -119,9 +121,9 @@ UI.page({
     },
   ],
   tries: [
-    { text: "A*의 경로를 그대로 따라가면?", set: {}, answer: "꺾이는 곳에서 최대 1.9 m를 벗어나 차체가 벽에 닿는다(여유가 0보다 작다). A*는 벽을 2 m 부풀려 계획했는데도 그렇다. Hybrid A*는 처음부터 차가 돌 수 있는 커브만 쓰므로 0.3 m 안에서 따라간다." },
-    { text: "제어기를 LQR로 바꾸면 나아지는가?", set: { controller: "lqr" }, answer: "오히려 나빠진다. LQR은 경로의 곡률을 그대로 피드포워드로 쓰는데, 꺾인 곳의 곡률은 아주 크고 짧다. 제어기가 좋아도 경로가 나쁘면 소용없다." },
-    { text: "도로에서는 어떤가?", set: { place: "road", speed: 10, lookahead: 6 }, answer: "Lattice와 QP 모두 곡률이 한계보다 훨씬 작은 경로를 만들어 10 m/s에서도 잘 따라간다. 도로라는 기준선이 있으면 처음부터 매끄러운 모양만 고를 수 있다." },
+    { text: _("A*의 경로를 그대로 따라가면?"), set: {}, answer: _("꺾이는 곳에서 최대 1.9 m를 벗어나 차체가 벽에 닿는다(여유가 0보다 작다). A*는 벽을 2 m 부풀려 계획했는데도 그렇다. Hybrid A*는 처음부터 차가 돌 수 있는 커브만 쓰므로 0.3 m 안에서 따라간다.") },
+    { text: _("제어기를 LQR로 바꾸면 나아지는가?"), set: { controller: "lqr" }, answer: _("오히려 나빠진다. LQR은 경로의 곡률을 그대로 피드포워드로 쓰는데, 꺾인 곳의 곡률은 아주 크고 짧다. 제어기가 좋아도 경로가 나쁘면 소용없다.") },
+    { text: _("도로에서는 어떤가?"), set: { place: "road", speed: 10, lookahead: 6 }, answer: _("Lattice와 QP 모두 곡률이 한계보다 훨씬 작은 경로를 만들어 10 m/s에서도 잘 따라간다. 도로라는 기준선이 있으면 처음부터 매끄러운 모양만 고를 수 있다.") },
   ],
-  footnote: "RRT*는 난수가 Python과 달라 문서의 수치와 조금 다르다.",
+  footnote: _("RRT*는 난수가 Python과 달라 문서의 수치와 조금 다르다."),
 });

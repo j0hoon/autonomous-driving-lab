@@ -15,7 +15,7 @@
 >
 > **Prerequisites**: [IMM Tracking and Short-Term Prediction](../01_imm/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 06_prediction/02_idm_mobil/run.py`
 >
-> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/)
+> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=en)
 
 ![What IDM and MOBIL observe](../../assets/figures/idm_mobil.svg)
 

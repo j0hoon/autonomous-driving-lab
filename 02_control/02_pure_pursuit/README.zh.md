@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[运动学自行车模型](../../01_vehicle_models/01_kinematic_bicycle/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/02_pure_pursuit/run.py`
 >
-> **亲自体验**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/)
+> **亲自体验**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/?lang=zh)
 
 ![Pure Pursuit 几何示意](../../assets/figures/pure_pursuit_geometry.svg)
 

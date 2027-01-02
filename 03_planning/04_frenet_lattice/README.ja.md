@@ -15,7 +15,7 @@
 >
 > **先に読む**：[Frenet 座標系](../../00_foundations/01_frenet/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 03_planning/04_frenet_lattice/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/?lang=ja)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

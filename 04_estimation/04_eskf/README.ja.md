@@ -17,7 +17,7 @@
 >
 > **前提知識**：[Kalman Filter](../01_kalman_filter/README.ja.md)、[EKF と UKF](../02_ekf_ukf/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 04_estimation/04_eskf/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/eskf/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/eskf/?lang=ja)
 
 ![ESKF の流れ](../../assets/figures/eskf_loop.svg)
 

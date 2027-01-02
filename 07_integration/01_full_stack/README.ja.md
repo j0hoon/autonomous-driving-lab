@@ -17,7 +17,7 @@
 >
 > **先に読む**：[EKF と UKF](../../04_estimation/02_ekf_ukf/README.ja.md)、[IMM](../../06_prediction/01_imm/README.ja.md)、[ST グラフ速度計画](../../03_planning/07_speed_planning/README.ja.md)、[LQR](../../02_control/04_lqr/README.ja.md)、[セーフティフィルタ](../../02_control/07_safety_filter/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 07_integration/01_full_stack/run.py`（32 コアで約 4 分）
 >
-> **自分で試す**：[ブラウザでパラメータを変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/full_stack/)
+> **自分で試す**：[ブラウザでパラメータを変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/full_stack/?lang=ja)
 
 ![1 サイクルで起きること](../../assets/figures/full_stack.svg)
 

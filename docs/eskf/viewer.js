@@ -1,5 +1,7 @@
 "use strict";
 
+const _ = I18N.t;
+
 const { COLOR, rad, deg } = UI;
 const DT = 0.01;
 const EVERY = 10;
@@ -9,19 +11,19 @@ const drives = {};
 const driveOf = (curving, duration) => (drives[`${curving} ${duration}`] ??= Estimation.imuDrive(duration, curving));
 
 UI.page({
-  title: "ESKF: GPS가 끊겨도 어디 있는지 알 수 있는가?",
+  title: _("ESKF: GPS가 끊겨도 어디 있는지 알 수 있는가?"),
   doc: "04_estimation/04_eskf",
-  lead: "ESKF는 IMU로 초당 100번 위치를 이어 계산하고, GPS로는 그 '오차'만 추정해 고친다. GPS를 끊거나 직선으로만 달려 보자.",
+  lead: _("ESKF는 IMU로 초당 100번 위치를 이어 계산하고, GPS로는 그 '오차'만 추정해 고친다. GPS를 끊거나 직선으로만 달려 보자."),
   state: { curving: "yes", outage: 60, gps: 1, bias: 1 },
   slow: true,
   random: true,
   live: true,
   time: { step: 0.1, speed: 5, digits: 1 },
-  choices: [{ key: "curving", label: "주행", options: [["yes", "S자 주행"], ["no", "직선, 일정한 속도"]] }],
+  choices: [{ key: "curving", label: _("주행"), options: [["yes", _("S자 주행")], ["no", _("직선, 일정한 속도")]] }],
   sliders: [
-    { key: "outage", label: "GPS가 끊기는 시각", min: 5, max: 60, step: 5, show: (t) => (t >= 60 ? "끊기지 않음" : `${t} s부터`) },
-    { key: "gps", label: "GPS 잡음", min: 0.2, max: 5, step: 0.2, unit: "m" },
-    { key: "bias", label: "IMU의 처음 편향 (기준의 배수)", min: 0, max: 5, step: 0.5, unit: "배" },
+    { key: "outage", label: _("GPS가 끊기는 시각"), min: 5, max: 60, step: 5, show: (t) => (t >= 60 ? _("끊기지 않음") : _("{0} s부터", t)) },
+    { key: "gps", label: _("GPS 잡음"), min: 0.2, max: 5, step: 0.2, unit: "m" },
+    { key: "bias", label: _("IMU의 처음 편향 (기준의 배수)"), min: 0, max: 5, step: 0.5, unit: _("배") },
   ],
   compute(s, seed) {
     const truth = driveOf(s.curving === "yes" ? 1 : 0, 60);
@@ -58,8 +60,8 @@ UI.page({
   },
   at: (v) => v.d.rows[UI.clip(Math.floor(v.t / 0.1 + 1e-6) - 1, 0, v.d.rows.length - 1)],
   scene: {
-    height: 340, ratio: 0.8, aria: "실제 차와 필터가 추정한 차",
-    keys: [["line", "gray", "실제로 달린 길"], ["line", "blue", "필터의 추정과 2σ"], ["dot", "orange", "GPS"]],
+    height: 340, ratio: 0.8, aria: _("실제 차와 필터가 추정한 차"),
+    keys: [["line", "gray", _("실제로 달린 길")], ["line", "blue", _("필터의 추정과 2σ")], ["dot", "orange", "GPS"]],
     draw(c, v) {
       const r = v.now;
       const reach = Math.max(14, 1.3 * r.distance + 6, 2.6 * Math.sqrt(Math.max(r.cov[0][0], r.cov[1][1])));
@@ -77,25 +79,25 @@ UI.page({
     },
   },
   stats: [
-    { label: "수평 위치 오차", value: (v) => [`${v.now.distance.toFixed(2)} m`, `필터가 믿는 값 ${v.now.own.toFixed(2)} m`] },
-    { label: "방향각 오차", value: (v) => [`${v.now.yawError.toFixed(2)}°`, `필터가 믿는 표준편차 ${v.now.yawStd.toFixed(2)}°`] },
-    { label: "GPS", value: (v) => (v.t > v.s.outage ? [`${(v.t - v.s.outage).toFixed(0)}초째 없음`, "IMU만으로 이어 간다", "red"] : ["수신 중", "1초에 한 번", "green"]) },
+    { label: _("수평 위치 오차"), value: (v) => [`${v.now.distance.toFixed(2)} m`, _("필터가 믿는 값 {0} m", v.now.own.toFixed(2))] },
+    { label: _("방향각 오차"), value: (v) => [`${v.now.yawError.toFixed(2)}°`, _("필터가 믿는 표준편차 {0}°", v.now.yawStd.toFixed(2))] },
+    { label: "GPS", value: (v) => (v.t > v.s.outage ? [_("{0}초째 없음", (v.t - v.s.outage).toFixed(0)), _("IMU만으로 이어 간다"), "red"] : [_("수신 중"), _("1초에 한 번"), "green"]) },
   ],
   plots: [
     UI.timePlot({
-      title: "수평 위치 오차", yLabel: "오차 [m]", digits: 2, keys: [["line", "blue", "실제 오차"], ["dash", "gray", "필터가 믿는 크기"]],
-      series: (v) => [{ x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.own), color: COLOR.gray, dash: [6, 5] }, { x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.distance), color: COLOR.blue, name: "오차 [m]" }],
+      title: _("수평 위치 오차"), yLabel: _("오차 [m]"), digits: 2, keys: [["line", "blue", _("실제 오차")], ["dash", "gray", _("필터가 믿는 크기")]],
+      series: (v) => [{ x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.own), color: COLOR.gray, dash: [6, 5] }, { x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.distance), color: COLOR.blue, name: _("오차 [m]") }],
     }),
     UI.timePlot({
-      title: "방향각 오차", yLabel: "오차 [°]", digits: 2, keys: [["line", "blue", "실제 오차"], ["area", UI.faded(COLOR.blue, 0.15), "필터가 믿는 ±2σ"]],
-      series: (v) => [{ x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.yawError), color: COLOR.blue, name: "오차 [°]" }],
+      title: _("방향각 오차"), yLabel: _("오차 [°]"), digits: 2, keys: [["line", "blue", _("실제 오차")], ["area", UI.faded(COLOR.blue, 0.15), _("필터가 믿는 ±2σ")]],
+      series: (v) => [{ x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.yawError), color: COLOR.blue, name: _("오차 [°]") }],
       bands: (v) => [{ x: v.d.rows.map((r) => r.t), low: v.d.rows.map((r) => -2 * r.yawStd), high: v.d.rows.map((r) => 2 * r.yawStd), color: UI.faded(COLOR.blue, 0.15) }],
       range: (v) => { const top = Math.max(1, ...v.d.rows.map((r) => Math.max(Math.abs(r.yawError), 2 * r.yawStd))) * 1.05; return [-top, top]; },
     }),
   ],
   tries: [
-    { text: "직선을 일정한 속도로만 달리면?", set: { curving: "no" }, answer: "위치는 잘 맞는데 방향각의 띠가 좁아지지 않는다. 가속도가 없으면 차를 조금 돌려 놓아도 위치가 똑같이 변하므로 GPS로는 방향을 알 수 없다. 이런 상태를 '관측 불가능하다'고 한다." },
-    { text: "S자로 달리면?", set: { curving: "yes" }, answer: "좌우로 움직이는 동안 방향각의 띠가 계속 좁아진다. 직선 주행의 띠와 비교해 보자. 옆으로 가속할 때 방향이 틀리면 위치가 엉뚱한 쪽으로 흐르고, GPS가 그것을 알아챈다. 시작할 때 차를 좌우로 움직이는 정렬 절차에는 이런 까닭이 있다." },
-    { text: "30초에 GPS가 끊기면?", set: { outage: 30 }, answer: "처음 몇 초는 거의 문제가 없지만 오차는 시간의 제곱, 세제곱으로 커진다. 기울기가 조금만 틀려도 중력이 옆 방향 가속도로 잘못 들어와 두 번 적분되기 때문이다. 믿는 오차도 함께 커지므로 필터는 정직하다." },
+    { text: _("직선을 일정한 속도로만 달리면?"), set: { curving: "no" }, answer: _("위치는 잘 맞는데 방향각의 띠가 좁아지지 않는다. 가속도가 없으면 차를 조금 돌려 놓아도 위치가 똑같이 변하므로 GPS로는 방향을 알 수 없다. 이런 상태를 '관측 불가능하다'고 한다.") },
+    { text: _("S자로 달리면?"), set: { curving: "yes" }, answer: _("좌우로 움직이는 동안 방향각의 띠가 계속 좁아진다. 직선 주행의 띠와 비교해 보자. 옆으로 가속할 때 방향이 틀리면 위치가 엉뚱한 쪽으로 흐르고, GPS가 그것을 알아챈다. 시작할 때 차를 좌우로 움직이는 정렬 절차에는 이런 까닭이 있다.") },
+    { text: _("30초에 GPS가 끊기면?"), set: { outage: 30 }, answer: _("처음 몇 초는 거의 문제가 없지만 오차는 시간의 제곱, 세제곱으로 커진다. 기울기가 조금만 틀려도 중력이 옆 방향 가속도로 잘못 들어와 두 번 적분되기 때문이다. 믿는 오차도 함께 커지므로 필터는 정직하다.") },
   ],
 });

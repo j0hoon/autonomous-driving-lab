@@ -2,6 +2,7 @@
 "use strict";
 
 const UI = (() => {
+  const T = (str, ...args) => (typeof I18N !== "undefined" ? I18N.t(str, ...args) : str.replace(/\{(\d+)\}/g, (_, i) => args[Number(i)] ?? `{${i}}`));
   const COLOR = { ink: "#111827", muted: "#4b5563", grid: "#e5e7eb", light: "#d1d5db", gray: "#6b7280", blue: "#2563eb",
     orange: "#ea580c", red: "#dc2626", green: "#059669", purple: "#9333ea" };
   const REPO = "https://github.com/j0hoon/autonomous-driving-lab/blob/main";
@@ -130,7 +131,7 @@ const UI = (() => {
     canvas.height = Math.round(height * ratio);
     const ctx = canvas.getContext("2d");
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    ctx.font = '12px "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif';
+    ctx.font = '12px "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", "Malgun Gothic", system-ui, sans-serif';
     const c = { ctx, width, height, pen: makePen(ctx) };
     /** Equal-aspect view that shows at least the given ranges. */
     c.view = ([x0, x1], [y0, y1], pad = 10) => {
@@ -198,13 +199,14 @@ const UI = (() => {
 
   /** Full names of the abbreviations on the page, and of the named methods in its title. */
   function spellOut(title, text) {
+    const dict = typeof I18N !== "undefined" ? I18N.names() : NAMES;
     const at = (key, where) => {
       const hit = where.match(new RegExp(`(?<![A-Za-z])${key.replace("*", "\\*")}(?![A-Za-z])`));
       return hit ? hit.index : -1;
     };
-    const found = Object.keys(NAMES).filter((key) => at(key, /^[A-Z]+[a-z]?[A-Z]+\d?$/.test(key) ? text : title) >= 0);
+    const found = Object.keys(dict).filter((key) => at(key, /^[A-Z]+[a-z]?[A-Z]+\d?$/.test(key) ? text : title) >= 0);
     const shown = found.filter((key) => !found.some((other) => other !== key && other.includes(key) && at(key, title.replace(other, "")) < 0 && !/^[A-Z]+$/.test(key)));
-    return shown.sort((a, b) => at(a, text) - at(b, text)).map((key) => `<span><b>${key}</b> ${NAMES[key]}</span>`).join("");
+    return shown.sort((a, b) => at(a, text) - at(b, text)).map((key) => `<span><b>${key}</b> ${dict[key]}</span>`).join("");
   }
 
   function page(config) {
@@ -274,7 +276,7 @@ const UI = (() => {
 
     const play = (on) => {
       playing = on;
-      playButton.textContent = on ? "멈춤" : "재생";
+      playButton.textContent = on ? T("멈춤") : T("재생");
       if (!on) return;
       if (v.t >= end()) v.t = 0;
       let before = performance.now();
@@ -381,16 +383,16 @@ const UI = (() => {
       return node;
     }));
 
-    const playButton = button("재생", () => play(!playing), { class: "main" });
-    const timeline = make("input", { class: "timeline", type: "range", min: 0, value: 0, "aria-label": "시간" });
+    const playButton = button(T("재생"), () => play(!playing), { class: "main" });
+    const timeline = make("input", { class: "timeline", type: "range", min: 0, value: 0, "aria-label": T("시간") });
     timeline.addEventListener("input", () => seek(Number(timeline.value)));
     const clock = make("span", { class: "clock" });
     const transport = time && make("div", { class: "row", style: "margin-top:10px" }, playButton,
-      button("한 걸음", () => seek((Math.floor(v.t / time.step + 1e-6) + 1) * time.step)), button("처음으로", () => seek(0)), timeline, clock);
+      button(T("한 걸음"), () => seek((Math.floor(v.t / time.step + 1e-6) + 1) * time.step)), button(T("처음으로"), () => seek(0)), timeline, clock);
     const extras = make("div", { class: "row", style: "margin-top:10px" }, ...(config.buttons || []).map(({ label, run }) => button(label, () => {
       run(state, v);
       update({ keepTime: false });
-    })), ...(config.random ? [button("새 잡음으로 다시", () => {
+    })), ...(config.random ? [button(T("새 잡음으로 다시"), () => {
       v.seed += 1;
       update({ keepTime: false });
     })] : []));
@@ -404,29 +406,32 @@ const UI = (() => {
     });
     const equation = config.equation && make("div");
     const tries = (config.tries || []).flatMap(({ text, set, answer }, i) => [
-      make("p", {}, `${i + 1}. ${text} `, button("이 조건으로 시작", () => {
+      make("p", {}, `${i + 1}. ${text} `, button(T("이 조건으로 시작"), () => {
         if (time) play(false);
         Object.assign(state, structuredClone(config.state), set);
         update({ keepTime: false, now: true });
         scene.node.scrollIntoView({ block: "center" });
         if (time) play(true);
       }, { "data-try": i })),
-      make("details", {}, make("summary", {}, "무엇을 볼까"), make("p", { html: answer })),
+      make("details", {}, make("summary", {}, T("무엇을 볼까")), make("p", { html: answer })),
     ]);
 
+    const readme = typeof I18N !== "undefined" ? I18N.readmeName() : "README.md";
+    const homeHref = typeof I18N !== "undefined" ? I18N.link("../index.html") : "../index.html";
     const names = make("p", { class: "note names" });
     const main = make("main", {},
-      make("p", { class: "note", html: `<a href="../index.html">뷰어 목록</a> · ${[config.doc].flat().map((d, i, all) => `<a href="${REPO}/${d}/README.md">수식과 실험 문서${all.length > 1 ? ` ${d.split("_").pop().toUpperCase()}` : ""}</a>`).join(" · ")}` }),
+      ...(typeof I18N !== "undefined" ? [I18N.bar()] : []),
+      make("p", { class: "note", html: `<a href="${homeHref}">${T("뷰어 목록")}</a> · ${[config.doc].flat().map((d, i, all) => `<a href="${REPO}/${d}/${readme}">${T("수식과 실험 문서")}${all.length > 1 ? ` ${d.split("_").pop().toUpperCase()}` : ""}</a>`).join(" · ")}` }),
       make("h1", {}, config.title), make("p", { class: "lead", html: config.lead }), names,
-      make("section", { class: "card", "aria-label": "조작 화면" }, ...choices, scene.node, legend(config.scene.keys), ...(config.scene.note ? [scene.noteNode] : []),
+      make("section", { class: "card", "aria-label": T("조작 화면") }, ...choices, scene.node, legend(config.scene.keys), ...(config.scene.note ? [scene.noteNode] : []),
         ...(transport ? [transport] : []), ...(sliders.length ? [controls] : []), ...(extras.children.length ? [extras] : [])),
       make("div", { class: "stats", "aria-live": config.live ? "off" : "polite" }, ...statNodes.map((nodes, i) =>
         make("div", { class: "stat" }, labelNodes[i], ...nodes))),
       make("div", { class: "grid" }, ...plots),
-      ...(equation ? [make("section", { class: "card" }, make("h2", {}, config.equationTitle || "지금 이 순간의 계산"), equation,
+      ...(equation ? [make("section", { class: "card" }, make("h2", {}, config.equationTitle || T("지금 이 순간의 계산")), equation,
         ...(config.equationNote ? [make("p", { class: "note", html: config.equationNote })] : []))] : []),
-      ...(tries.length ? [make("section", { class: "card" }, make("h2", {}, "해 보기"), ...tries)] : []),
-      make("p", { class: "note", html: `계산은 모두 브라우저에서 한다. Python 코드를 JavaScript로 옮겼고, 결과가 같은지 <a href="${REPO}/tests">자동으로 검사</a>한다. ${config.footnote || ""}` }));
+      ...(tries.length ? [make("section", { class: "card" }, make("h2", {}, T("해 보기")), ...tries)] : []),
+      make("p", { class: "note", html: T('계산은 모두 브라우저에서 한다. Python 코드를 JavaScript로 옮겼고, 결과가 같은지 <a href="{0}/tests">자동으로 검사</a>한다. {1}', REPO, config.footnote || "") }));
     document.body.append(main);
     document.title = `${config.title} | Autonomous Driving Lab`;
 
@@ -442,7 +447,7 @@ const UI = (() => {
    * Plot of values over time that follows the playback, shows values under the pointer and seeks on click.
    * series(v) returns [{ x, y, color, name, dash }]; y may hold NaN.
    */
-  function timePlot({ title, yLabel, xLabel = "시간 [s]", series, keys, range: fixed, log, bands, note, height, digits = 3, marks }) {
+  function timePlot({ title, yLabel, xLabel = T("시간 [s]"), series, keys, range: fixed, log, bands, note, height, digits = 3, marks }) {
     const spec = { title, keys, height, hover: true };
     let drawn = [];
     const indexAt = (x, t) => {
@@ -480,7 +485,7 @@ const UI = (() => {
     };
     spec.note = (v) => {
       const hovering = v.hover && v.hover.plot === spec && v.hover.at;
-      if (!hovering) return note || "그래프를 가리키면 값이 보이고, 누르면 그 시각으로 이동한다.";
+      if (!hovering) return note || T("그래프를 가리키면 값이 보이고, 누르면 그 시각으로 이동한다.");
       const at = clip(v.hover.at[0], 0, v.d.end);
       return `${at.toFixed(2)}: ${drawn.filter((one) => one.name).map(({ x, y, name }) => `${name} ${Number(y[indexAt(x, at)]).toFixed(digits)}`).join(", ")}`;
     };

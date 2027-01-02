@@ -15,7 +15,7 @@
 >
 > **前提知識**：[A\*](../01_astar/README.ja.md) · **実行**：リポジトリのルートで `pip install -e .` を実行後、`python 03_planning/03_rrt_star/run.py`（約 1〜3 分）
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/?lang=ja)
 
 ![RRT\* のつなぎ替え](../../assets/figures/rrt_rewire.svg)
 

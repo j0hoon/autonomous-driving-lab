@@ -17,7 +17,7 @@
 >
 > **前提知識**：[Kalman Filter（カルマンフィルタ）](../../04_estimation/01_kalman_filter/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 06_prediction/01_imm/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/imm/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/imm/?lang=ja)
 
 ![IMM の 1 ステップ](../../assets/figures/imm_cycle.svg)
 

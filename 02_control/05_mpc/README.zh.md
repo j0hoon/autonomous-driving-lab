@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[LQR](../04_lqr/README.zh.md)、[最小二乘与 QP](../../00_foundations/02_least_squares_qp/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/05_mpc/run.py`
 >
-> **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/mpc/)
+> **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/mpc/?lang=zh)
 
 ![MPC 预测时域](../../assets/figures/mpc_horizon.svg)
 

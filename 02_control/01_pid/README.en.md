@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 02_control/01_pid/run.py`
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/pid/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/pid/?lang=en)
 
 ![PID lateral control](../../assets/figures/pid_lateral.svg)
 

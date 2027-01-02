@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [A\*](../01_astar/README.en.md), [Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.en.md) · **Run**: After `pip install -e .` at the repository root, `python 03_planning/02_hybrid_astar/run.py` (~20 s)
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/?lang=en)
 
 ![A\* and Hybrid A\*](../../assets/figures/hybrid_astar.svg)
 

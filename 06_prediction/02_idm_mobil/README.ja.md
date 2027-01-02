@@ -15,7 +15,7 @@
 >
 > **前提知識**：[IMM 追跡と短期予測](../01_imm/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 06_prediction/02_idm_mobil/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=ja)
 
 ![IDM と MOBIL が見ているもの](../../assets/figures/idm_mobil.svg)
 

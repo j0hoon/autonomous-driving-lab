@@ -15,7 +15,7 @@
 >
 > **前置阅读**：[A\*](../01_astar/README.zh.md)、[Hybrid A\*](../02_hybrid_astar/README.zh.md)、[RRT\*](../03_rrt_star/README.zh.md)、[Frenet Lattice](../04_frenet_lattice/README.zh.md)、[基于优化的路径规划](../05_path_optimization/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/06_comparison/run.py`
 >
-> **在线交互**：[在浏览器中调参体验的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/)
+> **在线交互**：[在浏览器中调参体验的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/?lang=zh)
 
 ## 1. 对比内容
 

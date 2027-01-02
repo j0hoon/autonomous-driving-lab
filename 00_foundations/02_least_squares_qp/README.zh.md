@@ -17,7 +17,7 @@
 >
 > **前置阅读**：无 · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 00_foundations/02_least_squares_qp/run.py`
 >
-> **动手试试**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/least_squares_qp/)
+> **动手试试**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/least_squares_qp/?lang=zh)
 
 ![QP 的几何意义](../../assets/figures/qp_geometry.svg)
 

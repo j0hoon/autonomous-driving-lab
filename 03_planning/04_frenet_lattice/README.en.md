@@ -15,7 +15,7 @@
 >
 > **Read first**: [Frenet Coordinates](../../00_foundations/01_frenet/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 03_planning/04_frenet_lattice/run.py`
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/?lang=en)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

@@ -15,7 +15,7 @@
 >
 > **前提知識**：[PID](../01_pid/README.ja.md)、[Pure Pursuit](../02_pure_pursuit/README.ja.md)、[Stanley](../03_stanley/README.ja.md)、[LQR](../04_lqr/README.ja.md)、[MPC](../05_mpc/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 02_control/06_comparison/run.py`（約 1〜2 分）
 >
-> **試してみる**：[ブラウザで値を変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/control_comparison/)
+> **試してみる**：[ブラウザで値を変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/control_comparison/?lang=ja)
 
 ## 1. 何を比較するか
 

@@ -13,7 +13,7 @@
 >
 > **Prerequisites**: [Kinematic Bicycle Model](../01_kinematic_bicycle/README.en.md) · **Run**: `pip install -e .` from the repository root, then `python 01_vehicle_models/02_dynamic_bicycle/run.py`
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/?lang=en)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

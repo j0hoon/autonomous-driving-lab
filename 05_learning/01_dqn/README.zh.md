@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[LQR](../../02_control/04_lqr/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e ".[learning]"` 后运行 `python 05_learning/01_dqn/run.py`（32 核约 1 分钟）
 >
-> **在线体验**：[在浏览器中调整参数的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn)
+> **在线体验**：[在浏览器中调整参数的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn&lang=zh)
 
 ![微小差距与学习误差](../../assets/figures/dqn_gap.svg)
 

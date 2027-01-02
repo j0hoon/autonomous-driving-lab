@@ -15,7 +15,7 @@
 >
 > **Prerequisites**: [A\*](../01_astar/README.en.md) · **Run**: From the repository root, run `pip install -e .` then `python 03_planning/03_rrt_star/run.py` (approx. 1–3 min)
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/rrt_star/?lang=en)
 
 ![RRT\* rewiring](../../assets/figures/rrt_rewire.svg)
 

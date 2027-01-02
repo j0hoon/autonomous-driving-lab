@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [Pure Pursuit](../02_pure_pursuit/README.en.md) · **Run**: from the repo root, `pip install -e .` then `python 02_control/03_stanley/run.py`
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/stanley/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/stanley/?lang=en)
 
 ![Stanley geometry](../../assets/figures/stanley_geometry.svg)
 

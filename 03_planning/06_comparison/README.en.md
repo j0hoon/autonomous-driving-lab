@@ -15,7 +15,7 @@
 >
 > **Prerequisites**: [A\*](../01_astar/README.en.md), [Hybrid A\*](../02_hybrid_astar/README.en.md), [RRT\*](../03_rrt_star/README.en.md), [Frenet Lattice](../04_frenet_lattice/README.en.md), [Optimization-based Path](../05_path_optimization/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 03_planning/06_comparison/run.py`
 >
-> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/)
+> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/?lang=en)
 
 ## 1. What We Compare
 

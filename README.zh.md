@@ -14,7 +14,7 @@
 - **公式推导**：从问题定义到最终公式的完整推导过程
 - **算法实现**：从零编写的核心算法代码
 - **实验结果**：在相同车辆模型与场景下测得的对比结果
-- **动画与交互式可视化**：每个主题配有动态示例，以及可实时调参的 **[交互式视图](https://j0hoon.github.io/autonomous-driving-lab/)**
+- **动画与交互式可视化**：每个主题配有动态示例，以及可实时调参的 **[交互式视图](https://j0hoon.github.io/autonomous-driving-lab/?lang=zh)**
 - **代表论文**：每个主题精选 3 篇论文及推荐理由
 
 > 基础、车辆模型、控制、规划、状态估计、强化学习、跟踪与预测、系统集成章节均已公开。初次阅读建议从 [Kinematic bicycle model（运动学自行车模型）](01_vehicle_models/01_kinematic_bicycle/README.zh.md) 开始，也可以直接查看 [5 种控制器综合对比](02_control/06_comparison/README.zh.md)、[5 种规划器综合对比](03_planning/06_comparison/README.zh.md) 和 [全栈集成](07_integration/01_full_stack/README.zh.md) 的结论。

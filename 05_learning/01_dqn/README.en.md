@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [LQR](../../02_control/04_lqr/README.en.md) · **Run**: `pip install -e ".[learning]"` at the repository root, then `python 05_learning/01_dqn/run.py` (~1 min on 32 cores)
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn&lang=en)
 
 ![Small action gap and learning error](../../assets/figures/dqn_gap.svg)
 

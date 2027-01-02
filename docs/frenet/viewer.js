@@ -1,5 +1,7 @@
 "use strict";
 
+const _ = I18N.t;
+
 const { COLOR } = UI;
 const SPEED = 8;
 const START = 10;
@@ -8,21 +10,21 @@ const exact = (R, [x, y]) => {
   const angle = Math.atan2(x, R - y);
   return [(angle < 0 ? angle + 2 * Math.PI : angle) * R, R - Math.hypot(x, R - y)];
 };
-const METHODS = [["nearest", "최근접점", COLOR.red], ["chord", "현 투영", COLOR.blue], ["newton", "Newton", COLOR.green]];
+const METHODS = [["nearest", _("최근접점"), COLOR.red], ["chord", _("현 투영"), COLOR.blue], ["newton", "Newton", COLOR.green]];
 const sAt = (v) => v.s.start + (SPEED / (1 - v.s.d / v.s.radius)) * v.t;
 
 UI.page({
-  title: "Frenet 좌표: 도로를 따라 재면 무엇이 달라지는가?",
+  title: _("Frenet 좌표: 도로를 따라 재면 무엇이 달라지는가?"),
   doc: "00_foundations/01_frenet",
-  lead: "위치를 (x, y) 대신 '길을 따라 얼마나 갔는가 s'와 '길에서 얼마나 벗어났는가 d'로 나타낸다. 점을 끌어 커브 안쪽으로 옮겨 보자. 같은 속도로 달려도 s는 더 빨리 늘어난다.",
+  lead: _("위치를 (x, y) 대신 '길을 따라 얼마나 갔는가 s'와 '길에서 얼마나 벗어났는가 d'로 나타낸다. 점을 끌어 커브 안쪽으로 옮겨 보자. 같은 속도로 달려도 s는 더 빨리 늘어난다."),
   state: { radius: 30, spacing: 2, start: START, d: 6 },
   time: { step: 0.05 },
   live: true,
   restartOnDrag: true,
   sliders: [
-    { key: "d", label: "횡방향 거리 <i>d</i> (왼쪽이 +)", min: -8, max: 24, step: 0.5, unit: "m", reset: true },
-    { key: "radius", label: "도로의 반지름 <i>R</i>", min: 25, max: 60, step: 1, unit: "m", digits: 0, reset: true },
-    { key: "spacing", label: "경로점 간격 <i>h</i>", min: 0.1, max: 8, step: 0.1, unit: "m" },
+    { key: "d", label: _("횡방향 거리 <i>d</i> (왼쪽이 +)"), min: -8, max: 24, step: 0.5, unit: "m", reset: true },
+    { key: "radius", label: _("도로의 반지름 <i>R</i>"), min: 25, max: 60, step: 1, unit: "m", digits: 0, reset: true },
+    { key: "spacing", label: _("경로점 간격 <i>h</i>"), min: 0.1, max: 8, step: 0.1, unit: "m" },
   ],
   compute(s) {
     const length = s.radius * 2.2;
@@ -38,9 +40,9 @@ UI.page({
     return { position, s: sAt(v), found: Object.fromEntries(METHODS.map(([m]) => [m, Basics.project[m](v.d.path, ...position)])) };
   },
   scene: {
-    height: 380, reach: 1e9, aria: "원호 도로와 그 옆을 나란히 달리는 점",
-    keys: [["dash", "gray", "기준 경로와 경로점"], ["line", "blue", "점이 지나온 길"], ["line", "green", "경로에서 지나간 길이 s"], ["line", "orange", "횡방향 거리 d"], ["dot", "ink", "커브의 중심"]],
-    note: "파란 점을 끌면 시작 위치가 바뀐다. 중심에 다가갈수록 s가 급하게 변하고, 중심에서는 좌표가 정해지지 않는다.",
+    height: 380, reach: 1e9, aria: _("원호 도로와 그 옆을 나란히 달리는 점"),
+    keys: [["dash", "gray", _("기준 경로와 경로점")], ["line", "blue", _("점이 지나온 길")], ["line", "green", _("경로에서 지나간 길이 s")], ["line", "orange", _("횡방향 거리 d")], ["dot", "ink", _("커브의 중심")]],
+    note: _("파란 점을 끌면 시작 위치가 바뀐다. 중심에 다가갈수록 s가 급하게 변하고, 중심에서는 좌표가 정해지지 않는다."),
     draw(c, v) {
       const { radius: R, d } = v.s;
       const m = c.view([-8, R + 10], [-10, R * 1.65]);
@@ -64,23 +66,23 @@ UI.page({
     } }],
   },
   stats: [
-    { label: "s가 늘어나는 속도", value: (v) => [`${(SPEED / (1 - v.s.d / v.s.radius)).toFixed(2)} m/s`, `점의 속도는 ${SPEED} m/s`] },
-    ...METHODS.map(([m, name]) => ({ label: `${name}의 s 오차`, value: (v) => {
+    { label: _("s가 늘어나는 속도"), value: (v) => [`${(SPEED / (1 - v.s.d / v.s.radius)).toFixed(2)} m/s`, _("점의 속도는 {0} m/s", SPEED)] },
+    ...METHODS.map(([m, name]) => ({ label: _("{0}의 s 오차", name), value: (v) => {
       const limit = { nearest: v.s.spacing / 2, chord: (Math.abs(v.s.d) * v.s.spacing) / (2 * v.s.radius) }[m];
       const error = Math.abs(v.now.found[m][0] - v.now.s);
-      return [error < 1e-3 ? `${error.toExponential(0)} m` : `${error.toFixed(3)} m`, limit === undefined ? "곡률까지 쓰는 반복 계산" : `간격이 정하는 한계 ${limit.toFixed(3)} m`];
+      return [error < 1e-3 ? `${error.toExponential(0)} m` : `${error.toFixed(3)} m`, limit === undefined ? _("곡률까지 쓰는 반복 계산") : _("간격이 정하는 한계 {0} m", limit.toFixed(3))];
     } })),
   ],
   plots: [
     UI.timePlot({
-      title: "투영 방법에 따른 s의 오차", yLabel: "오차 [m]", digits: 4, keys: METHODS.map(([, n, color]) => ["line", color, n]),
+      title: _("투영 방법에 따른 s의 오차"), yLabel: _("오차 [m]"), digits: 4, keys: METHODS.map(([, n, color]) => ["line", color, n]),
       series: (v) => METHODS.map(([m, name, color]) => ({ x: v.d.t, y: v.d.errors[m], color, name })),
     }),
     {
-      title: "s가 몇 배로 빨라지는가", keys: [["line", "blue", "1 / (1 − κd)"], ["dot", "orange", "지금"]], note: "d가 반지름 R에 가까워지면 배율이 끝없이 커진다. 이 성질 때문에 급한 커브의 안쪽 깊은 곳에서는 Frenet 좌표를 쓰기 어렵다.",
+      title: _("s가 몇 배로 빨라지는가"), keys: [["line", "blue", "1 / (1 − κd)"], ["dot", "orange", _("지금")]], note: _("d가 반지름 R에 가까워지면 배율이 끝없이 커진다. 이 성질 때문에 급한 커브의 안쪽 깊은 곳에서는 Frenet 좌표를 쓰기 어렵다."),
       draw(c, v) {
         const R = v.s.radius;
-        const m = c.axes({ x: [-8, 24], y: [0, 6], xLabel: "횡방향 거리 d [m]", yLabel: "배율" });
+        const m = c.axes({ x: [-8, 24], y: [0, 6], xLabel: _("횡방향 거리 d [m]"), yLabel: _("배율") });
         m.inside(() => {
           m.line(UI.range(161, (i) => -8 + i / 5).filter((d) => d < R - 0.5).map((d) => [d, 1 / (1 - d / R)]), COLOR.blue);
           m.dot([v.s.d, 1 / (1 - v.s.d / R)], 6, COLOR.orange);
@@ -91,11 +93,11 @@ UI.page({
   ],
   equation: ({ s }) => [
     `ds/dt = <i>v</i> cos θ<sub>e</sub> / (1 − κ<i>d</i>) = ${SPEED} / (1 − ${(1 / s.radius).toFixed(4)} × ${s.d.toFixed(1)}) = <b>${(SPEED / (1 - s.d / s.radius)).toFixed(2)}</b> m/s`,
-    `커브 안쪽의 둘레는 바깥보다 짧다: 반지름 ${(s.radius - s.d).toFixed(1)} m 대 ${s.radius.toFixed(0)} m`,
+    _("커브 안쪽의 둘레는 바깥보다 짧다: 반지름 {0} m 대 {1} m", (s.radius - s.d).toFixed(1), s.radius.toFixed(0)),
   ],
   tries: [
-    { text: "커브 안쪽 깊이 들어가면?", set: { radius: 25, d: 20 }, answer: "점은 8 m/s로 움직이는데 s는 40 m/s로 늘어난다. 안쪽 원의 둘레가 5분의 1이기 때문이다. 같은 이유로 위치 오차 1 cm가 s에서는 5 cm가 된다." },
-    { text: "경로점이 드문드문하면?", set: { spacing: 6, d: 6 }, answer: "최근접점은 s가 톱니 모양으로 튀고 최대 오차가 간격의 절반인 3 m다. 현 투영은 선분 안을 채워 오차가 크게 줄지만 선분이 바뀔 때 조금씩 튄다. 곡률을 쓰는 Newton은 거의 정확하다." },
-    { text: "커브 바깥으로 나가면?", set: { d: -8 }, answer: "이번에는 s가 점보다 느리게 늘어난다. 바깥쪽이 더 먼 길이라는 뜻이다. 앞차와의 거리를 s로 잴 때 이 차이를 잊으면 안 된다." },
+    { text: _("커브 안쪽 깊이 들어가면?"), set: { radius: 25, d: 20 }, answer: _("점은 8 m/s로 움직이는데 s는 40 m/s로 늘어난다. 안쪽 원의 둘레가 5분의 1이기 때문이다. 같은 이유로 위치 오차 1 cm가 s에서는 5 cm가 된다.") },
+    { text: _("경로점이 드문드문하면?"), set: { spacing: 6, d: 6 }, answer: _("최근접점은 s가 톱니 모양으로 튀고 최대 오차가 간격의 절반인 3 m다. 현 투영은 선분 안을 채워 오차가 크게 줄지만 선분이 바뀔 때 조금씩 튄다. 곡률을 쓰는 Newton은 거의 정확하다.") },
+    { text: _("커브 바깥으로 나가면?"), set: { d: -8 }, answer: _("이번에는 s가 점보다 느리게 늘어난다. 바깥쪽이 더 먼 길이라는 뜻이다. 앞차와의 거리를 s로 잴 때 이 차이를 잊으면 안 된다.") },
   ],
 });

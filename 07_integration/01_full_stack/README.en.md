@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [EKF and UKF](../../04_estimation/02_ekf_ukf/README.en.md), [IMM](../../06_prediction/01_imm/README.en.md), [ST-Graph Speed Planning](../../03_planning/07_speed_planning/README.en.md), [LQR](../../02_control/04_lqr/README.en.md), [Safety Filter](../../02_control/07_safety_filter/README.en.md) · **Run**: From the repo root, `pip install -e .` then `python 07_integration/01_full_stack/run.py` (~4 min on 32 cores)
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/full_stack/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/full_stack/?lang=en)
 
 ![What happens in one loop](../../assets/figures/full_stack.svg)
 

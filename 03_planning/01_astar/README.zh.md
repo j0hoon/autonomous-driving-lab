@@ -17,7 +17,7 @@
 >
 > **前置阅读**：无 · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/01_astar/run.py`
 >
-> **在线体验**：[在浏览器中调参的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/astar/)
+> **在线体验**：[在浏览器中调参的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/astar/?lang=zh)
 
 ![A\* 搜索](../../assets/figures/astar_search.svg)
 

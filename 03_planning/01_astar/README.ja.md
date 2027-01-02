@@ -17,7 +17,7 @@
 >
 > **先に読む**: なし · **実行**: リポジトリのルートで `pip install -e .` の後、`python 03_planning/01_astar/run.py`
 >
-> **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/astar/)
+> **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/astar/?lang=ja)
 
 ![A\* 探索](../../assets/figures/astar_search.svg)
 

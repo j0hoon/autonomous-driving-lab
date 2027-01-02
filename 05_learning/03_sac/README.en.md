@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [DQN](../01_dqn/README.en.md), [PPO](../02_ppo/README.en.md) · **Run**: From the repository root, run `pip install -e ".[learning]"` then `python 05_learning/03_sac/run.py` (~1 min 30 s on 32 cores)
 >
-> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=sac)
+> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=sac&lang=en)
 
 ![Experience reuse](../../assets/figures/sac_replay.svg)
 

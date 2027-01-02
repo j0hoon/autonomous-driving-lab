@@ -13,7 +13,7 @@
 >
 > **先に読む**: [Kinematic Bicycle Model](../01_kinematic_bicycle/README.ja.md) · **実行**: リポジトリルートで `pip install -e .` を実行後、`python 01_vehicle_models/02_dynamic_bicycle/run.py`
 >
-> **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/)
+> **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/?lang=ja)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

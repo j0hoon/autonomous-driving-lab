@@ -17,7 +17,7 @@
 >
 > **先修阅读**：[Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/01_pid/run.py`
 >
-> **在线试玩**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/pid/)
+> **在线试玩**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/pid/?lang=zh)
 
 ![PID 横向控制](../../assets/figures/pid_lateral.svg)
 

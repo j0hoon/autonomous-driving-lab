@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[MPC](../05_mpc/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/07_safety_filter/run.py`
 >
-> **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/)
+> **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/?lang=zh)
 
 ![安全滤波器结构与安全区域](../../assets/figures/safety_filter.svg)
 

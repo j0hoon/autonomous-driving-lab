@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: None · **Run**: From the repository root, run `pip install -e .` followed by `python 00_foundations/02_least_squares_qp/run.py`
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/least_squares_qp/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/least_squares_qp/?lang=en)
 
 ![Geometry of QP](../../assets/figures/qp_geometry.svg)
 

@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[PID](../01_pid/README.zh.md)、[Frenet 坐标系](../../00_foundations/01_frenet/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/04_lqr/run.py`
 >
-> **在线体验**：[在浏览器中调整参数的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/lqr/)
+> **在线体验**：[在浏览器中调整参数的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/lqr/?lang=zh)
 
 ![LQR 误差状态](../../assets/figures/lqr_error_state.svg)
 

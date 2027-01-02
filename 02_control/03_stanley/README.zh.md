@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[Pure Pursuit](../02_pure_pursuit/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/03_stanley/run.py`
 >
-> **亲自体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/stanley/)
+> **亲自体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/stanley/?lang=zh)
 
 ![Stanley 几何示意图](../../assets/figures/stanley_geometry.svg)
 

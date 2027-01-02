@@ -17,7 +17,7 @@
 >
 > **前置阅读**：无 · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 00_foundations/01_frenet/run.py`
 >
-> **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/frenet/)
+> **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/frenet/?lang=zh)
 
 ![Frenet 坐标系](../../assets/figures/frenet_frame.svg)
 

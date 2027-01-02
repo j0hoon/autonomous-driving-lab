@@ -17,7 +17,7 @@
 >
 > **前提知識**：[EKF と UKF](../02_ekf_ukf/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 04_estimation/03_particle_filter/run.py`（約 1 分）
 >
-> **試してみる**：[ブラウザでパラメータを変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/)
+> **試してみる**：[ブラウザでパラメータを変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/?lang=ja)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

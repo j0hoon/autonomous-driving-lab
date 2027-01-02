@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[Kalman Filter](../01_kalman_filter/README.zh.md)、[Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 04_estimation/02_ekf_ukf/run.py`
 >
-> **动手试试**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/ekf_ukf/)
+> **动手试试**：[在浏览器中调参的交互式查看器](https://j0hoon.github.io/autonomous-driving-lab/ekf_ukf/?lang=zh)
 
 ![非线性变换](../../assets/figures/unscented_transform.svg)
 

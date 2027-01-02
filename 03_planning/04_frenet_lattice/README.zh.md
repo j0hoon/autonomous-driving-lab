@@ -15,7 +15,7 @@
 >
 > **前置阅读**：[Frenet 坐标系](../../00_foundations/01_frenet/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/04_frenet_lattice/run.py`
 >
-> **动手体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/)
+> **动手体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/frenet_lattice/?lang=zh)
 
 ![Frenet lattice](../../assets/figures/frenet_lattice.svg)
 

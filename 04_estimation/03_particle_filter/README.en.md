@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [EKF and UKF](../02_ekf_ukf/README.en.md) · **Run**: `pip install -e .` from the repo root, then `python 04_estimation/03_particle_filter/run.py` (~1 min)
 >
-> **Interactive demo**: [In-browser interactive viewer](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/)
+> **Interactive demo**: [In-browser interactive viewer](https://j0hoon.github.io/autonomous-driving-lab/particle_filter/?lang=en)
 
 ![Particle filter](../../assets/figures/particle_filter.svg)
 

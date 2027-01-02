@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: None · **Run**: `pip install -e .` at the repository root, then `python 03_planning/01_astar/run.py`
 >
-> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/astar/)
+> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/astar/?lang=en)
 
 ![A\* Search](../../assets/figures/astar_search.svg)
 

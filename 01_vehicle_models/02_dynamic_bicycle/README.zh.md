@@ -13,7 +13,7 @@
 >
 > **前置阅读**：[Kinematic Bicycle Model](../01_kinematic_bicycle/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 01_vehicle_models/02_dynamic_bicycle/run.py`
 >
-> **在线体验**：[在浏览器中调参的可视化工具](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/)
+> **在线体验**：[在浏览器中调参的可视化工具](https://j0hoon.github.io/autonomous-driving-lab/dynamic_bicycle/?lang=zh)
 
 ![Dynamic bicycle model](../../assets/figures/dynamic_bicycle.svg)
 

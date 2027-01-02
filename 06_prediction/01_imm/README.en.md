@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [Kalman Filter](../../04_estimation/01_kalman_filter/README.en.md) · **Run**: From the repository root, run `pip install -e .` then `python 06_prediction/01_imm/run.py`
 >
-> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/imm/)
+> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/imm/?lang=en)
 
 ![One step of IMM](../../assets/figures/imm_cycle.svg)
 

@@ -17,7 +17,7 @@
 >
 > **前提知識**：[最適化に基づく経路計画](../05_path_optimization/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 03_planning/07_speed_planning/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/?lang=ja)
 
 ![ST グラフにおける 2 つの選択](../../assets/figures/st_graph.svg)
 

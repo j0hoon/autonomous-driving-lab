@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [PID](../01_pid/README.en.md), [Frenet Frame](../../00_foundations/01_frenet/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 02_control/04_lqr/run.py`
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/lqr/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/lqr/?lang=en)
 
 ![LQR error state](../../assets/figures/lqr_error_state.svg)
 

@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [Least Squares and QP](../../00_foundations/02_least_squares_qp/README.en.md) · **Run**: From the repository root, run `pip install -e .` and then `python 04_estimation/01_kalman_filter/run.py`
 >
-> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/)
+> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/?lang=en)
 
 ![Combining Prediction and Measurement](../../assets/figures/kalman_update.svg)
 

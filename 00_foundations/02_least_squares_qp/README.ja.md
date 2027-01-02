@@ -17,7 +17,7 @@
 >
 > **前提知識**：なし · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 00_foundations/02_least_squares_qp/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/least_squares_qp/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/least_squares_qp/?lang=ja)
 
 ![QP の幾何](../../assets/figures/qp_geometry.svg)
 

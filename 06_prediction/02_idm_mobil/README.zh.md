@@ -15,7 +15,7 @@
 >
 > **前置阅读**：[IMM 跟踪与短期预测](../01_imm/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 06_prediction/02_idm_mobil/run.py`
 >
-> **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/)
+> **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/idm_mobil/?lang=zh)
 
 ![IDM 与 MOBIL 关注的物理量](../../assets/figures/idm_mobil.svg)
 

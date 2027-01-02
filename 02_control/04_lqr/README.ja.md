@@ -17,7 +17,7 @@
 >
 > **前提知識**: [PID](../01_pid/README.ja.md)、[Frenet 座標系](../../00_foundations/01_frenet/README.ja.md) · **実行**: リポジトリルートで `pip install -e .` を実行後、`python 02_control/04_lqr/run.py`
 >
-> **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/lqr/)
+> **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/lqr/?lang=ja)
 
 ![LQR 誤差状態](../../assets/figures/lqr_error_state.svg)
 

@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [Optimization-Based Path Planning](../05_path_optimization/README.en.md) · **Run**: From the repository root, run `pip install -e .` then `python 03_planning/07_speed_planning/run.py`
 >
-> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/)
+> **Try It Yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/?lang=en)
 
 ![Two choices on the ST graph](../../assets/figures/st_graph.svg)
 

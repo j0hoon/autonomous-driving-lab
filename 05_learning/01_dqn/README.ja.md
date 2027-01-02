@@ -17,7 +17,7 @@
 >
 > **前提知識**: [LQR](../../02_control/04_lqr/README.ja.md) · **実行**: リポジトリルートで `pip install -e ".[learning]"` を実行後、`python 05_learning/01_dqn/run.py`（32 コアで約 1 分）
 >
-> **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn)
+> **実際に試す**: [ブラウザでパラメータを変更できるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=dqn&lang=ja)
 
 ![小さな差と学習誤差](../../assets/figures/dqn_gap.svg)
 

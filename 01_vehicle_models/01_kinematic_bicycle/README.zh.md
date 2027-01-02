@@ -15,7 +15,7 @@
 >
 > **前置阅读**：无 · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 01_vehicle_models/01_kinematic_bicycle/run.py`
 >
-> **在线交互**：[在浏览器中调参体验的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/)
+> **在线交互**：[在浏览器中调参体验的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/?lang=zh)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 

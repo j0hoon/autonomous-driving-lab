@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.en.md) · **Run**: `pip install -e .` from the repo root, then `python 02_control/02_pure_pursuit/run.py`
 >
-> **Try It Yourself**: [Interactive Browser Viewer](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/)
+> **Try It Yourself**: [Interactive Browser Viewer](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/?lang=en)
 
 ![Pure Pursuit Geometry](../../assets/figures/pure_pursuit_geometry.svg)
 

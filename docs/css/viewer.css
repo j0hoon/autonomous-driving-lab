@@ -4,7 +4,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.6;
-  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  font-family: "Pretendard", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", "Malgun Gothic", "Microsoft YaHei", "Hiragino Sans", "Apple SD Gothic Neo", system-ui, sans-serif; }
 main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
 h1 { font-size: 1.7rem; margin: 4px 0; }
 h2 { font-size: 1.1rem; margin: 0 0 8px; }
@@ -53,3 +53,7 @@ summary { cursor: pointer; color: var(--blue); }
 .tile b { display: block; color: var(--blue); font-size: 1.05rem; }
 .tile span { color: var(--muted); font-size: .92rem; }
 .tile:hover, .tile:focus-visible { border-color: var(--blue); }
+.lang-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 18px; }
+.lang-btn { border: 0; border-radius: 6px; padding: 5px 14px; font-size: .88rem; font-weight: 600; color: #fff; opacity: .78; transition: opacity .15s, transform .12s; }
+.lang-btn:hover { opacity: 1; background: inherit; transform: translateY(-1px); }
+.lang-btn[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111827; }

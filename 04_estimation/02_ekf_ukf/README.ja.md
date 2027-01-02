@@ -17,7 +17,7 @@
 >
 > **前提知識**：[Kalman Filter](../01_kalman_filter/README.ja.md)、[Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 04_estimation/02_ekf_ukf/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/ekf_ukf/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/ekf_ukf/?lang=ja)
 
 ![非線形変換](../../assets/figures/unscented_transform.svg)
 

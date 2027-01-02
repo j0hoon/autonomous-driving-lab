@@ -14,7 +14,7 @@ A repository for implementing autonomous driving algorithms from scratch, runnin
 - **Derivations**: Step-by-step math from problem formulation to final equations
 - **Implementations**: Core algorithms written from scratch
 - **Experimental Results**: Comparisons measured on the same vehicle model and scenarios
-- **Animations & Viewer**: Animated examples for each topic, plus an interactive **[Viewer](https://j0hoon.github.io/autonomous-driving-lab/)** to tweak parameters
+- **Animations & Viewer**: Animated examples for each topic, plus an interactive **[Viewer](https://j0hoon.github.io/autonomous-driving-lab/?lang=en)** to tweak parameters
 - **Key Papers**: 3 representative papers per topic and why each was chosen
 
 > Foundations, Vehicle Models, Control, Planning, Estimation, Learning, Prediction, and Integration chapters are all available. If you are new here, start with the [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.en.md), or jump straight to the conclusions in the [5-Controller Comparison](02_control/06_comparison/README.en.md), the [5-Planner Comparison](03_planning/06_comparison/README.en.md), and the [full stack](07_integration/01_full_stack/README.en.md).

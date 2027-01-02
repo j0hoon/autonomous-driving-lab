@@ -1,5 +1,7 @@
 "use strict";
 
+const _ = I18N.t;
+
 const { COLOR, deg, rad } = UI;
 const DURATION = 8;
 const DT = 0.02;
@@ -22,16 +24,16 @@ function drive(vx, states, every) {
 }
 
 UI.page({
-  title: "Dynamic Bicycle: 빠르게 달리면 왜 덜 도는가?",
+  title: _("Dynamic Bicycle: 빠르게 달리면 왜 덜 도는가?"),
   doc: "01_vehicle_models/02_dynamic_bicycle",
-  lead: "Kinematic 모델(회색)은 바퀴가 향하는 대로 차가 간다고 믿는다. 실제 타이어는 옆으로 미끄러져야 힘을 낸다. 속도와 조향각을 올려 두 차가 갈라지는 것을 보자.",
+  lead: _("Kinematic 모델(회색)은 바퀴가 향하는 대로 차가 간다고 믿는다. 실제 타이어는 옆으로 미끄러져야 힘을 낸다. 속도와 조향각을 올려 두 차가 갈라지는 것을 보자."),
   state: { speed: 15, steer: 4, friction: 0.9 },
   time: { step: DT },
   live: true,
   sliders: [
-    { key: "speed", label: "속도 <i>v</i>", min: 3, max: 35, step: 1, unit: "m/s", digits: 0 },
-    { key: "steer", label: "조향각 <i>δ</i>", min: 0.5, max: 12, step: 0.5, unit: "°" },
-    { key: "friction", label: "마찰 계수 <i>μ</i>", min: 0.1, max: 1, step: 0.05, digits: 2 },
+    { key: "speed", label: _("속도 <i>v</i>"), min: 3, max: 35, step: 1, unit: "m/s", digits: 0 },
+    { key: "steer", label: _("조향각 <i>δ</i>"), min: 0.5, max: 12, step: 0.5, unit: "°" },
+    { key: "friction", label: _("마찰 계수 <i>μ</i>"), min: 0.1, max: 1, step: 0.05, digits: 2 },
   ],
   compute(s) {
     const car = { ...Basics.CAR, friction: s.friction };
@@ -55,8 +57,8 @@ UI.page({
     return { i, row, slips: [-front, -rear], loads, accel: force / car.mass };
   },
   scene: {
-    height: 380, aria: "같은 조향각으로 도는 두 차", keys: [["line", "gray", "Kinematic 모델"], ["line", "blue", "Dynamic 모델"]],
-    note: "차의 방향과 지나온 길이 어긋난 만큼이 옆미끄러짐이다.",
+    height: 380, aria: _("같은 조향각으로 도는 두 차"), keys: [["line", "gray", _("Kinematic 모델")], ["line", "blue", _("Dynamic 모델")]],
+    note: _("차의 방향과 지나온 길이 어긋난 만큼이 옆미끄러짐이다."),
     draw(c, v) {
       const shown = [...v.d.real.slice(0, v.now.i + 1), ...v.d.ideal.slice(0, v.now.i + 1)];
       const limit = (key, f) => f(...shown.map((p) => p[key]));
@@ -71,32 +73,32 @@ UI.page({
     },
   },
   stats: [
-    { label: "요 각속도", value: (v) => [`${deg(v.now.row.r).toFixed(2)} °/s`, `Kinematic ${deg(v.d.rate).toFixed(2)} °/s`] },
-    { label: "Kinematic의 과대평가", value: (v) => {
+    { label: _("요 각속도"), value: (v) => [`${deg(v.now.row.r).toFixed(2)} °/s`, `Kinematic ${deg(v.d.rate).toFixed(2)} °/s`] },
+    { label: _("Kinematic의 과대평가"), value: (v) => {
       const last = v.d.real[v.d.real.length - 1].r;
-      return [`${(100 * (v.d.rate / last - 1)).toFixed(0)}%`, `${DURATION}초 뒤의 값으로 비교`];
+      return [`${(100 * (v.d.rate / last - 1)).toFixed(0)}%`, _("{0}초 뒤의 값으로 비교", DURATION)];
     } },
-    { label: "횡가속도", value: (v) => {
+    { label: _("횡가속도"), value: (v) => {
       const limit = v.s.friction * G;
-      return [`${v.now.accel.toFixed(2)} m/s²`, `마찰 한계 μg = ${limit.toFixed(2)} m/s²`, v.now.accel > 0.9 * limit ? "red" : undefined];
+      return [`${v.now.accel.toFixed(2)} m/s²`, _("마찰 한계 μg = {0} m/s²", limit.toFixed(2)), v.now.accel > 0.9 * limit ? "red" : undefined];
     } },
-    { label: "작은 조향각에서의 예측", value: (v) => {
+    { label: _("작은 조향각에서의 예측"), value: (v) => {
       const k = Basics.understeer(v.d.car);
-      return [`${deg((v.s.speed * v.d.steer) / (L + k * v.s.speed ** 2)).toFixed(2)} °/s`, `언더스티어 계수 ${k.toFixed(5)} s²/m`];
+      return [`${deg((v.s.speed * v.d.steer) / (L + k * v.s.speed ** 2)).toFixed(2)} °/s`, _("언더스티어 계수 {0} s²/m", k.toFixed(5))];
     } },
   ],
   plots: [
     UI.timePlot({
-      title: "요 각속도", yLabel: "각속도 [°/s]", digits: 2, keys: [["line", "blue", "Dynamic"], ["dash", "gray", "Kinematic"]],
+      title: _("요 각속도"), yLabel: _("각속도 [°/s]"), digits: 2, keys: [["line", "blue", "Dynamic"], ["dash", "gray", "Kinematic"]],
       series: (v) => [{ x: [0, DURATION], y: [deg(v.d.rate), deg(v.d.rate)], color: COLOR.gray, dash: [6, 5] }, { x: v.d.t, y: v.d.real.map((p) => deg(p.r)), color: COLOR.blue, name: "Dynamic [°/s]" }],
       range: (v) => [0, deg(Math.max(v.d.rate, ...v.d.real.map((p) => p.r))) * 1.1],
     }),
     {
-      title: "타이어가 내는 힘", keys: [["line", "blue", "앞 타이어"], ["line", "green", "뒤 타이어"], ["dash", "gray", "선형 타이어 (앞)"]],
-      note: "점이 곡선의 평평한 곳에 닿으면 핸들을 더 꺾어도 힘이 늘지 않는다. 그 높이가 마찰 한계다.",
+      title: _("타이어가 내는 힘"), keys: [["line", "blue", _("앞 타이어")], ["line", "green", _("뒤 타이어")], ["dash", "gray", _("선형 타이어 (앞)")]],
+      note: _("점이 곡선의 평평한 곳에 닿으면 핸들을 더 꺾어도 힘이 늘지 않는다. 그 높이가 마찰 한계다."),
       draw(c, v) {
         const { car } = v.d;
-        const m = c.axes({ x: [0, 15], y: [0, 9], xLabel: "미끄럼각 [°]", yLabel: "옆 방향 힘 [kN]" });
+        const m = c.axes({ x: [0, 15], y: [0, 9], xLabel: _("미끄럼각 [°]"), yLabel: _("옆 방향 힘 [kN]") });
         const force = (slip, axle) => -Basics.tires.magic(-rad(slip), [car.frontStiffness, car.rearStiffness][axle], v.now.loads[axle], car) / -1000;
         m.inside(() => {
           m.line([[0, 0], [15, (car.frontStiffness * rad(15)) / 1000]], COLOR.gray, 1.5, [6, 5]);
@@ -110,8 +112,8 @@ UI.page({
     },
   ],
   tries: [
-    { text: "핸들을 아주 조금만 꺾고 빨리 달리면?", set: { speed: 30, steer: 0.5 }, answer: "Kinematic 모델은 실제보다 87%나 더 돈다고 말한다. 마찰 한계보다 한참 아래인데도 그렇다. 앞뒤 타이어의 강성과 무게 배분 때문에 생기는 언더스티어이고, 속도의 제곱에 비례해 커진다." },
-    { text: "느리게 달리면 Kinematic으로 충분한가?", set: { speed: 5, steer: 3 }, answer: "차이가 약 2%다. 주차나 골목길에서는 Kinematic 모델이면 충분하다는 뜻이다." },
-    { text: "눈길에서 핸들을 꺾으면?", set: { speed: 15, steer: 8, friction: 0.3 }, answer: "횡가속도가 μg(약 2.9 m/s²)에서 멈춘다. 앞 타이어가 힘 곡선의 평평한 곳에 닿아 핸들을 더 꺾어도 거의 돌지 않는다. 선형 타이어 모델은 이 한계를 전혀 모른다." },
+    { text: _("핸들을 아주 조금만 꺾고 빨리 달리면?"), set: { speed: 30, steer: 0.5 }, answer: _("Kinematic 모델은 실제보다 87%나 더 돈다고 말한다. 마찰 한계보다 한참 아래인데도 그렇다. 앞뒤 타이어의 강성과 무게 배분 때문에 생기는 언더스티어이고, 속도의 제곱에 비례해 커진다.") },
+    { text: _("느리게 달리면 Kinematic으로 충분한가?"), set: { speed: 5, steer: 3 }, answer: _("차이가 약 2%다. 주차나 골목길에서는 Kinematic 모델이면 충분하다는 뜻이다.") },
+    { text: _("눈길에서 핸들을 꺾으면?"), set: { speed: 15, steer: 8, friction: 0.3 }, answer: _("횡가속도가 μg(약 2.9 m/s²)에서 멈춘다. 앞 타이어가 힘 곡선의 평평한 곳에 닿아 핸들을 더 꺾어도 거의 돌지 않는다. 선형 타이어 모델은 이 한계를 전혀 모른다.") },
   ],
 });

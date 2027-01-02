@@ -17,7 +17,7 @@
 >
 > **前提知識**：なし · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 00_foundations/01_frenet/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/frenet/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/frenet/?lang=ja)
 
 ![Frenet 座標系](../../assets/figures/frenet_frame.svg)
 

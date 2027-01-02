@@ -15,7 +15,7 @@
 >
 > **Prerequisites**: None · **Run**: `pip install -e .` at the repository root, then `python 01_vehicle_models/01_kinematic_bicycle/run.py`
 >
-> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/)
+> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/?lang=en)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 

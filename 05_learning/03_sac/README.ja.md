@@ -17,7 +17,7 @@
 >
 > **前提知識**：[DQN](../01_dqn/README.ja.md)、[PPO](../02_ppo/README.ja.md) · **実行**：リポジトリルートで `pip install -e ".[learning]"` を実行後、`python 05_learning/03_sac/run.py`（32 コアで約 1 分 30 秒）
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=sac)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=sac&lang=ja)
 
 ![経験の再利用](../../assets/figures/sac_replay.svg)
 

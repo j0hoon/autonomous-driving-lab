@@ -17,7 +17,7 @@
 >
 > **先に読む**: [最小二乗法と QP](../../00_foundations/02_least_squares_qp/README.ja.md) · **実行**: リポジトリのルートで `pip install -e .` の後、`python 04_estimation/01_kalman_filter/run.py`
 >
-> **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/)
+> **試してみる**: [ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/kalman_filter/?lang=ja)
 
 ![予測と観測の結合](../../assets/figures/kalman_update.svg)
 

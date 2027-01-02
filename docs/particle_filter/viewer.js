@@ -1,5 +1,6 @@
 "use strict";
 
+const _ = I18N.t;
 const { COLOR, rad } = UI;
 const DT = 0.5;
 const PAIR = [[15, 20], [45, 20]];
@@ -11,21 +12,21 @@ const DRIVES = {
 };
 
 UI.page({
-  title: "Particle Filter: 처음에 어디 있는지 전혀 모른다면?",
+  title: _("Particle Filter: 처음에 어디 있는지 전혀 모른다면?"),
   doc: "04_estimation/03_particle_filter",
-  lead: "Particle Filter는 '여기일지도 모른다'는 가설 수만 개를 뿌리고, 표지까지의 거리와 맞지 않는 가설을 지워 나간다. 종 모양 하나로는 표현할 수 없는 '둘 중 하나'도 다룰 수 있다.",
+  lead: _("Particle Filter는 '여기일지도 모른다'는 가설 수만 개를 뿌리고, 표지까지의 거리와 맞지 않는 가설을 지워 나간다. 종 모양 하나로는 표현할 수 없는 '둘 중 하나'도 다룰 수 있다."),
   state: { drive: "turning", count: 40000, outliers: 0, robust: "no" },
   random: true,
   live: true,
   slow: true,
   time: { step: DT, speed: 1.5, digits: 1 },
   choices: [
-    { key: "drive", label: "주행", options: [["mirror", "표지 2개, 직진"], ["turning", "표지 2개, 4초 뒤 좌회전"], ["triple", "표지 3개"]] },
-    { key: "robust", label: "이상치 대비", options: [["no", "없음 (정규분포만)"], ["yes", "10%는 틀릴 수 있다고 가정"]] },
+    { key: "drive", label: _("주행"), options: [["mirror", _("표지 2개, 직진")], ["turning", _("표지 2개, 4초 뒤 좌회전")], ["triple", _("표지 3개")]] },
+    { key: "robust", label: _("이상치 대비"), options: [["no", _("없음 (정규분포만)")], ["yes", _("10%는 틀릴 수 있다고 가정")]] },
   ],
   sliders: [
-    { key: "count", label: "입자 수", min: 500, max: 40000, step: 500, digits: 0, reset: true },
-    { key: "outliers", label: "엉뚱한 거리가 섞이는 비율", min: 0, max: 0.3, step: 0.05, show: (x) => `${Math.round(100 * x)}%`, reset: true },
+    { key: "count", label: _("입자 수"), min: 500, max: 40000, step: 500, digits: 0, reset: true },
+    { key: "outliers", label: _("엉뚱한 거리가 섞이는 비율"), min: 0, max: 0.3, step: 0.05, show: (x) => `${Math.round(100 * x)}%`, reset: true },
   ],
   compute(s, seed) {
     const { landmarks, start, turns } = DRIVES[s.drive];
@@ -58,9 +59,9 @@ UI.page({
     return { ...v.d.rows[i], error: v.d.error[i] };
   },
   scene: {
-    height: 420, ratio: 0.7, aria: "지도 위에 뿌린 입자와 실제 차",
-    keys: [["dot", "blue", "입자 (가설)"], ["line", "orange", "실제 차와 지나온 길"], ["line", "green", "필터의 추정 (평균, 십자)"], ["dot", "ink", "표지 (삼각형)"], ["dash", "gray", "잰 거리"]],
-    note: "회색 원은 표지에서 잰 거리다. 원들이 만나는 곳이 차가 있을 수 있는 자리다. 빨간 원은 엉뚱하게 잰 거리다.",
+    height: 420, ratio: 0.7, aria: _("지도 위에 뿌린 입자와 실제 차"),
+    keys: [["dot", "blue", _("입자 (가설)")], ["line", "orange", _("실제 차와 지나온 길")], ["line", "green", _("필터의 추정 (평균, 십자)")], ["dot", "ink", _("표지 (삼각형)")], ["dash", "gray", _("잰 거리")]],
+    note: _("회색 원은 표지에서 잰 거리다. 원들이 만나는 곳이 차가 있을 수 있는 자리다. 빨간 원은 엉뚱하게 잰 거리다."),
     draw(c, v) {
       const m = c.view([0, 60], [0, 40], 4);
       const r = v.now;
@@ -83,19 +84,19 @@ UI.page({
     },
   },
   stats: [
-    { label: "추정의 위치 오차", value: (v) => [`${v.now.error.toFixed(2)} m`, "가중 평균과 실제의 거리", v.now.error > 3 ? "red" : undefined] },
-    { label: "유효 입자 수", value: (v) => [`${Math.round(v.now.effective)}`, `${v.s.count}개 중 실제로 일하는 입자${v.now.resampled ? ", 다시 뽑음" : ""}`] },
-    { label: "위쪽 절반에 있는 가중치", value: (v) => [`${(100 * v.now.mirror).toFixed(0)}%`, v.s.drive === "triple" ? "y가 20 m보다 큰 입자" : "거울상(y > 20 m) 쪽의 가설"] },
+    { label: _("추정의 위치 오차"), value: (v) => [`${v.now.error.toFixed(2)} m`, _("가중 평균과 실제의 거리"), v.now.error > 3 ? "red" : undefined] },
+    { label: _("유효 입자 수"), value: (v) => [`${Math.round(v.now.effective)}`, v.now.resampled ? _("{0}개 중 실제로 일하는 입자, 다시 뽑음", v.s.count) : _("{0}개 중 실제로 일하는 입자", v.s.count)] },
+    { label: _("위쪽 절반에 있는 가중치"), value: (v) => [`${(100 * v.now.mirror).toFixed(0)}%`, v.s.drive === "triple" ? _("y가 20 m보다 큰 입자") : _("거울상(y > 20 m) 쪽의 가설")] },
   ],
   plots: [
-    UI.timePlot({ title: "위치 오차", yLabel: "오차 [m]", digits: 2, keys: [["line", "blue", "추정의 오차"]], series: (v) => [{ x: v.d.rows.map((r) => r.t), y: v.d.error, color: COLOR.blue, name: "오차 [m]" }] }),
-    UI.timePlot({ title: "유효 입자 수", yLabel: "개수 (로그)", log: true, digits: 0, keys: [["line", "green", "유효 입자 수"], ["dash", "gray", "다시 뽑는 기준 (절반)"]], range: (v) => [1, v.s.count * 1.5],
-      series: (v) => [{ x: [0, v.d.end], y: [v.s.count / 2, v.s.count / 2], color: COLOR.gray, dash: [6, 5] }, { x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.effective), color: COLOR.green, name: "유효 입자" }] }),
+    UI.timePlot({ title: _("위치 오차"), yLabel: _("오차 [m]"), digits: 2, keys: [["line", "blue", _("추정의 오차")]], series: (v) => [{ x: v.d.rows.map((r) => r.t), y: v.d.error, color: COLOR.blue, name: _("오차 [m]") }] }),
+    UI.timePlot({ title: _("유효 입자 수"), yLabel: _("개수 (로그)"), log: true, digits: 0, keys: [["line", "green", _("유효 입자 수")], ["dash", "gray", _("다시 뽑는 기준 (절반)")]], range: (v) => [1, v.s.count * 1.5],
+      series: (v) => [{ x: [0, v.d.end], y: [v.s.count / 2, v.s.count / 2], color: COLOR.gray, dash: [6, 5] }, { x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.effective), color: COLOR.green, name: _("유효 입자") }] }),
   ],
   tries: [
-    { text: "표지가 둘뿐인데 직진만 하면?", set: { drive: "mirror", count: 40000 }, answer: "두 표지를 잇는 선의 위와 아래에 입자 무리가 하나씩 생긴다. 거리만으로는 둘을 구별할 수 없다. 두 무리가 함께 있는 동안 추정(초록)은 그 사이, 실제로는 차가 있을 수 없는 곳을 가리킨다. 평균 하나로 답하면 안 되는 경우다. '새 잡음으로 다시'를 누르면 한쪽 무리만 우연히 남기도 한다. 그때 필터는 둘 중 하나를 근거 없이 확신한다." },
-    { text: "4초 뒤에 왼쪽으로 돌면?", set: { drive: "turning", count: 40000 }, answer: "거울상 쪽 입자에게 좌회전은 반대 방향으로 멀어지는 움직임이라 잰 거리와 어긋난다. 그래서 곧 사라진다. 센서를 더하지 않아도 움직임이 정보를 준다. 이제 입자 수를 2000개로 줄여 보자. 회전하기 전에 진짜 무리가 통째로 사라져 틀린 답을 확신하는 일이 잦아진다." },
-    { text: "거리 하나가 가끔 엉뚱하면?", set: { drive: "triple", outliers: 0.2, count: 3000 }, answer: "정규분포만 쓰면 엉뚱한 거리 하나가 맞는 입자를 모두 지워 버릴 수 있다. '10%는 틀릴 수 있다고 가정'을 켜고 비교해 보자. 가능도에 작은 바닥값을 더하는 것만으로 훨씬 잘 버틴다." },
+    { text: _("표지가 둘뿐인데 직진만 하면?"), set: { drive: "mirror", count: 40000 }, answer: _("두 표지를 잇는 선의 위와 아래에 입자 무리가 하나씩 생긴다. 거리만으로는 둘을 구별할 수 없다. 두 무리가 함께 있는 동안 추정(초록)은 그 사이, 실제로는 차가 있을 수 없는 곳을 가리킨다. 평균 하나로 답하면 안 되는 경우다. '새 잡음으로 다시'를 누르면 한쪽 무리만 우연히 남기도 한다. 그때 필터는 둘 중 하나를 근거 없이 확신한다.") },
+    { text: _("4초 뒤에 왼쪽으로 돌면?"), set: { drive: "turning", count: 40000 }, answer: _("거울상 쪽 입자에게 좌회전은 반대 방향으로 멀어지는 움직임이라 잰 거리와 어긋난다. 그래서 곧 사라진다. 센서를 더하지 않아도 움직임이 정보를 준다. 이제 입자 수를 2000개로 줄여 보자. 회전하기 전에 진짜 무리가 통째로 사라져 틀린 답을 확신하는 일이 잦아진다.") },
+    { text: _("거리 하나가 가끔 엉뚱하면?"), set: { drive: "triple", outliers: 0.2, count: 3000 }, answer: _("정규분포만 쓰면 엉뚱한 거리 하나가 맞는 입자를 모두 지워 버릴 수 있다. '10%는 틀릴 수 있다고 가정'을 켜고 비교해 보자. 가능도에 작은 바닥값을 더하는 것만으로 훨씬 잘 버틴다.") },
   ],
-  footnote: "화면에는 입자를 최대 3000개만 고르게 뽑아 그리지만 계산에는 모두 쓴다.",
+  footnote: _("화면에는 입자를 최대 3000개만 고르게 뽑아 그리지만 계산에는 모두 쓴다."),
 });

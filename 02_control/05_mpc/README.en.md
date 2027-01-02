@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [LQR](../04_lqr/README.en.md), [Least Squares and QP](../../00_foundations/02_least_squares_qp/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 02_control/05_mpc/run.py`
 >
-> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/mpc/)
+> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/mpc/?lang=en)
 
 ![MPC prediction horizon](../../assets/figures/mpc_horizon.svg)
 

@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[LQR](../../02_control/04_lqr/README.zh.md)、[MPC](../../02_control/05_mpc/README.zh.md)、[DQN](../01_dqn/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e ".[learning]"` 后运行 `python 05_learning/02_ppo/run.py`（32 核下约 1 分 30 秒）
 >
-> **在线体验**：[在浏览器中调整参数的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=ppo)
+> **在线体验**：[在浏览器中调整参数的交互式演示](https://j0hoon.github.io/autonomous-driving-lab/learning/index.html?algo=ppo&lang=zh)
 
 ![概率比裁剪](../../assets/figures/ppo_clip.svg)
 

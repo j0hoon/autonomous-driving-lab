@@ -17,7 +17,7 @@
 >
 > **前提知識**：[キネマティック自転車モデル](../../01_vehicle_models/01_kinematic_bicycle/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 02_control/02_pure_pursuit/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/pure_pursuit/?lang=ja)
 
 ![Pure Pursuit の幾何学](../../assets/figures/pure_pursuit_geometry.svg)
 

@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[A\*](../01_astar/README.zh.md)、[Kinematic bicycle model](../../01_vehicle_models/01_kinematic_bicycle/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/02_hybrid_astar/run.py`（约 20 秒）
 >
-> **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/)
+> **在线体验**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/hybrid_astar/?lang=zh)
 
 ![A\* 与 Hybrid A\*](../../assets/figures/hybrid_astar.svg)
 

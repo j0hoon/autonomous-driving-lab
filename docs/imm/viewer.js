@@ -1,5 +1,6 @@
 "use strict";
 
+const _ = I18N.t;
 const { COLOR } = UI;
 const DT = 0.1;
 const SPEED = 10;
@@ -24,19 +25,19 @@ const SCENES = {
 };
 
 UI.page({
-  title: "IMM: 저 차는 지금 직진하는가, 도는가?",
+  title: _("IMM: 저 차는 지금 직진하는가, 도는가?"),
   doc: "06_prediction/01_imm",
-  lead: "앞차의 위치만 0.1초마다 흐릿하게 보인다. IMM은 '직진', '좌회전', '우회전' 필터 셋을 함께 돌리고, 측정을 잘 맞히는 쪽의 확률을 높인다. 그 확률로 몇 초 뒤의 위치까지 내다본다.",
+  lead: _("앞차의 위치만 0.1초마다 흐릿하게 보인다. IMM은 '직진', '좌회전', '우회전' 필터 셋을 함께 돌리고, 측정을 잘 맞히는 쪽의 확률을 높인다. 그 확률로 몇 초 뒤의 위치까지 내다본다."),
   state: { scene: "turn", change: -1.7, noise: 0.4, single: 0.3, rate: 0.4 },
   random: true,
   live: true,
   time: { step: DT, speed: 1, digits: 1 },
-  choices: [{ key: "scene", label: "앞차의 움직임", options: [["turn", "직진하다 좌회전"], ["change", "차선 변경"], ["slalom", "좌우로 반복"]] }],
+  choices: [{ key: "scene", label: _("앞차의 움직임"), options: [["turn", _("직진하다 좌회전")], ["change", _("차선 변경")], ["slalom", _("좌우로 반복")]] }],
   sliders: [
-    { key: "change", label: "한 걸음에 모델이 바뀔 확률", min: -5, max: -0.7, step: 0.1, show: (x) => Number((10 ** x).toPrecision(2)).toString() },
-    { key: "noise", label: "측정 잡음", min: 0.1, max: 1.5, step: 0.1, unit: "m" },
-    { key: "rate", label: "모델이 아는 회전 속도", min: 0.1, max: 0.8, step: 0.05, unit: "rad/s", digits: 2 },
-    { key: "single", label: "비교용 직진 필터의 잡음", min: 0.1, max: 6, step: 0.1, unit: "m/s²" },
+    { key: "change", label: _("한 걸음에 모델이 바뀔 확률"), min: -5, max: -0.7, step: 0.1, show: (x) => Number((10 ** x).toPrecision(2)).toString() },
+    { key: "noise", label: _("측정 잡음"), min: 0.1, max: 1.5, step: 0.1, unit: "m" },
+    { key: "rate", label: _("모델이 아는 회전 속도"), min: 0.1, max: 0.8, step: 0.05, unit: "rad/s", digits: 2 },
+    { key: "single", label: _("비교용 직진 필터의 잡음"), min: 0.1, max: 6, step: 0.1, unit: "m/s²" },
   ],
   compute(s, seed) {
     const rng = LA.random(seed);
@@ -62,9 +63,9 @@ UI.page({
   },
   at: (v) => v.d.rows[UI.clip(Math.round(v.t / DT) - 1, 0, v.d.rows.length - 1)],
   scene: {
-    height: 380, ratio: 0.8, aria: "앞차의 실제 경로와 측정, 3초 예측",
-    keys: [["line", "blue", "IMM의 3초 예측"], ["line", "orange", "직진 필터의 3초 예측"], ["dot", "gray", "측정"], ["dash", "light", "실제 경로"]],
-    note: "초록 차가 실제 위치다. 파란 선과 주황 선은 각 필터가 지금 내다본 3초다. 끝의 점이 실제 경로에서 멀수록 예측이 틀린 것이다.",
+    height: 380, ratio: 0.8, aria: _("앞차의 실제 경로와 측정, 3초 예측"),
+    keys: [["line", "blue", _("IMM의 3초 예측")], ["line", "orange", _("직진 필터의 3초 예측")], ["dot", "gray", _("측정")], ["dash", "light", _("실제 경로")]],
+    note: _("초록 차가 실제 위치다. 파란 선과 주황 선은 각 필터가 지금 내다본 3초다. 끝의 점이 실제 경로에서 멀수록 예측이 틀린 것이다."),
     draw(c, v) {
       const r = v.now;
       const m = c.view([r.real.x - 30, r.real.x + 42], [r.real.y - 20, r.real.y + 32]);
@@ -77,31 +78,31 @@ UI.page({
       }
       const goal = v.d.truth[Math.round(r.t / DT) + AHEAD / DT];
       m.cross([goal.x, goal.y], 6, COLOR.ink);
-      m.text("3초 뒤의 실제 위치", [goal.x, goal.y], "center", COLOR.ink, [0, -12]);
+      m.text(_("3초 뒤의 실제 위치"), [goal.x, goal.y], "center", COLOR.ink, [0, -12]);
       m.ruler(10);
       return m;
     },
   },
   stats: [
-    { label: "지금 가장 그럴듯한 움직임", value: (v) => { const k = v.now.weights.indexOf(Math.max(...v.now.weights)); return [["직진", "좌회전", "우회전"][k], `확률 ${(100 * v.now.weights[k]).toFixed(0)}%`]; } },
-    { label: "3초 예측의 오차, IMM", value: (v) => [`${v.now.imm.miss.toFixed(1)} m`, `직진 필터는 ${v.now.single.miss.toFixed(1)} m`, v.now.imm.miss < v.now.single.miss ? "green" : "red"] },
-    { label: "위치 오차 RMS, IMM", value: (v) => [`${v.d.rms.imm.toFixed(2)} m`, "2초 이후의 전체 주행"] },
-    { label: "위치 오차 RMS, 직진 필터", value: (v) => [`${v.d.rms.single.toFixed(2)} m`, "2초 이후의 전체 주행"] },
+    { label: _("지금 가장 그럴듯한 움직임"), value: (v) => { const k = v.now.weights.indexOf(Math.max(...v.now.weights)); return [[_("직진"), _("좌회전"), _("우회전")][k], _("확률 {0}%", (100 * v.now.weights[k]).toFixed(0))]; } },
+    { label: _("3초 예측의 오차, IMM"), value: (v) => [`${v.now.imm.miss.toFixed(1)} m`, _("직진 필터는 {0} m", v.now.single.miss.toFixed(1)), v.now.imm.miss < v.now.single.miss ? "green" : "red"] },
+    { label: _("위치 오차 RMS, IMM"), value: (v) => [`${v.d.rms.imm.toFixed(2)} m`, _("2초 이후의 전체 주행")] },
+    { label: _("위치 오차 RMS, 직진 필터"), value: (v) => [`${v.d.rms.single.toFixed(2)} m`, _("2초 이후의 전체 주행")] },
   ],
   plots: [
     UI.timePlot({
-      title: "각 모델의 확률", yLabel: "확률", digits: 2, range: () => [0, 1.02], keys: [["line", "gray", "직진"], ["line", "blue", "좌회전"], ["line", "green", "우회전"]],
-      series: (v) => [["직진", COLOR.gray], ["좌회전", COLOR.blue], ["우회전", COLOR.green]].map(([name, color], k) => ({ x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.weights[k]), color, name })),
+      title: _("각 모델의 확률"), yLabel: _("확률"), digits: 2, range: () => [0, 1.02], keys: [["line", "gray", _("직진")], ["line", "blue", _("좌회전")], ["line", "green", _("우회전")]],
+      series: (v) => [[_("직진"), COLOR.gray], [_("좌회전"), COLOR.blue], [_("우회전"), COLOR.green]].map(([name, color], k) => ({ x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r.weights[k]), color, name })),
     }),
     UI.timePlot({
-      title: "3초 예측의 오차", yLabel: "오차 [m]", digits: 1, keys: [["line", "blue", "IMM"], ["line", "orange", "직진 필터"]],
-      series: (v) => [["직진 필터", "single", COLOR.orange], ["IMM", "imm", COLOR.blue]].map(([name, key, color]) => ({ x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r[key].miss), color, name })),
+      title: _("3초 예측의 오차"), yLabel: _("오차 [m]"), digits: 1, keys: [["line", "blue", "IMM"], ["line", "orange", _("직진 필터")]],
+      series: (v) => [[_("직진 필터"), "single", COLOR.orange], ["IMM", "imm", COLOR.blue]].map(([name, key, color]) => ({ x: v.d.rows.map((r) => r.t), y: v.d.rows.map((r) => r[key].miss), color, name })),
     }),
   ],
   tries: [
-    { text: "회전을 얼마나 빨리 알아채는가?", set: { change: -5 }, answer: "모델이 바뀔 확률을 0.02에서 0.00001로 2000배 줄여도 알아채는 시간은 조금밖에 늘지 않는다. 직진 모델의 예측이 빗나가는 거리가 시간의 제곱으로 커져, 증거가 순식간에 쌓이기 때문이다." },
-    { text: "차선을 바꾸는 차는?", set: { scene: "change" }, answer: "IMM의 3초 예측이 직진 필터보다 훨씬 나쁘다. 잠깐 왼쪽으로 꺾은 것을 보고 앞으로도 계속 돌 것이라고 내다보기 때문이다. 움직임을 아는 것만으로는 부족하고, 차선 같은 도로의 구조를 알아야 한다." },
-    { text: "모델이 아는 회전과 실제가 다르면?", set: { rate: 0.15 }, answer: "실제로는 0.4 rad/s로 도는데 모델은 0.15만 안다. 직진보다는 낫지만 예측이 바깥으로 벗어난다. 모델은 후보 안에서만 고를 수 있다." },
-    { text: "필터 하나로는 안 되는가?", set: { single: 4 }, answer: "직진 필터의 잡음을 크게 잡으면 회전도 따라간다. 대신 직진할 때 측정의 흔들림을 그대로 받아 예측선이 이리저리 흔들린다. 하나의 값으로는 차분함과 민첩함을 함께 얻을 수 없다." },
+    { text: _("회전을 얼마나 빨리 알아채는가?"), set: { change: -5 }, answer: _("모델이 바뀔 확률을 0.02에서 0.00001로 2000배 줄여도 알아채는 시간은 조금밖에 늘지 않는다. 직진 모델의 예측이 빗나가는 거리가 시간의 제곱으로 커져, 증거가 순식간에 쌓이기 때문이다.") },
+    { text: _("차선을 바꾸는 차는?"), set: { scene: "change" }, answer: _("IMM의 3초 예측이 직진 필터보다 훨씬 나쁘다. 잠깐 왼쪽으로 꺾은 것을 보고 앞으로도 계속 돌 것이라고 내다보기 때문이다. 움직임을 아는 것만으로는 부족하고, 차선 같은 도로의 구조를 알아야 한다.") },
+    { text: _("모델이 아는 회전과 실제가 다르면?"), set: { rate: 0.15 }, answer: _("실제로는 0.4 rad/s로 도는데 모델은 0.15만 안다. 직진보다는 낫지만 예측이 바깥으로 벗어난다. 모델은 후보 안에서만 고를 수 있다.") },
+    { text: _("필터 하나로는 안 되는가?"), set: { single: 4 }, answer: _("직진 필터의 잡음을 크게 잡으면 회전도 따라간다. 대신 직진할 때 측정의 흔들림을 그대로 받아 예측선이 이리저리 흔들린다. 하나의 값으로는 차분함과 민첩함을 함께 얻을 수 없다.") },
   ],
 });

@@ -15,7 +15,7 @@
 >
 > **前置阅读**：[最小二乘与 QP](../../00_foundations/02_least_squares_qp/README.zh.md)、[Frenet Lattice 规划器](../04_frenet_lattice/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/05_path_optimization/run.py`
 >
-> **亲自尝试**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/)
+> **亲自尝试**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/?lang=zh)
 
 ![走廊与路径](../../assets/figures/path_corridor.svg)
 

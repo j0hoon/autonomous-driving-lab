@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[EKF 与 UKF](../../04_estimation/02_ekf_ukf/README.zh.md)、[IMM](../../06_prediction/01_imm/README.zh.md)、[ST 图速度规划](../../03_planning/07_speed_planning/README.zh.md)、[LQR](../../02_control/04_lqr/README.zh.md)、[安全滤波器](../../02_control/07_safety_filter/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 07_integration/01_full_stack/run.py`（32 核约 4 分钟）
 >
-> **交互体验**：[浏览器端实时调参视图](https://j0hoon.github.io/autonomous-driving-lab/full_stack/)
+> **交互体验**：[浏览器端实时调参视图](https://j0hoon.github.io/autonomous-driving-lab/full_stack/?lang=zh)
 
 ![一个控制周期内发生的事情](../../assets/figures/full_stack.svg)
 

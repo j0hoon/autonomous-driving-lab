@@ -15,7 +15,7 @@
 >
 > **前提知識**：なし · **実行**：リポジトリルートで `pip install -e .` の後、`python 01_vehicle_models/01_kinematic_bicycle/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/kinematic_bicycle/?lang=ja)
 
 ![Kinematic bicycle model](../../assets/figures/kinematic_bicycle.svg)
 

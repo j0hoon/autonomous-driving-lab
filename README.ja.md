@@ -14,7 +14,7 @@
 - **数式の整理**：問題定義から最終式までの導出プロセス
 - **実装**：コアアルゴリズムをスクラッチで記述したコード
 - **実験結果**：同一の車両モデルとシナリオで測定した比較結果
-- **アニメーションとビューア**：各トピックの動くサンプルと、パラメータを変えて試せる **[ビューア](https://j0hoon.github.io/autonomous-driving-lab/)**
+- **アニメーションとビューア**：各トピックの動くサンプルと、パラメータを変えて試せる **[ビューア](https://j0hoon.github.io/autonomous-driving-lab/?lang=ja)**
 - **代表論文**：トピックごとに 3 本とその選定理由
 
 > 基礎、車両モデル、制御、計画、状態推定、強化学習、追跡と予測、統合の各章を公開しています。初めての方は [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.ja.md) から読むか、[制御器 5 種比較](02_control/06_comparison/README.ja.md)、[プランナー 5 種比較](03_planning/06_comparison/README.ja.md)、[統合走行](07_integration/01_full_stack/README.ja.md) で結論から確認できます。

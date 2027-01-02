@@ -17,7 +17,7 @@
 >
 > **前提知識**：[MPC](../05_mpc/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 02_control/07_safety_filter/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/?lang=ja)
 
 ![セーフティフィルタの構造と安全領域](../../assets/figures/safety_filter.svg)
 

@@ -17,7 +17,7 @@
 >
 > **前提知識**：[Kinematic Bicycle Model](../../01_vehicle_models/01_kinematic_bicycle/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` を実行後、`python 02_control/01_pid/run.py`
 >
-> **試してみる**：[ブラウザで値を変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/pid/)
+> **試してみる**：[ブラウザで値を変えられるビューア](https://j0hoon.github.io/autonomous-driving-lab/pid/?lang=ja)
 
 ![PID 横方向制御](../../assets/figures/pid_lateral.svg)
 

@@ -17,7 +17,7 @@
 >
 > **前置阅读**：[基于优化的路径规划](../05_path_optimization/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 03_planning/07_speed_planning/run.py`
 >
-> **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/)
+> **亲自体验**：[可在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/speed_planning/?lang=zh)
 
 ![ST 图上的两种选择](../../assets/figures/st_graph.svg)
 

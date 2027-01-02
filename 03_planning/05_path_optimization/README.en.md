@@ -15,7 +15,7 @@
 >
 > **Prerequisites**: [Least Squares and QP](../../00_foundations/02_least_squares_qp/README.en.md), [Frenet Lattice Planner](../04_frenet_lattice/README.en.md) · **Run**: Run `pip install -e .` from the repository root, then `python 03_planning/05_path_optimization/run.py`
 >
-> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/)
+> **Try it yourself**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/path_optimization/?lang=en)
 
 ![Corridor and path](../../assets/figures/path_corridor.svg)
 

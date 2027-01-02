@@ -17,7 +17,7 @@
 >
 > **Prerequisites**: [MPC](../05_mpc/README.en.md) · **Run**: `pip install -e .` at the repository root, then `python 02_control/07_safety_filter/run.py`
 >
-> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/)
+> **Try it**: [Interactive browser viewer](https://j0hoon.github.io/autonomous-driving-lab/safety_filter/?lang=en)
 
 ![Safety filter structure and safe set](../../assets/figures/safety_filter.svg)
 

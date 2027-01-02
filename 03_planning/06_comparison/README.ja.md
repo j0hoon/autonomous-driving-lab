@@ -15,7 +15,7 @@
 >
 > **前提知識**：[A\*](../01_astar/README.ja.md)、[Hybrid A\*](../02_hybrid_astar/README.ja.md)、[RRT\*](../03_rrt_star/README.ja.md)、[Frenet Lattice](../04_frenet_lattice/README.ja.md)、[最適化に基づく経路生成](../05_path_optimization/README.ja.md) · **実行**：リポジトリルートで `pip install -e .` の後、`python 03_planning/06_comparison/run.py`
 >
-> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/)
+> **試してみる**：[ブラウザで値を変えて試せるビューア](https://j0hoon.github.io/autonomous-driving-lab/planning_comparison/?lang=ja)
 
 ## 1. 何を比較するか
 

@@ -15,7 +15,7 @@
 >
 > **先修阅读**：[PID](../01_pid/README.zh.md)、[Pure Pursuit](../02_pure_pursuit/README.zh.md)、[Stanley](../03_stanley/README.zh.md)、[LQR](../04_lqr/README.zh.md)、[MPC](../05_mpc/README.zh.md) · **运行**：在仓库根目录执行 `pip install -e .` 后运行 `python 02_control/06_comparison/run.py`（约 1~2 分钟）
 >
-> **在线试玩**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/control_comparison/)
+> **在线试玩**：[在浏览器中调参的交互式视图](https://j0hoon.github.io/autonomous-driving-lab/control_comparison/?lang=zh)
 
 ## 1. 对比内容
 
