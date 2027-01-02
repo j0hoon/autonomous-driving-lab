@@ -37,8 +37,8 @@
 ## 2. 问题定义
 
 - **输入**：车辆位置 $\mathbf{p} = (x, y)$，航向角 $\theta$，参考路径 $\mathbf{r}(s)$
-- **输出**：$s$，$d$，航向误差 $\theta_e$
-- **假设**：路径光滑，且车辆到路径的距离小于路径曲率半径（$\kappa d < 1$）
+- **输出**： $s$， $d$，航向误差 $\theta_e$
+- **假设**：路径光滑，且车辆到路径的距离小于路径曲率半径（ $\kappa d < 1$）
 
 | 符号 | 含义 |
 | --- | --- |
@@ -46,7 +46,7 @@
 | $\theta_r$ | 路径的切线方向角 |
 | $\mathbf{t}, \mathbf{n}$ | 路径的单位切向量与指向左侧的单位法向量 |
 | $\kappa$ | 路径曲率，左转为正 |
-| $\theta_e$ | 航向误差，$\theta - \theta_r$ |
+| $\theta_e$ | 航向误差， $\theta - \theta_r$ |
 | $h$ | 路径点之间的间距 |
 
 控制章节中的横向误差 $e$ 与这里的 $d$ 是同一个量。
@@ -76,7 +76,7 @@ $$
 f(s) = \mathbf{t}^T(\mathbf{p} - \mathbf{r}(s)) = 0, \qquad s \leftarrow s + \frac{f(s)}{1 - \kappa d} \qquad (3)
 $$
 
-分母通过对 $f$ 求导得到。沿路径前进时坐标轴会随之旋转，因此 $\mathbf{t}' = \kappa\mathbf{n}$、$\mathbf{n}' = -\kappa\mathbf{t}$，从而有 $f'(s) = -(1 - \kappa d)$。
+分母通过对 $f$ 求导得到。沿路径前进时坐标轴会随之旋转，因此 $\mathbf{t}' = \kappa\mathbf{n}$、 $\mathbf{n}' = -\kappa\mathbf{t}$，从而有 $f'(s) = -(1 - \kappa d)$。
 
 **第 4 步：变换速度。** 对式 (2) 关于时间求导。
 
@@ -92,7 +92,7 @@ $$
 \dot{\theta}_e = \frac{v}{L}\tan\delta - \kappa\dot{s} \qquad (5)
 $$
 
-最后一个式子是用[车辆的角速度](../../01_vehicle_models/01_kinematic_bicycle/README.zh.md)减去路径的角速度。当 $d$、$\theta_e$、$\delta$ 较小时，式 (5) 简化为 $\dot{d} = v\theta_e$，$\dot{\theta}_e = v\delta/L - v\kappa$。这正是 [LQR](../../02_control/04_lqr/README.zh.md) 与 [MPC](../../02_control/05_mpc/README.zh.md) 所使用的模型。
+最后一个式子是用[车辆的角速度](../../01_vehicle_models/01_kinematic_bicycle/README.zh.md)减去路径的角速度。当 $d$、 $\theta_e$、 $\delta$ 较小时，式 (5) 简化为 $\dot{d} = v\theta_e$， $\dot{\theta}_e = v\delta/L - v\kappa$。这正是 [LQR](../../02_control/04_lqr/README.zh.md) 与 [MPC](../../02_control/05_mpc/README.zh.md) 所使用的模型。
 
 ## 4. 分析与预测
 
@@ -112,7 +112,7 @@ $$
 
 > **预测**
 > 1. $s$ 的最大误差在最近点法中为 $h/2$，在弦投影中为 $|d|h/(2R)$。
-> 2. 在弯道内侧与路径平行行驶时，$s$ 的增长速度会快于车辆实际速度。
+> 2. 在弯道内侧与路径平行行驶时， $s$ 的增长速度会快于车辆实际速度。
 > 3. 越靠近曲率中心，位置上的微小噪声就会在 $s$ 上按式 (7) 的倍数被放大。
 
 ## 5. 实现
@@ -147,7 +147,7 @@ return float(x - d * np.sin(yaw)), float(y + d * np.cos(yaw))
 | 0.5 | 0.250 / 0.250 | 0.025 / 0.025 | 8.9e-07 |
 | 2 | 1.000 / 1.000 | 0.100 / 0.100 | 5.7e-05 |
 
-预测 1 成立。控制章节的代码使用了最简单的最近点法：因为路径点间距为 0.1 m，$s$ 的误差不超过 5 cm，而且控制器使用的横向误差 $d$ 对 $s$ 的误差远没有那么敏感。
+预测 1 成立。控制章节的代码使用了最简单的最近点法：因为路径点间距为 0.1 m， $s$ 的误差不超过 5 cm，而且控制器使用的横向误差 $d$ 对 $s$ 的误差远没有那么敏感。
 
 ### 6.2 内侧车道更快
 
@@ -183,7 +183,7 @@ Newton 法与预测 3 一致。在距离曲率中心仅 10 cm 处，1 cm 的定�
 
 - **越过曲率中心后无法使用**：当 $\kappa d \geq 1$ 时，式 (3) 的解不再是距离最近的点。
 - **自相接近的路径**：在 U 形弯或交叉路口，可能存在多个最近点。工程上通常只在上一时刻的 $s$ 附近局部搜索。
-- **路径粗糙会导致结果粗糙**：$\theta_r$ 和 $\kappa$ 分别是路径的一阶和二阶导数。地图点若存在轻微抖动，$\kappa$ 的抖动会被显著放大。平滑路径需要使用[最小二乘法](../02_least_squares_qp/README.zh.md)。
+- **路径粗糙会导致结果粗糙**： $\theta_r$ 和 $\kappa$ 分别是路径的一阶和二阶导数。地图点若存在轻微抖动， $\kappa$ 的抖动会被显著放大。平滑路径需要使用[最小二乘法](../02_least_squares_qp/README.zh.md)。
 
 ## 8. 思考题
 

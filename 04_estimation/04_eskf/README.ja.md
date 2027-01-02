@@ -63,7 +63,7 @@ $$
 R_{true} = R \exp([\delta\theta]_\times) \approx R(I + [\delta\theta]_\times) \qquad (2)
 $$
 
-**ステップ 3. 誤差の動きを求める。** 式 (2) を式 (1) に代入し、外積の順序を入れ替えると符号が反転する性質 $\delta\theta \times a = -a \times \delta\theta$ を用いる。誤差同士の積は切り捨てる。$a = a_m - b_a$、$\omega = \omega_m - b_g$ と置くと
+**ステップ 3. 誤差の動きを求める。** 式 (2) を式 (1) に代入し、外積の順序を入れ替えると符号が反転する性質 $\delta\theta \times a = -a \times \delta\theta$ を用いる。誤差同士の積は切り捨てる。 $a = a_m - b_a$、 $\omega = \omega_m - b_g$ と置くと
 
 $$
 \dot{\delta p} = \delta v, \qquad \dot{\delta v} = -R[a]_\times \delta\theta - R \delta b_a, \qquad \dot{\delta\theta} = -[\omega]_\times \delta\theta - \delta b_g \qquad (3)
@@ -93,7 +93,7 @@ $$
 |\dot{\delta v}| = a_h |\delta\psi| \qquad (6)
 $$
 
-である。$a_h$ は水平加速度である。等速直進なら 0 であるため、方位角がずれていても位置には何の痕跡も残らない。
+である。 $a_h$ は水平加速度である。等速直進なら 0 であるため、方位角がずれていても位置には何の痕跡も残らない。
 
 傾きは重力によって常に痕跡を残すが、加速度バイアスもまったく同じ痕跡を残す。直進だけでは両者の和しか分からないため、傾き誤差はバイアスの初期不確かさに相当する $0.05/9.81$ rad、すなわち $0.29^\circ$ 付近にとどまる。
 

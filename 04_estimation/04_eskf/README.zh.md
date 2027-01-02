@@ -63,7 +63,7 @@ $$
 R_{true} = R \exp([\delta\theta]_\times) \approx R(I + [\delta\theta]_\times) \qquad (2)
 $$
 
-**第 3 步：推导误差运动方程。** 将式 (2) 代入式 (1)，并利用叉乘交换顺序变号的性质 $\delta\theta \times a = -a \times \delta\theta$，同时舍去误差之间的高阶乘积项。令 $a = a_m - b_a$、$\omega = \omega_m - b_g$，可得
+**第 3 步：推导误差运动方程。** 将式 (2) 代入式 (1)，并利用叉乘交换顺序变号的性质 $\delta\theta \times a = -a \times \delta\theta$，同时舍去误差之间的高阶乘积项。令 $a = a_m - b_a$、 $\omega = \omega_m - b_g$，可得
 
 $$
 \dot{\delta p} = \delta v, \qquad \dot{\delta v} = -R[a]_\times \delta\theta - R \delta b_a, \qquad \dot{\delta\theta} = -[\omega]_\times \delta\theta - \delta b_g \qquad (3)

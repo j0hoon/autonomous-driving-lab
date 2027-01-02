@@ -51,7 +51,7 @@
 
 ## 3. 公式推导
 
-**第 1 步：将三项相加。** 向左偏离（$e > 0$）时需要向右转向（$\delta < 0$），因此前面加上负号。
+**第 1 步：将三项相加。** 向左偏离（ $e > 0$）时需要向右转向（ $\delta < 0$），因此前面加上负号。
 
 $$
 \delta = -\left(k_p e + k_i \int e dt + k_d \dot{e}\right) \qquad (1)
@@ -111,7 +111,7 @@ return 0.0, -(self.kp * lateral_error + self.ki * self.integral + self.kd * erro
 
 ## 6. 实验
 
-**实验条件**：轴距 2.7 m，$\tau$ = 0.2 s，控制周期 0.05 s，v = 10 m/s。完整数据表见 [results/tables.md](results/tables.md)。
+**实验条件**：轴距 2.7 m， $\tau$ = 0.2 s，控制周期 0.05 s，v = 10 m/s。完整数据表见 [results/tables.md](results/tables.md)。
 
 ### 6.1 稳定边界
 
@@ -153,7 +153,7 @@ return 0.0, -(self.kp * lateral_error + self.ki * self.integral + self.kd * erro
 
 ## 8. 思考题
 
-1. 当 $k_p$ = 0.5、$\tau$ = 0.3 s 且忽略控制周期时，$k_d$ 至少应为多少？
+1. 当 $k_p$ = 0.5、 $\tau$ = 0.3 s 且忽略控制周期时， $k_d$ 至少应为多少？
 
 <details><summary>答案</summary>
 

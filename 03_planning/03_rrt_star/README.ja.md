@@ -60,7 +60,7 @@ $$
 c(x_{new}) = \min_{x \in X_{near}} \left( c(x) + \lVert x_{new} - x \rVert \right) \qquad (2)
 $$
 
-**ステップ 3：周囲をつなぎ替える（RRT\*）。** 逆に、$x_{new}$ を経由した方が短くなる近傍点があれば、その親を $x_{new}$ に変更する。
+**ステップ 3：周囲をつなぎ替える（RRT\*）。** 逆に、 $x_{new}$ を経由した方が短くなる近傍点があれば、その親を $x_{new}$ に変更する。
 
 $$
 c(x_{new}) + \lVert x - x_{new} \rVert < c(x) \qquad (3)
@@ -111,7 +111,7 @@ if shorter < cost[other] - 1e-9:                                                
 
 ## 6. 実験
 
-**条件**：[A\*](../01_astar/README.ja.md) と同じマップ（障害物を 2 m 膨張）、$\eta$ = 5 m、5% の確率でゴールを直接狙う、シード 15 個。全データの表は [results/tables.md](results/tables.md) にある。
+**条件**：[A\*](../01_astar/README.ja.md) と同じマップ（障害物を 2 m 膨張）、 $\eta$ = 5 m、5% の確率でゴールを直接狙う、シード 15 個。全データの表は [results/tables.md](results/tables.md) にある。
 
 ### 6.1 サンプルを増やすと経路は良くなるか
 

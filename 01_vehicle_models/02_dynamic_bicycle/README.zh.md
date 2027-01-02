@@ -80,19 +80,19 @@ $$
 
 ## 4. 分析与预测
 
-在**稳态转向**中，$\dot{v}_y = \dot{r} = 0$。由式 (1) 决定了前后轮胎各自承担的侧向力，代入式 (2) 和式 (3) 即可得到所需的转向角。
+在**稳态转向**中， $\dot{v}_y = \dot{r} = 0$。由式 (1) 决定了前后轮胎各自承担的侧向力，代入式 (2) 和式 (3) 即可得到所需的转向角。
 
 $$
 \delta = \frac{L}{v_x}r + K v_x r, \qquad K = \frac{m}{L}\left(\frac{l_r}{C_f} - \frac{l_f}{C_r}\right) \qquad (5)
 $$
 
-第一项来自 kinematic 模型，第二项则是轮胎的贡献。$K$ 称为不足转向梯度（understeer gradient）。整理可得
+第一项来自 kinematic 模型，第二项则是轮胎的贡献。 $K$ 称为不足转向梯度（understeer gradient）。整理可得
 
 $$
 r = \frac{v_x\delta}{L + K v_x^2}, \qquad \frac{r_{kin}}{r} = 1 + \frac{K v_x^2}{L} \qquad (6)
 $$
 
-也就是说，kinematic 模型会按 $K v_x^2/L$ 的比例高估旋转角速度，且该比例随**速度的平方**增长。对于这辆车，$K = 0.00259$ s²/m，因此误差超过 10% 的车速为
+也就是说，kinematic 模型会按 $K v_x^2/L$ 的比例高估旋转角速度，且该比例随**速度的平方**增长。对于这辆车， $K = 0.00259$ s²/m，因此误差超过 10% 的车速为
 
 $$
 v_x = \sqrt{\frac{0.1L}{K}} \approx 10.2 \text{ m/s} \qquad (7)
@@ -174,7 +174,7 @@ return -peak * np.sin(params.shape * np.arctan(stiffness / (params.shape * peak)
 
 ## 8. 思考题
 
-1. 后备箱装满重物导致质心后移。$K$ 会如何变化？如果 $K$ 变为负数会发生什么？
+1. 后备箱装满重物导致质心后移。 $K$ 会如何变化？如果 $K$ 变为负数会发生什么？
 
 <details><summary>答案</summary>
 
@@ -182,7 +182,7 @@ $l_r$ 减小而 $l_f$ 增大，因此式 (5) 中的 $K$ 会变小。当 $K < 0$ 
 
 </details>
 
-2. 在干燥路面（$\mu$ = 0.9）上，通过半径为 50 m 的弯道时最高车速是多少？在结冰路面（$\mu$ = 0.1）上呢？
+2. 在干燥路面（ $\mu$ = 0.9）上，通过半径为 50 m 的弯道时最高车速是多少？在结冰路面（ $\mu$ = 0.1）上呢？
 
 <details><summary>答案</summary>
 

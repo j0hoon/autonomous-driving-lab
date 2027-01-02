@@ -149,7 +149,7 @@ Results at v = 10 m/s:
 
 Prediction 3 holds for $l_d$ = 5 m and above. At 3 m, however, the RMS error does not decrease compared to 5 m, while the steering rate jumps by 1.6–1.8×. Because it sits near the stability boundary (2.6 m), increased oscillation cancels out any tracking gain.
 
-**Takeaway**: Since the stability boundary grows linearly with speed, $l_d$ should also scale with speed. Under these conditions, roughly twice the boundary—$l_d \approx 0.5v$—is a good starting point.
+**Takeaway**: Since the stability boundary grows linearly with speed, $l_d$ should also scale with speed. Under these conditions, roughly twice the boundary— $l_d \approx 0.5v$—is a good starting point.
 
 ## 7. Limitations
 

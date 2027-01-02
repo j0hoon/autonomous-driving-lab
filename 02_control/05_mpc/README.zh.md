@@ -113,7 +113,7 @@ result = self.solver.solve()                                                    
 
 ## 6. 实验
 
-**条件**：轴距 2.7 m，$\tau$ = 0.2 s，转向角限制 35 deg，转向速率限制 60 deg/s，控制周期 0.05 s，v = 10 m/s。完整数据表见 [results/tables.md](results/tables.md)。
+**条件**：轴距 2.7 m， $\tau$ = 0.2 s，转向角限制 35 deg，转向速率限制 60 deg/s，控制周期 0.05 s，v = 10 m/s。完整数据表见 [results/tables.md](results/tables.md)。
 
 ### 6.1 需要向前看多远
 
@@ -138,7 +138,7 @@ result = self.solver.solve()                                                    
 
 ![约束的作用](results/constraints.png)
 
-将三种控制器的权重统一设为 $q$ = 10、$r$ = 1，并在直线道路上逐步增大初始误差。表中数值为横向误差 RMS [m]。
+将三种控制器的权重统一设为 $q$ = 10、 $r$ = 1，并在直线道路上逐步增大初始误差。表中数值为横向误差 RMS [m]。
 
 | 初始误差 [m] | LQR | 仅含转向角约束的 MPC | 含转向角与转向速率约束的 MPC |
 | ---: | ---: | ---: | ---: |
@@ -162,7 +162,7 @@ result = self.solver.solve()                                                    
 
 ## 8. 思考题
 
-1. 当转向速率限制为 60 deg/s、$\tau$ = 0.2 s 时，转向指令最多能超前当前转向角多少度？
+1. 当转向速率限制为 60 deg/s、 $\tau$ = 0.2 s 时，转向指令最多能超前当前转向角多少度？
 
 <details><summary>答案</summary>
 

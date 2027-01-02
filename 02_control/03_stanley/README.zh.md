@@ -75,7 +75,7 @@ $$
 \dot{e}_f = -\frac{k e_f}{\sqrt{1 + (k e_f / v)^2}} \approx -k e_f \qquad (3)
 $$
 
-当误差较小时，无论车速多少，$e_f$ 都会以时间常数 $1/k$ 衰减。
+当误差较小时，无论车速多少， $e_f$ 都会以时间常数 $1/k$ 衰减。
 
 考虑转向延迟 $\tau$ 进行线性化后，特征方程如下：
 
@@ -111,11 +111,11 @@ front_error, heading_error = path.errors(front)
 return 0.0, float(-heading_error - np.arctan2(self.gain * front_error, state.v))   # 式 (2)
 ```
 
-使用 `arctan2` 可以确保在静止状态（$v = 0$）下也不会发生除以零的错误。
+使用 `arctan2` 可以确保在静止状态（ $v = 0$）下也不会发生除以零的错误。
 
 ## 6. 实验
 
-**条件**：轴距 2.7 m，$\tau$ = 0.2 s，控制周期 0.05 s。完整数据表见 [results/tables.md](results/tables.md)。
+**条件**：轴距 2.7 m， $\tau$ = 0.2 s，控制周期 0.05 s。完整数据表见 [results/tables.md](results/tables.md)。
 
 ### 6.1 收敛时间与稳定边界
 
@@ -172,7 +172,7 @@ return 0.0, float(-heading_error - np.arctan2(self.gain * front_error, state.v))
 
 </details>
 
-2. 当误差非常大（$k e_f \gg v$）时，车辆会如何运动？
+2. 当误差非常大（ $k e_f \gg v$）时，车辆会如何运动？
 
 <details><summary>答案</summary>
 

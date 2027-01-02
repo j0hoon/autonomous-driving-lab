@@ -47,7 +47,7 @@
 | $n, \kappa$ | 状态维度、控制点分布离散程度的参数 |
 | $r$ | 到路标的距离 |
 | $\sigma_p$ | 车辆位置的标准差 |
-| $\sigma_r, \sigma_b$ | 距离噪声（0.3 m）、方位角噪声（$2^\circ$） |
+| $\sigma_r, \sigma_b$ | 距离噪声（0.3 m）、方位角噪声（ $2^\circ$） |
 
 ## 3. 公式推导
 
@@ -58,7 +58,7 @@ h(x) = \begin{bmatrix} \sqrt{(m_x - x)^2 + (m_y - y)^2} \\
 \text{atan2}(m_y - y, m_x - x) - \theta \end{bmatrix} \qquad (1)
 $$
 
-**第 2 步：EKF——替换为切线。** 记 $\Delta x = m_x - x$、$\Delta y = m_y - y$，则
+**第 2 步：EKF——替换为切线。** 记 $\Delta x = m_x - x$、 $\Delta y = m_y - y$，则
 
 $$
 H = \begin{bmatrix} -\Delta x/r & -\Delta y/r & 0 \\
@@ -85,7 +85,7 @@ $$
 
 ## 4. 分析与预测
 
-**单次变换的误差。** 当距离为 $r$、方位角标准差为 $\sigma$ 时，$r\cos\theta$ 的均值可以精确求出：
+**单次变换的误差。** 当距离为 $r$、方位角标准差为 $\sigma$ 时， $r\cos\theta$ 的均值可以精确求出：
 
 $$
 E[r\cos\theta] = r e^{-\sigma^2/2} \approx r\left(1 - \frac{\sigma^2}{2} + \frac{\sigma^4}{8}\right) \qquad (5)

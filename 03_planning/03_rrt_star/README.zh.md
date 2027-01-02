@@ -111,7 +111,7 @@ if shorter < cost[other] - 1e-9:                                                
 
 ## 6. 实验
 
-**条件**：与 [A\*](../01_astar/README.zh.md) 相同的地图（障碍物外扩 2 m），$\eta$ = 5 m，以 5% 的概率直接朝目标采样，共 15 个随机种子。完整数据表见 [results/tables.md](results/tables.md)。
+**条件**：与 [A\*](../01_astar/README.zh.md) 相同的地图（障碍物外扩 2 m）， $\eta$ = 5 m，以 5% 的概率直接朝目标采样，共 15 个随机种子。完整数据表见 [results/tables.md](results/tables.md)。
 
 ### 6.1 增加采样点数是否会改善路径
 

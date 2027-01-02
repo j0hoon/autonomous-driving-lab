@@ -56,7 +56,7 @@ $$
 f(n) = g(n) + w h(n) \qquad (1)
 $$
 
-当 $h = 0$ 时为 Dijkstra，$w = 1$ 时为 A\*，$w > 1$ 时为加权 A\*（Weighted A\*）。
+当 $h = 0$ 时为 Dijkstra， $w = 1$ 时为 A\*， $w > 1$ 时为加权 A\*（Weighted A\*）。
 
 **第 2 步：找出最优性条件。** 若估计值不超过真实代价，则称该启发函数是可采纳的（admissible）：
 
@@ -84,7 +84,7 @@ $$
 
 ## 4. 分析与预测
 
-栅格路径只能沿有限个固定方向移动。若沿方向 $\varphi$ $(0 \le \varphi \le 45^\circ)$ 行进单位距离 1，则 $\Delta x = \cos\varphi$、$\Delta y = \sin\varphi$，因此相对直线距离的长度比值为：
+栅格路径只能沿有限个固定方向移动。若沿方向 $\varphi$ $(0 \le \varphi \le 45^\circ)$ 行进单位距离 1，则 $\Delta x = \cos\varphi$、 $\Delta y = \sin\varphi$，因此相对直线距离的长度比值为：
 
 $$
 \rho_4 = \cos\varphi + \sin\varphi, \qquad \rho_8 = \cos\varphi + (\sqrt{2} - 1)\sin\varphi \qquad (5)

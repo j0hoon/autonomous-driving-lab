@@ -65,7 +65,7 @@ $$
 \delta = -\theta_e - \arctan\left(\frac{k e_f}{v}\right) \qquad (2)
 $$
 
-速度で割る理由がここにある。速度が速いほど同じ角度でもパスへ速く近づくため、$v$ で割ることで接近速度を一定に保つことができる。
+速度で割る理由がここにある。速度が速いほど同じ角度でもパスへ速く近づくため、 $v$ で割ることで接近速度を一定に保つことができる。
 
 ## 4. 分析と予測
 
@@ -75,7 +75,7 @@ $$
 \dot{e}_f = -\frac{k e_f}{\sqrt{1 + (k e_f / v)^2}} \approx -k e_f \qquad (3)
 $$
 
-誤差が小さければ、$e_f$ は速度に関係なく時定数 $1/k$ で減衰する。
+誤差が小さければ、 $e_f$ は速度に関係なく時定数 $1/k$ で減衰する。
 
 操舵遅れ $\tau$ を含めて線形化すると、特性方程式は次のようになる。
 
@@ -83,7 +83,7 @@ $$
 \tau s^3 + s^2 + \left(\frac{v}{L} + k\right)s + \frac{kv}{L} = 0
 $$
 
-Routh の安定判別法を適用すると、$v \le L/\tau$ では常に安定であり、それより速くなるとゲインに上限が生じる。
+Routh の安定判別法を適用すると、 $v \le L/\tau$ では常に安定であり、それより速くなるとゲインに上限が生じる。
 
 $$
 k < \frac{v}{\tau v - L} \qquad (4)
@@ -111,11 +111,11 @@ front_error, heading_error = path.errors(front)
 return 0.0, float(-heading_error - np.arctan2(self.gain * front_error, state.v))   # 式 (2)
 ```
 
-`arctan2` を使えば、停止状態（$v = 0$）でもゼロ除算にならない。
+`arctan2` を使えば、停止状態（ $v = 0$）でもゼロ除算にならない。
 
 ## 6. 実験
 
-**条件**：ホイールベース 2.7 m、$\tau$ = 0.2 s、制御周期 0.05 s。全数値表は [results/tables.md](results/tables.md) にある。
+**条件**：ホイールベース 2.7 m、 $\tau$ = 0.2 s、制御周期 0.05 s。全数値表は [results/tables.md](results/tables.md) にある。
 
 ### 6.1 収束時間と安定境界
 
@@ -159,7 +159,7 @@ return 0.0, float(-heading_error - np.arctan2(self.gain * front_error, state.v))
 
 - **後輪基準では内側に偏る**：急なカーブほど式 (5) が大きくなる。
 - **前方を見ない（先読みしない）**：パスの現在の方位だけを使うため、曲率が変化すると操舵遅れの分だけ反応が遅れる。
-- **パスの方位に敏感である**：$\theta_e$ をそのまま操舵角に加えるため、パスが粗いとハンドルも振動する。
+- **パスの方位に敏感である**： $\theta_e$ をそのまま操舵角に加えるため、パスが粗いとハンドルも振動する。
 - **高速域で不正確になる**：タイヤのスリップを考慮していない。
 
 ## 8. 確認問題
@@ -172,7 +172,7 @@ return 0.0, float(-heading_error - np.arctan2(self.gain * front_error, state.v))
 
 </details>
 
-2. 誤差が非常に大きいとき（$k e_f \gg v$）、車両はどのように動くか？
+2. 誤差が非常に大きいとき（ $k e_f \gg v$）、車両はどのように動くか？
 
 <details><summary>解答</summary>
 

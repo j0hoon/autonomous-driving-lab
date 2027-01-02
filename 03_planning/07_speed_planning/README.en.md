@@ -193,7 +193,7 @@ If it is in the same lane, that would mean passing straight through the leading 
 
 <details><summary>Answer</summary>
 
-From Eq. (3), speed has spacing 0.5 m/s and distance has spacing $0.5 \times 0.25 = 0.125$ m. The number of states increases by $2\times$ in speed, $4\times$ in distance, and $2\times$ in time steps—$16\times$ larger overall.
+From Eq. (3), speed has spacing 0.5 m/s and distance has spacing $0.5 \times 0.25 = 0.125$ m. The number of states increases by $2\times$ in speed, $4\times$ in distance, and $2\times$ in time steps— $16\times$ larger overall.
 
 </details>
 
