@@ -1,7 +1,7 @@
 """Small model of the CARLA car, and the closed loop shared by the model and the real thing. Needs no CARLA."""
 import pathlib
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -71,6 +71,26 @@ class Twin:
             self.yaw += self.yaw_rate * dt
             self.x += (self.v * np.cos(self.yaw) - self.rear_vy * np.sin(self.yaw)) * dt
             self.y += (self.v * np.sin(self.yaw) + self.rear_vy * np.cos(self.yaw)) * dt
+
+
+class Compensated:
+    """A controller of chapter 02 that is told how this car corners.
+
+    On a curve the body has to point inwards by the slip angle, so that much heading error is right and is taken away.
+    The curvature comes from the path: the measured yaw rate would feed back the motion and take damping out of the loop.
+    `lead` is how far ahead of the rear axle the controller looks at the car; that point stays where it really is.
+    """
+
+    def __init__(self, controller, feedforward=False, params=TwinParams(), lead=0.0):
+        self.controller, self.feedforward, self.params, self.lead = controller, feedforward, params, lead
+
+    def __call__(self, state, path):
+        curvature = float(path.curvature[path.nearest_index(state)])
+        yaw = state.yaw - self.params.slip(curvature, state.v)
+        x = state.x + self.lead * (np.cos(state.yaw) - np.cos(yaw))
+        y = state.y + self.lead * (np.sin(state.yaw) - np.sin(yaw))
+        accel, steer = self.controller(replace(state, x=x, y=y, yaw=yaw), path)
+        return accel, steer + (np.arctan(self.params.wheelbase * curvature) if self.feedforward else 0.0)
 
 
 class PedalMap:

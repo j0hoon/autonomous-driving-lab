@@ -1,4 +1,4 @@
-"""Safety filter of topic 02-07 on a CARLA car. `--replot` needs only results/data.json, no server."""
+"""Safety filter of topic 02-07 on a CARLA car on a highway. `--replot` needs only results/data.json, no server."""
 import argparse
 import json
 import pathlib
@@ -20,22 +20,32 @@ from safety_filter import Limits, rss_barrier, rss_distance, safe_command
 
 RESULTS = pathlib.Path(__file__).parent / "results"
 GRAY, BLUE, ORANGE, RED, GREEN = "#6B7280", "#2563EB", "#EA580C", "#DC2626", "#059669"
-LIMITS, SHARP, GENTLE = Limits(), 50.0, 2.0
-SPEEDS = [5.0, 10.0, 15.0, 20.0]
-DELAYS = [0.0, DELAY, 0.2]  # Ignored, as measured, and with something to spare.
-LEAD_SPEED, LEAD_BRAKE, ASSUMED = 15.0, 8.0, 0.2
-OFFSETS = [-10.0, -5.0, 0.0, 5.0]  # Starting gap minus the RSS distance.
-SIDE = 4.0  # The two cars use neighbouring lanes, so that a gap below zero can be measured instead of crashing.
+ALPHA, STANDSTILL = 10.0, 1.0  # alpha * CONTROL_DT must stay below 1, or a sampled filter overshoots. Metres to leave when stopped.
+SPEEDS, REPEATS = [5.0, 10.0, 15.0, 20.0], 3
+FILTERS = {  # The delay the filter believes in, the braking it counts on, and the braking it may ask for.
+    "blind": ("02장 그대로", "as in chapter 02", 0.0, 5.0, 5.0, RED),
+    "delay": ("+ 측정한 지연", "+ measured delay", DELAY, 5.0, 5.0, ORANGE),
+    "low": ("+ 감속을 4로 믿고 4까지만 요구", "+ counts on 4, asks up to 4", DELAY, 4.0, 4.0, GRAY),
+    "reserve": ("+ 감속을 4로 믿고 8까지 요구", "+ counts on 4, asks up to 8", DELAY, 4.0, 8.0, BLUE),
+}
+LEAD_SPEED, LEAD_BRAKE, IMPATIENT, CALM = 20.0, 8.0, 23.0, 4.0  # Our driver would like 23 m/s; the car ahead brakes after 4 s.
+SIDE = 3.5  # The two cars use neighbouring lanes, so that a gap below zero can be measured instead of crashing.
 
 
-def wall(car, v, delay, alpha):
+def filtered(name, gap, v, v_lead, wanted=0.0):
+    """The command of one filter."""
+    _, _, delay, counts_on, asks, _ = FILTERS[name]
+    return safe_command(wanted, rss_barrier(delay, Limits(brake=counts_on))(gap - STANDSTILL, v, v_lead), ALPHA, Limits(brake=asks))
+
+
+def wall(car, v, name):
     """Drive at a wall while only the filter brakes. Rows: time, gap, speed, command."""
     start = v**2 / 6.0 + 2.0 * v + 5.0
     car.start(v)
     rows = []
     for k in range(600):
         gap = start - car.s
-        command = safe_command(0.0, rss_barrier(delay, LIMITS)(gap, car.v, 0.0), alpha, LIMITS)
+        command = filtered(name, gap, car.v, 0.0)
         rows.append((k * CONTROL_DT, gap, car.v, command))
         if car.v < 0.02:
             break
@@ -43,18 +53,22 @@ def wall(car, v, delay, alpha):
     return rows
 
 
-def follow(pair, offset):
-    """The car ahead brakes as hard as it can. Rows: time, gap, our speed, its speed, our command."""
-    gap0 = rss_distance(LEAD_SPEED, LEAD_SPEED, ASSUMED, LIMITS) + offset
-    pair.start(LEAD_SPEED, gap0)
+def safe_distance(name):
+    _, _, delay, counts_on, _, _ = FILTERS[name]
+    return rss_distance(LEAD_SPEED, LEAD_SPEED, delay, Limits(brake=counts_on)) + STANDSTILL
+
+
+def follow(pair, name):
+    """Our driver pushes, the filter keeps the distance, then the car ahead brakes as hard as it can. Rows: time, gap, our speed, its speed, our command."""
+    pair.start(LEAD_SPEED, safe_distance(name) + 3.0)
     rows = []
-    for k in range(200):
+    for k in range(300):
         gap, v, v_lead = pair.read()
-        command = safe_command(0.0, rss_barrier(ASSUMED, LIMITS)(gap, v, v_lead), SHARP, LIMITS)
+        command = filtered(name, gap, v, v_lead, float(np.clip(2.0 * (IMPATIENT - v), -2.0, 2.0)))
         rows.append((k * CONTROL_DT, gap, v, v_lead, command))
         if v < 0.02 and v_lead < 0.02:
             break
-        pair.tick(command, -LEAD_BRAKE)
+        pair.tick(command, 2.0 * (LEAD_SPEED - v_lead) if k * CONTROL_DT < CALM else -LEAD_BRAKE)
     return rows
 
 
@@ -72,14 +86,15 @@ class ModelPair:
         self.lead.tick(theirs)
 
 
-def everything(car, pair):
+def everything(car, pair, repeats=1):
     rounded = lambda rows: np.round(np.array(rows, dtype=float), 4).tolist()
-    return {"walls": {f"{v:g}_{i}_{a:g}": rounded(wall(car, v, d, a)) for a in (SHARP, GENTLE) for i, d in enumerate(DELAYS) for v in SPEEDS},
-            "follows": {f"{o:g}": rounded(follow(pair, o)) for o in OFFSETS}}
+    return {"walls": {f"{v:g}_{name}_{k}": rounded(wall(car, v, name)) for k in range(repeats) for name in FILTERS for v in SPEEDS},
+            "follows": {name: rounded(follow(pair, name)) for name in FILTERS}}
 
 
 def measure(port):
-    from bridge import Vehicle, plane_world
+    import town
+    from bridge import Vehicle
     from longitudinal import RealCar
 
     class RealPair:
@@ -88,8 +103,8 @@ def measure(port):
 
         def start(self, v, gap):
             ahead = gap + FRONT + REAR
-            self.us.car.place(-60.0, 0.0)
-            self.lead.car.place(-60.0 + ahead, SIDE)
+            self.us.car.place(-35.0, 0.0)
+            self.lead.car.place(-35.0 + ahead, SIDE)
             for _ in range(180):  # Together up to speed, holding the distance.
                 extra = 0.5 * (self.lead.car.state().x - self.us.car.state().x - ahead)
                 self.step(2.0 * (v - self.us.car.state().v) + extra, 2.0 * (v - self.lead.car.state().v))
@@ -109,19 +124,13 @@ def measure(port):
 
         tick = step
 
-    with plane_world(port) as world:
-        us, lead = Vehicle(world), Vehicle(world, origin=(100.0, 30.0))
-        lead.origin = us.origin
-        data = everything(RealCar(us), RealPair(RealCar(us), RealCar(lead)))
+    with town.town_world(port, town.STRAIGHT.town) as world:
+        frame = town.lane(world, town.STRAIGHT)[0]
+        us, lead = Vehicle(world, frame=frame, at=(-35.0, 0.0)), Vehicle(world, frame=frame, at=(-20.0, SIDE))
+        data = everything(RealCar(us), RealPair(RealCar(us), RealCar(lead)), REPEATS)
+        us.actor.destroy()
+        lead.actor.destroy()
     (RESULTS / "data.json").write_text(json.dumps(data), encoding="utf-8")
-
-
-def shortage(v):
-    """Extra stopping distance because the brakes give less than LIMITS.brake at low speed, equation (2)."""
-    pedals = ModelCar().pedals
-    speeds = np.linspace(0.0, v, 400)
-    strongest = np.minimum(-np.interp(speeds, pedals.speeds, pedals.accel[:, 0]), LIMITS.brake)
-    return float(np.trapezoid(speeds * (1.0 / strongest - 1.0 / LIMITS.brake), speeds))
 
 
 def smallest(rows):
@@ -129,39 +138,45 @@ def smallest(rows):
 
 
 def report(real, model):
-    lines = []
-    for alpha in (SHARP, GENTLE):
-        lines += [f"# 벽 앞에 섰을 때 남은 거리 [m] (alpha = {alpha:g}, 음수는 벽을 넘음)", "",
-                  "| v [m/s] | " + ("식: 지연을 무시하면 | " if alpha == SHARP else "") + " | ".join(f"필터의 지연 {d:g}초, {who}" for d in DELAYS for who in ("예측", "CARLA")) + " |",
-                  "| ---: " * (1 + (alpha == SHARP) + 2 * len(DELAYS)) + "|"]
-        for v in SPEEDS:
-            cells = [f"{smallest(d['walls'][f'{v:g}_{i}_{alpha:g}']):.2f}" for i in range(len(DELAYS)) for d in (model, real)]
-            formula = [f"{-DELAY * v - shortage(v):.2f}"] if alpha == SHARP else []  # It assumes braking at the last moment.
-            lines.append(f"| {v:g} | " + " | ".join(formula + cells) + " |")
-        lines.append("")
-    lines += [f"# 앞차의 급제동 ({LEAD_SPEED:g} m/s, 필터의 지연 {ASSUMED:g}초)", "",
-              f"RSS 거리는 {rss_distance(LEAD_SPEED, LEAD_SPEED, ASSUMED, LIMITS):.1f} m다.", "",
-              "| 처음 간격 - RSS 거리 [m] | 가장 좁은 간격, 예측 [m] | CARLA [m] | 앞차의 실제 최대 감속 [m/s²] |", "| ---: | ---: | ---: | ---: |"]
-    for o in OFFSETS:
-        rows = np.array(real["follows"][f"{o:g}"])
-        strongest = -np.diff(rows[:, 3])[rows[1:, 3] > 1.0].min() / CONTROL_DT
-        lines.append(f"| {o:g} | {smallest(model['follows'][f'{o:g}']):.2f} | {smallest(rows):.2f} | {strongest:.1f} |")
+    lines = [f"# 벽 앞에 섰을 때 남은 거리 [m] (목표 {STANDSTILL:g} m, 음수는 벽을 넘음, CARLA는 {REPEATS}번 중 최소와 최대)", "",
+             "| v [m/s] | " + " | ".join(f"{name}, {who}" for name, *_ in FILTERS.values() for who in ("모델", "CARLA")) + " |", "| ---: " * (1 + 2 * len(FILTERS)) + "|"]
+    for v in SPEEDS:
+        cells = []
+        for name in FILTERS:
+            left = [smallest(real["walls"][f"{v:g}_{name}_{k}"]) for k in range(REPEATS)]
+            cells += [f"{smallest(model['walls'][f'{v:g}_{name}_0']):.2f}", f"{min(left):.2f} ~ {max(left):.2f}"]
+        lines.append(f"| {v:g} | " + " | ".join(cells) + " |")
+    lines += ["", "# 필터가 요구한 가장 센 감속과 실제로 나온 가장 센 감속 [m/s²] (CARLA, 첫 번째 주행, 2 m/s 위에서)", "", "| v [m/s] | " + " | ".join(f"{name}: 요구 | 실제" for name, *_ in FILTERS.values()) + " |", "| ---: " * (1 + 2 * len(FILTERS)) + "|"]
+    for v in SPEEDS:
+        cells = []
+        for name in FILTERS:
+            rows = np.array(real["walls"][f"{v:g}_{name}_0"])
+            cells += [f"{-rows[:, 3].min():.1f}", f"{-np.diff(rows[:, 2])[rows[1:, 2] > 2.0].min() / CONTROL_DT:.1f}"]
+        lines.append(f"| {v:g} | " + " | ".join(cells) + " |")
+    lines.append("")
+    lines += [f"# 앞차의 급제동 ({LEAD_SPEED:g} m/s로 가는 앞차에 바짝 붙으려는 운전자, {CALM:g}초 뒤 급제동)", "",
+              "| 필터 | 급제동 직전의 간격 [m] | 가장 좁은 간격, 모델 [m] | CARLA [m] | 앞차의 실제 최대 감속 [m/s²] |", "| --- " + "| ---: " * 4 + "|"]
+    for name, (title, *_) in FILTERS.items():
+        rows = np.array(real["follows"][name])
+        strongest = -np.diff(rows[:, 3])[rows[1:, 3] > 2.0].min() / CONTROL_DT
+        lines.append(f"| {title} | {rows[round(CALM / CONTROL_DT), 1]:.1f} | {smallest(model['follows'][name]):.2f} | {smallest(rows):.2f} | {strongest:.1f} |")
     (RESULTS / "tables.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     fig, axes = plt.subplots(1, 3, figsize=(15, 4))
-    for i, (d, color) in enumerate(zip(DELAYS, (RED, ORANGE, BLUE))):
+    for name, (_, label, *_, color) in FILTERS.items():
         for data, style in ((real, "-"), (model, "--")):
-            rows = np.array(data["walls"][f"20_{i}_{SHARP:g}"])
-            axes[0].plot(rows[:, 1], rows[:, 2], style, color=color, linewidth=2 if style == "-" else 1, label=f"filter assumes {d:g} s" if style == "-" else None)
-        axes[1].plot(SPEEDS, [smallest(real["walls"][f"{v:g}_{i}_{SHARP:g}"]) for v in SPEEDS], "o", color=color, label=f"filter assumes {d:g} s")
-        axes[1].plot(SPEEDS, [smallest(model["walls"][f"{v:g}_{i}_{SHARP:g}"]) for v in SPEEDS], "--", color=color, linewidth=1)
+            rows = np.array(data["walls"][f"20_{name}_0"])
+            axes[0].plot(rows[:, 1], rows[:, 2], style, color=color, linewidth=2 if style == "-" else 1, label=label if style == "-" else None)
+        for k in range(REPEATS):
+            axes[1].plot(SPEEDS, [smallest(real["walls"][f"{v:g}_{name}_{k}"]) for v in SPEEDS], "o", color=color, alpha=0.7, label=label if k == 0 else None)
+        axes[1].plot(SPEEDS, [smallest(model["walls"][f"{v:g}_{name}_0"]) for v in SPEEDS], "--", color=color, linewidth=1)
     axes[0].axvline(0.0, color="#111827", label="wall")
-    axes[0].set(xlabel="gap to the wall [m]", ylabel="speed [m/s]", xlim=(12, -6), ylim=(0, 12), title="The last metres from 20 m/s (dashed: predicted)")
+    axes[0].set(xlabel="gap to the wall [m]", ylabel="speed [m/s]", xlim=(20, -5), ylim=(0, 16), title="The last metres from 20 m/s (dashed: predicted)")
     axes[1].axhline(0.0, color="#111827", label="wall")
-    axes[1].set(xlabel="speed [m/s]", ylabel="gap left after stopping [m]", title="Ignoring the delay drives through the wall")
-    for o, color in zip(OFFSETS, (RED, ORANGE, BLUE, GREEN)):
-        rows, guess = np.array(real["follows"][f"{o:g}"]), np.array(model["follows"][f"{o:g}"])
-        axes[2].plot(rows[:, 0], rows[:, 1], color=color, label=f"RSS {o:+g} m")
+    axes[1].set(xlabel="speed [m/s]", ylabel="gap left after stopping [m]", title="CARLA (dots) and the model (dashed)")
+    for name, (_, label, *_, color) in FILTERS.items():
+        rows, guess = np.array(real["follows"][name]), np.array(model["follows"][name])
+        axes[2].plot(rows[:, 0], rows[:, 1], color=color, label=label)
         axes[2].plot(guess[:, 0], guess[:, 1], "--", color=color, linewidth=1)
     axes[2].axhline(0.0, color="#111827", label="crash")
     axes[2].set(xlabel="time [s]", ylabel="gap [m]", title=f"The car ahead brakes hard, {LEAD_SPEED:g} m/s")
@@ -178,20 +193,20 @@ def animation(real):
     from matplotlib.patches import Rectangle
     fig, axes = plt.subplots(2, 1, figsize=(8, 2.9))
     artists = []
-    for ax, i, color in zip(axes, (0, 2), (RED, BLUE)):
-        rows = np.array(real["walls"][f"20_{i}_{SHARP:g}"])
+    for ax, name in zip(axes, ("blind", "reserve")):
+        rows, (_, label, *_, color) = np.array(real["walls"][f"20_{name}_0"]), FILTERS[name]
         ax.axhspan(-1.75, 1.75, color="#E5E7EB")
         ax.axvline(0.0, color="#111827", linewidth=4)
-        ax.set(xlim=(-45, 8), ylim=(-2.2, 2.2), aspect="equal", yticks=[])
-        artists.append((ax, rows, ax.add_patch(Rectangle((0, -0.95), FRONT + REAR, 1.9, color=color, alpha=0.6)), DELAYS[i]))
-    first = min(np.flatnonzero(a[1][:, 1] < 45.0)[0] for a in artists)
+        ax.set(xlim=(-65, 8), ylim=(-2.2, 2.2), aspect="equal", yticks=[])
+        artists.append((ax, rows, ax.add_patch(Rectangle((0, -0.95), FRONT + REAR, 1.9, color=color, alpha=0.6)), label))
+    first = min(np.flatnonzero(a[1][:, 1] < 60.0)[0] for a in artists)
     last = max(len(a[1]) for a in artists)
 
     def draw(k):
-        for ax, rows, body, d in artists:
+        for ax, rows, body, label in artists:
             j = min(k, len(rows) - 1)
             body.set_x(-rows[j, 1] - FRONT - REAR)
-            ax.set_title(f"filter assumes a delay of {d:g} s: {rows[j, 2]:.1f} m/s, gap {rows[j, 1]:.1f} m", fontsize=10, loc="left")
+            ax.set_title(f"{label}: {rows[j, 2]:.1f} m/s, gap {rows[j, 1]:.1f} m", fontsize=10, loc="left")
 
     save_gif(fig, draw, list(range(first, last, 2)) + [last] * 10, RESULTS / "animation.gif")
 

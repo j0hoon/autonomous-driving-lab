@@ -22,28 +22,36 @@ START_STD = np.array([0.3, 0.3, np.deg2rad(1.0)])
 @dataclass
 class Localiser:
     turn: str = "gyro"  # Where the yaw rate comes from: "gyro", or "wheel" for speed and steering angle.
-    slip: bool = False  # True: the rear axle moves beside the heading by v r / (c g), equation (1).
+    slip: bool = False  # True: the rear axle moves beside the heading by v r / (c g), equation (1), and the body lags behind the wheel.
     gps_std: float = GPS_STD
+    gyro_std: float = GYRO_STD
 
     def start(self, pose):
-        self.x, self.P, self.rate = np.array(pose, dtype=float), np.diag(START_STD**2), 0.0
+        self.x, self.P, self.rate = np.array(pose, dtype=float), np.diag(START_STD**2), None
+        self.nis = np.nan
 
     def step(self, speed, wheel, gyro, fix=None):
         """Move with the motion since the last step, then correct with a GPS position if there is one."""
+        before = self.rate
         if self.turn == "gyro":
-            self.rate, rate_std = gyro, GYRO_STD
+            self.rate, rate_std = gyro, self.gyro_std
         else:
             self.rate, rate_std = speed * np.tan(wheel) / CAR.wheelbase, speed * WHEEL_STD / CAR.wheelbase
+            if self.slip and before is not None:
+                self.rate = before + (1.0 - np.exp(-CONTROL_DT / CAR.yaw_lag(speed))) * (self.rate - before)
+        mean = self.rate if before is None else (before + self.rate) / 2.0  # The step lies between two readings.
         dt, slip_gain = CONTROL_DT, speed / (CAR.grip_slope * GRAVITY) if self.slip else 0.0
-        direction = self.x[2] + self.rate * dt / 2.0 - slip_gain * self.rate
+        direction = self.x[2] + mean * dt / 2.0 - slip_gain * mean
         c, s = np.cos(direction), np.sin(direction)
-        self.x = self.x + np.array([speed * dt * c, speed * dt * s, self.rate * dt])
+        self.x = self.x + np.array([speed * dt * c, speed * dt * s, mean * dt])
         F = np.array([[1.0, 0.0, -speed * dt * s], [0.0, 1.0, speed * dt * c], [0.0, 0.0, 1.0]])
         B = dt * np.array([[c, 0.0], [s, 0.0], [0.0, 1.0]])
         self.P = F @ self.P @ F.T + B @ np.diag([SPEED_STD**2, rate_std**2]) @ B.T
         if fix is not None:
             S = self.P[:2, :2] + self.gps_std**2 * np.eye(2)
-            self.x, self.P = correct(self.x, self.P, fix - self.x[:2], S, self.P[:, :2])
+            surprise = fix - self.x[:2]
+            self.nis = surprise @ np.linalg.solve(S, surprise)
+            self.x, self.P = correct(self.x, self.P, surprise, S, self.P[:, :2])
 
 
 class Localised:
@@ -69,7 +77,7 @@ class Localised:
         x, y, yaw = self.localiser.x
         self.truth.append(real)
         self.estimates.append((x, y, yaw))
-        turning = np.arctan(CAR.wheelbase * (gyro if self.localiser.turn == "gyro" else self.localiser.rate) / real.v)
+        turning = wheel if self.localiser.turn == "wheel" else np.arctan(CAR.wheelbase * gyro / speed)
         return State(float(x), float(y), float(wrap_angle(yaw)), float(speed), float(turning))
 
     def tick(self, accel, steer):

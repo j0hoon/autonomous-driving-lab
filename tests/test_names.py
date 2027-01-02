@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 SOURCE = (ROOT / "docs/js/names.js").read_text(encoding="utf-8")
 NAMES = json.loads(SOURCE[SOURCE.index("{") : SOURCE.index("};") + 1])
 # Words with several capitals that are not abbreviations of a method or a term.
-OTHER = {"SciPy", "NumPy", "PyTorch", "JavaScript", "GitHub", "PC", "MIT", "CMU", "ROS", "PLAN", "STYLE", "PhysX"}
+OTHER = {"SciPy", "NumPy", "PyTorch", "JavaScript", "GitHub", "PC", "MIT", "CMU", "ROS", "PLAN", "STYLE", "PhysX", "HD"}  # HD: the map Town10HD.
 ABBREVIATION = r"(?<![A-Za-z])[A-Z][A-Za-z]*[A-Z][A-Za-z]*\d?(?![A-Za-z])"
 
 
