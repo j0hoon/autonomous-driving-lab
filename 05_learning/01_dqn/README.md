@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # DQN
 
 > **한 줄 요약**: 행동마다 앞으로 받을 보상을 신경망으로 예상하고, 가장 큰 행동을 고른다.

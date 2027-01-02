@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Pure Pursuit
 
 > **한 줄 요약**: 경로 위 앞쪽의 한 점을 정하고, 그 점을 지나는 원호를 따라가도록 조향한다.

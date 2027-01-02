@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # PID
 
 > **한 줄 요약**: 경로에서 벗어난 거리, 그 누적, 그 변화율에 각각 게인을 곱해 조향한다.

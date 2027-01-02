@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # 최소제곱과 QP
 
 > **한 줄 요약**: 2차식 비용이 가장 작은 지점을 찾는다. 제약이 없으면 최소제곱, 1차식 제약이 있으면 QP다.

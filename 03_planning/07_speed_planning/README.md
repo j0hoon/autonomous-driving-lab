@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # ST 그래프 속도 계획
 
 > **한 줄 요약**: 시간과 거리의 그래프에 막힌 곳을 그리고, 먼저 갈지 기다릴지를 탐색으로 고른 뒤 QP로 다듬는다.

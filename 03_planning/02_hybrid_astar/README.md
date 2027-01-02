@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Hybrid A\*
 
 > **한 줄 요약**: A\*의 탐색에 차량의 움직임을 넣어, 처음부터 차가 따라갈 수 있는 경로만 찾는다.

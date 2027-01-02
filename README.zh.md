@@ -17,9 +17,7 @@
 - **动画与交互式可视化**：每个主题配有动态示例，以及可实时调参的 **[交互式视图](https://j0hoon.github.io/autonomous-driving-lab/)**
 - **代表论文**：每个主题精选 3 篇论文及推荐理由
 
-> 基础、车辆模型、控制、规划、状态估计、强化学习、跟踪与预测、系统集成章节均已公开。初次阅读建议从 [Kinematic bicycle model（运动学自行车模型）](01_vehicle_models/01_kinematic_bicycle/README.md) 开始，也可以直接查看 [5 种控制器综合对比](02_control/06_comparison/README.md)、[5 种规划器综合对比](03_planning/06_comparison/README.md) 和 [全栈集成](07_integration/01_full_stack/README.md) 的结论。
->
-> *注：各章节详细文档目前为韩文编写。*
+> 基础、车辆模型、控制、规划、状态估计、强化学习、跟踪与预测、系统集成章节均已公开。初次阅读建议从 [Kinematic bicycle model（运动学自行车模型）](01_vehicle_models/01_kinematic_bicycle/README.zh.md) 开始，也可以直接查看 [5 种控制器综合对比](02_control/06_comparison/README.zh.md)、[5 种规划器综合对比](03_planning/06_comparison/README.zh.md) 和 [全栈集成](07_integration/01_full_stack/README.zh.md) 的结论。
 
 ![学习路线](assets/figures/learning_roadmap.svg)
 
@@ -43,42 +41,42 @@
 ## 学习路线图
 
 - **00 Foundations（基础）**
-  - [x] [坐标变换与 Frenet 坐标系](00_foundations/01_frenet/README.md)
-  - [x] [最小二乘与 QP](00_foundations/02_least_squares_qp/README.md)（QP: Quadratic Programming，二次规划）
+  - [x] [坐标变换与 Frenet 坐标系](00_foundations/01_frenet/README.zh.md)
+  - [x] [最小二乘与 QP](00_foundations/02_least_squares_qp/README.zh.md)（QP: Quadratic Programming，二次规划）
 - **01 Vehicle Models（车辆模型）**
-  - [x] [Kinematic bicycle model（运动学自行车模型）](01_vehicle_models/01_kinematic_bicycle/README.md)
-  - [x] [Dynamic bicycle model 与轮胎模型](01_vehicle_models/02_dynamic_bicycle/README.md)
+  - [x] [Kinematic bicycle model（运动学自行车模型）](01_vehicle_models/01_kinematic_bicycle/README.zh.md)
+  - [x] [Dynamic bicycle model 与轮胎模型](01_vehicle_models/02_dynamic_bicycle/README.zh.md)
 - **02 Control（控制）**
-  - [x] [PID](02_control/01_pid/README.md)：Proportional-Integral-Derivative，比例-积分-微分控制
-  - [x] [Pure Pursuit（纯追踪）](02_control/02_pure_pursuit/README.md)
-  - [x] [Stanley](02_control/03_stanley/README.md)
-  - [x] [LQR](02_control/04_lqr/README.md)：Linear Quadratic Regulator，线性二次调节器
-  - [x] [MPC](02_control/05_mpc/README.md)：Model Predictive Control，模型预测控制
-  - [x] [控制器综合对比](02_control/06_comparison/README.md)
-  - [x] [安全滤波器](02_control/07_safety_filter/README.md)：CBF（Control Barrier Function，控制障碍函数）与 RSS（Responsibility-Sensitive Safety，责任敏感安全）
+  - [x] [PID](02_control/01_pid/README.zh.md)：Proportional-Integral-Derivative，比例-积分-微分控制
+  - [x] [Pure Pursuit（纯追踪）](02_control/02_pure_pursuit/README.zh.md)
+  - [x] [Stanley](02_control/03_stanley/README.zh.md)
+  - [x] [LQR](02_control/04_lqr/README.zh.md)：Linear Quadratic Regulator，线性二次调节器
+  - [x] [MPC](02_control/05_mpc/README.zh.md)：Model Predictive Control，模型预测控制
+  - [x] [控制器综合对比](02_control/06_comparison/README.zh.md)
+  - [x] [安全滤波器](02_control/07_safety_filter/README.zh.md)：CBF（Control Barrier Function，控制障碍函数）与 RSS（Responsibility-Sensitive Safety，责任敏感安全）
 - **03 Planning（规划）**
-  - [x] [A\*](03_planning/01_astar/README.md)
-  - [x] [Hybrid A\*](03_planning/02_hybrid_astar/README.md)
-  - [x] [RRT 与 RRT\*](03_planning/03_rrt_star/README.md)：Rapidly-exploring Random Tree，快速探索随机树
-  - [x] [Frenet Lattice Planner](03_planning/04_frenet_lattice/README.md)
-  - [x] [基于优化的路径规划](03_planning/05_path_optimization/README.md)
-  - [x] [规划器综合对比](03_planning/06_comparison/README.md)
-  - [x] [ST 图速度规划](03_planning/07_speed_planning/README.md)：Station-Time，沿路径里程与时间
+  - [x] [A\*](03_planning/01_astar/README.zh.md)
+  - [x] [Hybrid A\*](03_planning/02_hybrid_astar/README.zh.md)
+  - [x] [RRT 与 RRT\*](03_planning/03_rrt_star/README.zh.md)：Rapidly-exploring Random Tree，快速探索随机树
+  - [x] [Frenet Lattice Planner](03_planning/04_frenet_lattice/README.zh.md)
+  - [x] [基于优化的路径规划](03_planning/05_path_optimization/README.zh.md)
+  - [x] [规划器综合对比](03_planning/06_comparison/README.zh.md)
+  - [x] [ST 图速度规划](03_planning/07_speed_planning/README.zh.md)：Station-Time，沿路径里程与时间
 - **04 Estimation（状态估计）**
-  - [x] [Kalman Filter（卡尔曼滤波）](04_estimation/01_kalman_filter/README.md)
-  - [x] [EKF 与 UKF](04_estimation/02_ekf_ukf/README.md)：Extended Kalman Filter（扩展卡尔曼滤波）/ Unscented Kalman Filter（无迹卡尔曼滤波）
-  - [x] [Particle Filter（粒子滤波）](04_estimation/03_particle_filter/README.md)
-  - [x] [ESKF](04_estimation/04_eskf/README.md)：Error-State Kalman Filter，误差状态卡尔曼滤波
+  - [x] [Kalman Filter（卡尔曼滤波）](04_estimation/01_kalman_filter/README.zh.md)
+  - [x] [EKF 与 UKF](04_estimation/02_ekf_ukf/README.zh.md)：Extended Kalman Filter（扩展卡尔曼滤波）/ Unscented Kalman Filter（无迹卡尔曼滤波）
+  - [x] [Particle Filter（粒子滤波）](04_estimation/03_particle_filter/README.zh.md)
+  - [x] [ESKF](04_estimation/04_eskf/README.zh.md)：Error-State Kalman Filter，误差状态卡尔曼滤波
 - **05 Learning（强化学习）**
-  - [x] [DQN](05_learning/01_dqn/README.md)：Deep Q-Network
-  - [x] [PPO](05_learning/02_ppo/README.md)：Proximal Policy Optimization
-  - [x] [SAC](05_learning/03_sac/README.md)：Soft Actor-Critic
-  - [x] [与 LQR、MPC 的对比](05_learning/02_ppo/README.md#6-실험)
+  - [x] [DQN](05_learning/01_dqn/README.zh.md)：Deep Q-Network
+  - [x] [PPO](05_learning/02_ppo/README.zh.md)：Proximal Policy Optimization
+  - [x] [SAC](05_learning/03_sac/README.zh.md)：Soft Actor-Critic
+  - [x] [与 LQR、MPC 的对比](05_learning/02_ppo/README.zh.md#6-实验)
 - **06 Prediction（跟踪与预测）**
-  - [x] [IMM 跟踪与短期预测](06_prediction/01_imm/README.md)：Interacting Multiple Model，交互多模型
-  - [x] [IDM 与 MOBIL](06_prediction/02_idm_mobil/README.md)：Intelligent Driver Model（智能驾驶员模型）/ Minimizing Overall Braking Induced by Lane changes（最小化换道引起的整体制动）
+  - [x] [IMM 跟踪与短期预测](06_prediction/01_imm/README.zh.md)：Interacting Multiple Model，交互多模型
+  - [x] [IDM 与 MOBIL](06_prediction/02_idm_mobil/README.zh.md)：Intelligent Driver Model（智能驾驶员模型）/ Minimizing Overall Braking Induced by Lane changes（最小化换道引起的整体制动）
 - **07 Integration（系统集成）**
-  - [x] [全栈集成驾驶](07_integration/01_full_stack/README.md)：逐个去掉模块，测量估计误差最终流向何处
+  - [x] [全栈集成驾驶](07_integration/01_full_stack/README.zh.md)：逐个去掉模块，测量估计误差最终流向何处
 
 ## 公共车辆模型
 

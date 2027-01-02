@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # 안전 필터: CBF와 RSS
 
 > **한 줄 요약**: 어떤 제어기든 그대로 쓰되, 늦기 전에 꼭 필요한 만큼만 명령을 고쳐 충돌을 막는다.

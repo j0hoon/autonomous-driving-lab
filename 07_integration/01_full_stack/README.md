@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # 통합 주행
 
 > **한 줄 요약**: 잘 만든 부품도 이어 붙이면 새로 틀린다. 오차가 어디로 흘러가는지를 알아야 한다.

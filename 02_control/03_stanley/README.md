@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Stanley
 
 > **한 줄 요약**: 앞바퀴를 경로와 나란히 맞추고, 앞바퀴가 벗어난 만큼 경로 쪽으로 더 꺾는다.

@@ -17,9 +17,7 @@
 - **アニメーションとビューア**：各トピックの動くサンプルと、パラメータを変えて試せる **[ビューア](https://j0hoon.github.io/autonomous-driving-lab/)**
 - **代表論文**：トピックごとに 3 本とその選定理由
 
-> 基礎、車両モデル、制御、計画、状態推定、強化学習、追跡と予測、統合の各章を公開しています。初めての方は [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md) から読むか、[制御器 5 種比較](02_control/06_comparison/README.md)、[プランナー 5 種比較](03_planning/06_comparison/README.md)、[統合走行](07_integration/01_full_stack/README.md) で結論から確認できます。
->
-> *注：各章の本文ドキュメントは現在韓国語で書かれています。*
+> 基礎、車両モデル、制御、計画、状態推定、強化学習、追跡と予測、統合の各章を公開しています。初めての方は [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.ja.md) から読むか、[制御器 5 種比較](02_control/06_comparison/README.ja.md)、[プランナー 5 種比較](03_planning/06_comparison/README.ja.md)、[統合走行](07_integration/01_full_stack/README.ja.md) で結論から確認できます。
 
 ![学習ロードマップ](assets/figures/learning_roadmap.svg)
 
@@ -43,42 +41,42 @@
 ## ロードマップ
 
 - **00 Foundations（基礎）**
-  - [x] [座標変換と Frenet 座標系](00_foundations/01_frenet/README.md)
-  - [x] [最小二乗法と QP](00_foundations/02_least_squares_qp/README.md)（QP: Quadratic Programming、二次計画法）
+  - [x] [座標変換と Frenet 座標系](00_foundations/01_frenet/README.ja.md)
+  - [x] [最小二乗法と QP](00_foundations/02_least_squares_qp/README.ja.md)（QP: Quadratic Programming、二次計画法）
 - **01 Vehicle Models（車両モデル）**
-  - [x] [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.md)
-  - [x] [Dynamic bicycle model とタイヤモデル](01_vehicle_models/02_dynamic_bicycle/README.md)
+  - [x] [Kinematic bicycle model](01_vehicle_models/01_kinematic_bicycle/README.ja.md)
+  - [x] [Dynamic bicycle model とタイヤモデル](01_vehicle_models/02_dynamic_bicycle/README.ja.md)
 - **02 Control（制御）**
-  - [x] [PID](02_control/01_pid/README.md)：Proportional-Integral-Derivative、比例・積分・微分制御
-  - [x] [Pure Pursuit](02_control/02_pure_pursuit/README.md)
-  - [x] [Stanley](02_control/03_stanley/README.md)
-  - [x] [LQR](02_control/04_lqr/README.md)：Linear Quadratic Regulator、線形二次レギュレータ
-  - [x] [MPC](02_control/05_mpc/README.md)：Model Predictive Control、モデル予測制御
-  - [x] [制御器の総合比較](02_control/06_comparison/README.md)
-  - [x] [セーフティフィルタ](02_control/07_safety_filter/README.md)：CBF（Control Barrier Function、制御バリア関数）と RSS（Responsibility-Sensitive Safety）
+  - [x] [PID](02_control/01_pid/README.ja.md)：Proportional-Integral-Derivative、比例・積分・微分制御
+  - [x] [Pure Pursuit](02_control/02_pure_pursuit/README.ja.md)
+  - [x] [Stanley](02_control/03_stanley/README.ja.md)
+  - [x] [LQR](02_control/04_lqr/README.ja.md)：Linear Quadratic Regulator、線形二次レギュレータ
+  - [x] [MPC](02_control/05_mpc/README.ja.md)：Model Predictive Control、モデル予測制御
+  - [x] [制御器の総合比較](02_control/06_comparison/README.ja.md)
+  - [x] [セーフティフィルタ](02_control/07_safety_filter/README.ja.md)：CBF（Control Barrier Function、制御バリア関数）と RSS（Responsibility-Sensitive Safety）
 - **03 Planning（計画）**
-  - [x] [A\*](03_planning/01_astar/README.md)
-  - [x] [Hybrid A\*](03_planning/02_hybrid_astar/README.md)
-  - [x] [RRT と RRT\*](03_planning/03_rrt_star/README.md)：Rapidly-exploring Random Tree
-  - [x] [Frenet Lattice Planner](03_planning/04_frenet_lattice/README.md)
-  - [x] [最適化ベースの経路計画](03_planning/05_path_optimization/README.md)
-  - [x] [プランナーの総合比較](03_planning/06_comparison/README.md)
-  - [x] [ST グラフ速度計画](03_planning/07_speed_planning/README.md)：Station-Time、経路に沿った距離と時間
+  - [x] [A\*](03_planning/01_astar/README.ja.md)
+  - [x] [Hybrid A\*](03_planning/02_hybrid_astar/README.ja.md)
+  - [x] [RRT と RRT\*](03_planning/03_rrt_star/README.ja.md)：Rapidly-exploring Random Tree
+  - [x] [Frenet Lattice Planner](03_planning/04_frenet_lattice/README.ja.md)
+  - [x] [最適化ベースの経路計画](03_planning/05_path_optimization/README.ja.md)
+  - [x] [プランナーの総合比較](03_planning/06_comparison/README.ja.md)
+  - [x] [ST グラフ速度計画](03_planning/07_speed_planning/README.ja.md)：Station-Time、経路に沿った距離と時間
 - **04 Estimation（状態推定）**
-  - [x] [Kalman Filter（カルマンフィルタ）](04_estimation/01_kalman_filter/README.md)
-  - [x] [EKF と UKF](04_estimation/02_ekf_ukf/README.md)：Extended Kalman Filter（拡張カルマンフィルタ）/ Unscented Kalman Filter（無香カルマンフィルタ）
-  - [x] [Particle Filter（パーティクルフィルタ）](04_estimation/03_particle_filter/README.md)
-  - [x] [ESKF](04_estimation/04_eskf/README.md)：Error-State Kalman Filter、誤差状態カルマンフィルタ
+  - [x] [Kalman Filter（カルマンフィルタ）](04_estimation/01_kalman_filter/README.ja.md)
+  - [x] [EKF と UKF](04_estimation/02_ekf_ukf/README.ja.md)：Extended Kalman Filter（拡張カルマンフィルタ）/ Unscented Kalman Filter（無香カルマンフィルタ）
+  - [x] [Particle Filter（パーティクルフィルタ）](04_estimation/03_particle_filter/README.ja.md)
+  - [x] [ESKF](04_estimation/04_eskf/README.ja.md)：Error-State Kalman Filter、誤差状態カルマンフィルタ
 - **05 Learning（強化学習）**
-  - [x] [DQN](05_learning/01_dqn/README.md)：Deep Q-Network
-  - [x] [PPO](05_learning/02_ppo/README.md)：Proximal Policy Optimization
-  - [x] [SAC](05_learning/03_sac/README.md)：Soft Actor-Critic
-  - [x] [LQR・MPC との比較](05_learning/02_ppo/README.md#6-실험)
+  - [x] [DQN](05_learning/01_dqn/README.ja.md)：Deep Q-Network
+  - [x] [PPO](05_learning/02_ppo/README.ja.md)：Proximal Policy Optimization
+  - [x] [SAC](05_learning/03_sac/README.ja.md)：Soft Actor-Critic
+  - [x] [LQR・MPC との比較](05_learning/02_ppo/README.ja.md#6-実験)
 - **06 Prediction（追跡と予測）**
-  - [x] [IMM 追跡と短期予測](06_prediction/01_imm/README.md)：Interacting Multiple Model、相互作用多重モデル
-  - [x] [IDM と MOBIL](06_prediction/02_idm_mobil/README.md)：Intelligent Driver Model / Minimizing Overall Braking Induced by Lane changes
+  - [x] [IMM 追跡と短期予測](06_prediction/01_imm/README.ja.md)：Interacting Multiple Model、相互作用多重モデル
+  - [x] [IDM と MOBIL](06_prediction/02_idm_mobil/README.ja.md)：Intelligent Driver Model / Minimizing Overall Braking Induced by Lane changes
 - **07 Integration（統合）**
-  - [x] [フルスタック統合走行](07_integration/01_full_stack/README.md)：部品を一つずつ外し、推定誤差がどこへ向かうかを測る
+  - [x] [フルスタック統合走行](07_integration/01_full_stack/README.ja.md)：部品を一つずつ外し、推定誤差がどこへ向かうかを測る
 
 ## 共通車両モデル
 

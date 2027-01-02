@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # MPC
 
 > **한 줄 요약**: 앞으로의 움직임을 예측해 한계를 지키는 가장 좋은 조향 계획을 세우고, 첫 번째 명령만 실행한 뒤 다시 계획한다.

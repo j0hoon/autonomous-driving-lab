@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # 최적화 기반 경로 계획
 
 > **한 줄 요약**: 경로를 점의 열로 두고, 지나갈 수 있는 범위 안에서 가장 부드러운 모양을 QP로 한 번에 구한다.

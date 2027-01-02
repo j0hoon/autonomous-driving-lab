@@ -1,3 +1,12 @@
+<div align="center">
+
+[![English](../../assets/badges/lang-en.svg)](README.en.md)
+[![한국어](../../assets/badges/lang-ko.svg)](README.md)
+[![中文](../../assets/badges/lang-zh.svg)](README.zh.md)
+[![日本語](../../assets/badges/lang-ja.svg)](README.ja.md)
+
+</div>
+
 # Dynamic Bicycle Model과 타이어
 
 > **한 줄 요약**: 타이어가 미끄러지면서 힘을 만든다는 사실을 넣어, 빠른 속도에서의 움직임을 계산한다.
